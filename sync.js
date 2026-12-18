@@ -447,6 +447,10 @@
       var origBuy = window.buyItem;
       window.buyItem = function (code, itemId) { var out = origBuy.apply(this, arguments); if (out && out.ok && CONFIGURED && session && session.role === "parent") enqueue({ type: "purchase", item_id: itemId }); return out; };
     }
+    if (typeof window.buyReward === "function") {
+      var origBuyReward = window.buyReward;
+      window.buyReward = function (code, kind, id) { var out = origBuyReward.apply(this, arguments); if (out && out.ok && CONFIGURED && session && session.role === "parent") enqueue({ type: "purchase", item_id: id }); return out; };
+    }
     if (typeof window.equipItem === "function") {
       var origEquip = window.equipItem;
       window.equipItem = function (code, itemId) { var out = origEquip.apply(this, arguments); if (out && CONFIGURED && session && session.role === "parent") { var it = (typeof SHOP_ITEM === "function") ? SHOP_ITEM(itemId) : null; enqueue({ type: "equip", item_id: itemId, category: (it && (it.slot || it.cat)) || "clothes" }); } return out; };

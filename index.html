@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
 <meta name="theme-color" content="#ff7a00">
-<meta name="description" content="OT家居訓練 — 兒童職業治療家居訓練遊戲平台，31 款遊戲 + 14 款家居活動，K1 / K2 / K3 目標為本家居訓練。">
+<meta name="description" content="童心動 OT Play — 兒童職能治療家居訓練遊戲平台，31 款遊戲 + 14 款家居活動，K1 / K2 / K3 目標為本家居訓練。">
 <title>OT家居訓練 • 31 款遊戲 + 14 款家居活動</title>
 <style>
 /* OT Play — base: variables, reset, typography (mobile-first) */
@@ -106,6 +106,8 @@ button { min-height: var(--tap); cursor: pointer; }
 .tab[data-view="rewards"].active { background: #ca8a04; border-color: #ca8a04; }
 .tab[data-view="character"].active { background: #db2777; border-color: #db2777; }
 .tab[data-view="shop"].active { background: #7c3aed; border-color: #7c3aed; }
+.tab[data-view="garage"].active { background: #0f172a; border-color: #f59e0b; }
+.tab[data-view="castle"].active { background: #db2777; border-color: #f9a8d4; }
 .tab[data-view="therapist"].active { background: #16a34a; border-color: #16a34a; }
 .tab[data-view="parent"].active { background: #0d9488; border-color: #0d9488; }
 .tab[data-view="records"].active { background: #4f46e5; border-color: #4f46e5; }
@@ -238,7 +240,7 @@ label .field, .field-label { display: block; font-weight: 600; margin-bottom: 4p
 .filterbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; align-items: center; }
 .filterbar .field { flex: 1 1 200px; }
 .chip {
-  border: 2px solid var(--line); background: #fff; border-radius: 999px;
+  border: 2px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px;
   padding: 6px 14px; min-height: 40px; font-weight: 600;
 }
 .chip.active { background: var(--orange); border-color: var(--orange); color: #fff; }
@@ -442,6 +444,205 @@ button.step-card.done-step .step-num { background: var(--green); }
 .shop-card { border-top-color: var(--purple); }
 .shop-card.done { border-color: var(--green); background: var(--green-soft); }
 
+/* ---- Reward worlds: dream garage (5 floors) + dream castle ---- */
+.world-chooser { display: grid; gap: 14px; grid-template-columns: 1fr; margin-top: 14px; }
+@media (min-width: 768px) { .world-chooser { grid-template-columns: 1fr 1fr; } }
+.world-card {
+  border-radius: 20px; padding: 18px; color: #fff; position: relative; overflow: hidden;
+  display: flex; flex-direction: column; gap: 6px; text-align: left;
+}
+.world-card h3 { font-size: 1.45rem; margin: 0; }
+.world-card p { margin: 0; color: rgba(255,255,255,.92); }
+.world-card .world-preview { height: 128px; display: flex; align-items: flex-end; justify-content: center; }
+.world-card .world-preview svg { height: 128px; width: auto; max-width: 100%; }
+.world-card.garage-card { background: linear-gradient(160deg, #0f172a, #1e3a8a 60%, #0369a1); border: 3px solid #f59e0b; }
+.world-card.castle-card { background: linear-gradient(160deg, #831843, #db2777 55%, #7c3aed); border: 3px solid #f9a8d4; }
+.world-card .btn { margin-top: auto; }
+.world-chosen {
+  position: absolute; top: 12px; right: 12px; background: #facc15; color: #713f12;
+  font-weight: 800; border-radius: 999px; padding: 4px 12px; font-size: .9rem;
+  animation: coin-pop .6s ease-out;
+}
+.world-progress { font-weight: 800; }
+.world-progress .progress { background: rgba(255,255,255,.3); }
+.world-progress .progress > span { background: #facc15; }
+
+.garage-hero { background: linear-gradient(135deg, #0f172a, #1e3a8a 60%, #075985); border: 3px solid #f59e0b; color: #fff; }
+.garage-hero .muted { color: #bfdbfe; }
+.garage-hero h2 { color: #fde68a; font-size: 1.7rem; }
+.castle-hero { background: linear-gradient(135deg, #831843, #db2777 55%, #7c3aed); border: 3px solid #f9a8d4; color: #fff; }
+.castle-hero .muted { color: #fce7f3; }
+.castle-hero h2 { color: #fff; font-size: 1.7rem; }
+.garage-hero .coin-balance .muted, .castle-hero .coin-balance .muted { color: #92400e; }
+.world-speech {
+  background: rgba(255,255,255,.94); color: var(--ink); border-radius: 14px;
+  padding: 10px 14px; font-weight: 700; margin-top: 12px; min-height: 52px;
+  display: flex; align-items: center;
+}
+
+/* The 5-storey showroom building */
+.garage-building {
+  background: linear-gradient(180deg, #1e293b, #0f172a);
+  border: 4px solid #334155; border-radius: 22px; padding: 0 10px 14px;
+  box-shadow: 0 14px 34px rgba(15,23,42,.35); overflow: hidden;
+}
+.garage-roof {
+  margin: 0 -10px; padding: 16px 12px 12px; text-align: center; color: #fde68a;
+  background: linear-gradient(180deg, #020617, #1e293b);
+  border-bottom: 4px solid #f59e0b; font-size: 1.5rem; font-weight: 900; letter-spacing: 2px;
+}
+.garage-roof small { display: block; font-size: .85rem; letter-spacing: 4px; color: #93c5fd; font-weight: 700; }
+.garage-floor { margin-top: 14px; }
+.garage-floor-head {
+  display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center;
+  background: linear-gradient(90deg, #f59e0b, #f97316); color: #fff;
+  border-radius: 12px; padding: 8px 14px; font-weight: 900; font-size: 1.1rem;
+}
+.garage-floor-head .floor-no {
+  background: #0f172a; color: #fde68a; border-radius: 999px; padding: 2px 12px;
+}
+.garage-floor-head small { font-weight: 600; opacity: .95; }
+.garage-bays { display: grid; gap: 12px; grid-template-columns: 1fr; margin-top: 12px; }
+@media (min-width: 900px) { .garage-bays { grid-template-columns: repeat(3, 1fr); } }
+.car-bay {
+  background: radial-gradient(ellipse 90% 62% at 50% 30%, rgba(253,224,71,.30), rgba(255,255,255,0) 70%),
+    linear-gradient(180deg, #334155, #1e293b 78%, #111827);
+  border: 2px solid #475569; border-radius: 16px; padding: 12px;
+  color: #fff; display: flex; flex-direction: column; gap: 6px; position: relative;
+}
+.car-bay.owned { border-color: #facc15; box-shadow: 0 0 0 2px rgba(250,204,21,.45), 0 0 22px rgba(250,204,21,.35); }
+.car-bay.just-bought { animation: bay-celebrate 1s ease-out; }
+@keyframes bay-celebrate {
+  0% { transform: scale(.94); } 45% { transform: scale(1.04); } 100% { transform: scale(1); }
+}
+.car-stage {
+  background: none; border: none; padding: 0; width: 100%; min-height: 0;
+  border-radius: 12px; cursor: pointer; overflow: hidden;
+}
+.car-stage svg { width: 100%; height: auto; display: block; }
+.car-bay h3 { margin: 2px 0 0; font-size: 1.2rem; }
+.car-bay h3 small { color: #93c5fd; font-size: .82rem; font-weight: 700; }
+.car-bay .muted { color: #cbd5e1; }
+.car-bay .pill { align-self: flex-start; background: #fef9c3; color: #92400e; font-size: 1rem; }
+.car-bay .btn { margin-top: auto; }
+.owned-tag {
+  position: absolute; top: 10px; right: 10px; z-index: 2;
+  background: #facc15; color: #713f12; font-weight: 900;
+  border-radius: 999px; padding: 3px 12px; font-size: .9rem;
+}
+.lock-tag {
+  position: absolute; top: 10px; right: 10px; z-index: 2;
+  background: rgba(15,23,42,.82); color: #fde68a; font-weight: 800;
+  border: 1px solid #f59e0b; border-radius: 999px; padding: 3px 12px; font-size: .9rem;
+}
+/* Car animation: idle bounce, shine sweep, twinkling headlight, puffs */
+.car-bob { animation: car-bob 2.6s ease-in-out infinite; }
+@keyframes car-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+.car-shine { animation: car-shine 3.8s ease-in-out infinite; }
+@keyframes car-shine {
+  0%, 55% { transform: translateX(-190px) skewX(-18deg); opacity: 0; }
+  68% { opacity: .26; }
+  85%, 100% { transform: translateX(230px) skewX(-18deg); opacity: 0; }
+}
+.car-light { animation: char-sparkle 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.car-puff { animation: car-puff 2.2s ease-out infinite; opacity: 0; }
+@keyframes car-puff {
+  0% { transform: translate(0,0) scale(.6); opacity: 0; }
+  30% { opacity: .55; }
+  100% { transform: translate(-26px,-16px) scale(1.5); opacity: 0; }
+}
+.wheel { transform-box: fill-box; transform-origin: center; }
+.car-stage.driving .wheel { animation: wheel-spin .55s linear 2; }
+@keyframes wheel-spin { to { transform: rotate(360deg); } }
+.car-stage.driving .car-bob { animation: car-drive 1.1s ease-in-out; }
+@keyframes car-drive {
+  0%,100% { transform: translateX(0); }
+  30% { transform: translateX(16px) translateY(-4px); }
+  60% { transform: translateX(-8px); }
+  80% { transform: translateX(6px) translateY(-2px); }
+}
+.flag-wave { animation: flag-wave 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: left center; }
+@keyframes flag-wave { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(6deg); } }
+
+/* The castle */
+.castle-building {
+  background: linear-gradient(180deg, #fdf2f8, #fce7f3 40%, #ede9fe);
+  border: 4px solid #f9a8d4; border-radius: 22px; padding: 0 12px 16px;
+  box-shadow: 0 14px 34px rgba(219,39,119,.22); overflow: hidden;
+}
+.castle-towers {
+  margin: 0 -12px; padding: 10px 12px 0;
+  background: linear-gradient(180deg, #bae6fd, #e0f2fe 70%, #fdf2f8);
+  display: flex; align-items: flex-end; justify-content: center; gap: 4px;
+}
+.castle-tower { text-align: center; }
+.castle-tower .roof {
+  width: 74px; height: 58px; margin: 0 auto;
+  background: linear-gradient(180deg, #db2777, #9d174d);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.castle-tower .tower-body {
+  width: 58px; margin: 0 auto; background: linear-gradient(180deg, #fff, #fce7f3);
+  border: 2px solid #f9a8d4; border-bottom: none; border-radius: 10px 10px 0 0;
+  font-size: 1.5rem; padding: 8px 0 2px;
+}
+.castle-tower.main .roof { width: 104px; height: 80px; background: linear-gradient(180deg, #7c3aed, #5b21b6); }
+.castle-tower.main .tower-body { width: 84px; font-size: 2rem; }
+.castle-flag { font-size: 1.4rem; display: inline-block; animation: flag-wave 1.8s ease-in-out infinite; }
+.castle-wing { margin-top: 16px; }
+.castle-wing-head {
+  display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center;
+  background: linear-gradient(90deg, #db2777, #7c3aed); color: #fff;
+  border-radius: 12px; padding: 8px 14px; font-weight: 900; font-size: 1.1rem;
+}
+.castle-wing-head small { font-weight: 600; opacity: .95; }
+.castle-rooms { display: grid; gap: 12px; grid-template-columns: repeat(2, 1fr); margin-top: 12px; }
+@media (min-width: 900px) { .castle-rooms { grid-template-columns: repeat(4, 1fr); } }
+.castle-room {
+  background: #fff; border: 2px solid #fbcfe8; border-radius: 16px; padding: 10px;
+  display: flex; flex-direction: column; gap: 5px; position: relative; text-align: center;
+}
+.castle-room.owned { border-color: #f59e0b; box-shadow: 0 0 0 2px rgba(245,158,11,.4), 0 0 20px rgba(245,158,11,.3); }
+.castle-room.just-bought { animation: bay-celebrate 1s ease-out; }
+.room-window {
+  background: radial-gradient(ellipse 90% 70% at 50% 26%, rgba(254,249,195,.95), rgba(255,255,255,0) 70%),
+    linear-gradient(180deg, #e0f2fe, #fce7f3 75%);
+  border: 3px solid #f9a8d4; border-radius: 999px 999px 14px 14px;
+  padding: 14px 6px 0; overflow: hidden; width: 100%;
+}
+button.room-window { min-height: 0; cursor: pointer; }
+.room-window svg { width: 100%; max-width: 150px; height: auto; display: block; margin: 0 auto; }
+.castle-room.locked .room-window svg { filter: grayscale(.55) opacity(.72); }
+.room-balcony {
+  height: 14px; margin: 0 8px; border-radius: 0 0 10px 10px;
+  background: repeating-linear-gradient(90deg, #db2777 0 5px, #fce7f3 5px 12px);
+  border: 2px solid #f9a8d4; border-top: none;
+}
+.castle-room h3 { margin: 2px 0 0; font-size: 1.08rem; }
+.castle-room h3 small { color: var(--muted); font-size: .78rem; font-weight: 700; display: block; }
+.castle-room .muted { font-size: .86rem; }
+.castle-room .pill { align-self: center; background: #fce7f3; color: #9d174d; }
+.castle-room .btn { margin-top: auto; padding: 10px 8px; }
+@media (max-width: 420px) {
+  .castle-rooms { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .castle-room { padding: 8px 6px; }
+  .castle-room .btn { font-size: .92rem; }
+}
+/* Princess / cute-friend animation: bob, wave, blink, dress sway, sparkles */
+.pr-bob { animation: pr-bob 2.4s ease-in-out infinite; }
+@keyframes pr-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+.pr-arm { transform-box: fill-box; transform-origin: 12% 88%; animation: pr-wave 2.2s ease-in-out infinite; }
+@keyframes pr-wave { 0%,100% { transform: rotate(0deg); } 30% { transform: rotate(-22deg); } 60% { transform: rotate(8deg); } }
+.pr-eyes { transform-box: fill-box; transform-origin: center; animation: char-blink 4.2s ease-in-out infinite; }
+.pr-dress { transform-box: fill-box; transform-origin: 50% 0%; animation: pr-sway 3s ease-in-out infinite; }
+@keyframes pr-sway { 0%,100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
+.pr-sparkle { animation: char-sparkle 1.7s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.pr-ear { transform-box: fill-box; transform-origin: 50% 90%; animation: pr-ear 2.6s ease-in-out infinite; }
+@keyframes pr-ear { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(4deg); } }
+.room-window.greeting .pr-arm { animation: pr-wave .55s ease-in-out 3; }
+.room-window.greeting .pr-bob { animation: pr-hop .55s ease-in-out 2; }
+@keyframes pr-hop { 0%,100% { transform: translateY(0); } 45% { transform: translateY(-13px); } }
+
 /* ---- New games: tangram, crowd search, stroke order, rotation ---- */
 .tangram-board { max-width: 560px; margin: 0 auto; background: #f8fafc; border: 2px solid var(--line); border-radius: 12px; }
 .tangram-board svg { display: block; width: 100%; height: auto; }
@@ -611,6 +812,8 @@ input,select,textarea{font-size:16px}
     <button class="tab" type="button" data-view="rewards">🏆 獎勵</button>
     <button class="tab" type="button" data-view="character">🧒 我的角色</button>
     <button class="tab" type="button" data-view="shop">🛍️ 商店</button>
+    <button class="tab" type="button" data-view="garage">🏎️ 夢想車庫</button>
+    <button class="tab" type="button" data-view="castle">🏰 夢幻城堡</button>
     <button class="tab" type="button" data-view="therapist">治療師專區</button>
     <button class="tab" type="button" data-view="parent">家長專區</button>
     <button class="tab" type="button" data-view="records">訓練紀錄</button>
@@ -856,6 +1059,28 @@ const audio = {
     tone(N.A5, { dur: 0.18, type: "triangle", vol: 0.1, when: 0.09 });
   },
   miss() { tone(196, { dur: 0.22, type: "sine", vol: 0.06, slideTo: 165 }); },
+  /** Friendly car horn for the dream garage (soft, never startling). */
+  honk() {
+    tone(N.A4, { dur: 0.16, type: "triangle", vol: 0.13 });
+    tone(N.A4, { dur: 0.24, type: "triangle", vol: 0.13, when: 0.2 });
+  },
+  /** Tram / bus bell: two bright dings. */
+  bell() {
+    tone(N.E6, { dur: 0.18, type: "sine", vol: 0.1 });
+    tone(N.E6, { dur: 0.26, type: "sine", vol: 0.1, when: 0.22 });
+  },
+  /** Gentle two-tone siren for police / fire / ambulance cars. */
+  siren() {
+    tone(N.C5, { dur: 0.16, type: "triangle", vol: 0.09 });
+    tone(N.G5, { dur: 0.16, type: "triangle", vol: 0.09, when: 0.17 });
+    tone(N.C5, { dur: 0.16, type: "triangle", vol: 0.09, when: 0.34 });
+    tone(N.G5, { dur: 0.22, type: "triangle", vol: 0.09, when: 0.51 });
+  },
+  /** Sparkly magic arpeggio when a castle resident greets the child. */
+  magic() {
+    [N.G5, N.C6, N.E6, N.G6].forEach((f, i) =>
+      tone(f, { dur: 0.22, type: "sine", vol: 0.1, when: i * 0.09 }));
+  },
   startMusic,
   stopMusic,
   startSiteMusic,
@@ -1115,6 +1340,472 @@ const SHOP_ITEMS = [
 const SHOP_ITEM = (id) => SHOP_ITEMS.find((i) => i.id === id) || null;
 const SHOP_BY_CAT = (cat) => SHOP_ITEMS.filter((i) => i.cat === cat);
 
+/* ===== js/data/reward-worlds.js ===== */
+// OT Play — two selectable reward worlds (the updated reward scheme).
+// A child picks a world (and can switch any time — neither is locked by
+// gender) and spends training coins there:
+//   1. 夢想車庫 Dream Garage — a 5-storey luxury showroom, 3 cars per
+//      floor, 15 cars from a Hong Kong taxi up to an F1 car.
+//   2. 夢幻城堡 Dream Castle — buy residents to live in the castle:
+//      original princesses and cute animal friends, every one
+//      animated (bobbing, waving, blinking, sparkling).
+// Prices are in the same coins as the shop (10 per first training,
+// 5 per repeat, +20 weekly bonus — roughly 30 coins for a day of
+// 3 trainings). So the taxi / frog friend (20–30) take about a day,
+// a double-decker bus or a princess (50–80) a few days, the luxury
+// sedan / ice princess (100–120) about a week, and the F1 car (250)
+// is the long-term champion goal. All names and artwork are original
+// SVG drawn in code, with generic car types and no logos.
+const GARAGE_FLOORS = [
+  { floor: 5, name: "冠軍殿堂", icon: "🏆", desc: "最快最勁嘅車，喺最高嗰層等你！" },
+  { floor: 4, name: "豪華車款", icon: "💎", desc: "閃閃發光嘅豪華車，慢慢儲金幣買啦！" },
+  { floor: 3, name: "城市英雄", icon: "🚨", desc: "幫手保護香港嘅英雄車隊！" },
+  { floor: 2, name: "香港大車", icon: "🚌", desc: "巴士同叮叮電車，香港人最熟悉！" },
+  { floor: 1, name: "香港街道", icon: "🚕", desc: "由的士開始，慢慢儲齊成個車庫！" },
+];
+
+const GARAGE_CARS = [
+  // 5F 冠軍殿堂
+  { id: "car-f1", floor: 5, kind: "f1", name: "F1 賽車", en: "F1 Race Car", price: 250, body: "#2563eb", body2: "#dc2626", accent: "#facc15", desc: "全世界最快嘅賽車，係車庫嘅冠軍！", line: "🏎️ F1 賽車衝呀！你係冠軍車手！" },
+  { id: "car-red-supercar", floor: 5, kind: "supercar-red", name: "紅色超跑", en: "Red Supercar", price: 220, body: "#dc2626", body2: "#991b1b", accent: "#facc15", desc: "紅色超跑，跑起上嚟好似火焰咁快！", line: "🔥 紅色超跑出動！紅色閃電嚟喇！" },
+  { id: "car-yellow-supercar", floor: 5, kind: "supercar-yellow", name: "黃色超跑", en: "Yellow Supercar", price: 180, body: "#facc15", body2: "#eab308", accent: "#111827", desc: "黃色超跑，車門好似翅膀咁型！", line: "💛 黃色超跑展翅高飛！" },
+  // 4F 豪華車款
+  { id: "car-blue-sports", floor: 4, kind: "sports-blue", name: "天藍色跑車", en: "Sky-Blue Sports Car", price: 150, body: "#38bdf8", body2: "#0369a1", accent: "#f8fafc", desc: "天藍色跑車，圓圓車頭燈好可愛又好快。", line: "🩵 天藍色跑車出發，去兜風啦！" },
+  { id: "car-luxury-sedan", floor: 4, kind: "sedan-luxury", name: "豪華房車", en: "Luxury Sedan", price: 120, body: "#1f2937", body2: "#030712", accent: "#e5e7eb", desc: "黑色豪華房車，坐上去好舒服。", line: "✨ 豪華房車開車喇，舒服又型！" },
+  { id: "car-white-ev", floor: 4, kind: "ev-white", name: "白色電動車", en: "White Electric Car", price: 100, body: "#f8fafc", body2: "#cbd5e1", accent: "#dc2626", desc: "白色電動車，唔使用油，靜靜雞好環保。", line: "⚡ 白色電動車充電完成，出發！" },
+  // 3F 城市英雄
+  { id: "car-fire", floor: 3, kind: "fire", name: "消防車", en: "Fire Truck", price: 90, body: "#dc2626", body2: "#991b1b", accent: "#facc15", desc: "消防車有長梯同水喉，救火英雄嚟喇！", line: "🚒 消防車出動，救火救人！" },
+  { id: "car-police", floor: 3, kind: "police", name: "警車", en: "Police Car", price: 80, body: "#f8fafc", body2: "#2563eb", accent: "#dc2626", desc: "警車有紅藍閃燈，保護大家安全。", line: "🚓 警車巡邏，香港好安全！" },
+  { id: "car-ambulance", floor: 3, kind: "ambulance", name: "救護車", en: "Ambulance", price: 80, body: "#ffffff", body2: "#fee2e2", accent: "#dc2626", desc: "救護車送唔舒服嘅人去醫院，好重要。", line: "🚑 救護車嚟喇，讓一讓路啦！" },
+  // 2F 香港大車
+  { id: "car-bus2", floor: 2, kind: "bus2", name: "香港雙層巴士", en: "Double-Decker Bus", price: 70, body: "#f59e0b", body2: "#dc2626", accent: "#fff7ed", desc: "雙層巴士坐上層，睇到好遠嘅風景！", line: "🚌 雙層巴士開車，坐上層睇風景！" },
+  { id: "car-tram", floor: 2, kind: "tram", name: "叮叮電車", en: "Hong Kong Tram", price: 60, body: "#16a34a", body2: "#14532d", accent: "#fef9c3", desc: "綠色叮叮電車，慢慢行過港島街道。", line: "🚋 叮叮！電車開車喇！" },
+  { id: "car-bus1", floor: 2, kind: "bus1", name: "香港單層巴士", en: "Single-Decker Bus", price: 50, body: "#0d9488", body2: "#134e4a", accent: "#fef9c3", desc: "單層巴士載大家返學返工。", line: "🚍 單層巴士到站，上車啦！" },
+  // 1F 香港街道
+  { id: "car-icecream", floor: 1, kind: "icecream", name: "雪糕車", en: "Ice Cream Van", price: 40, body: "#ffffff", body2: "#fce7f3", accent: "#db2777", desc: "雪糕車有大大個雪糕筒，聽到音樂就知佢嚟！", line: "🍦 雪糕車嚟喇，想食咩味？" },
+  { id: "car-minibus", floor: 1, kind: "minibus", name: "香港小巴", en: "Public Light Bus", price: 30, body: "#fef3c7", body2: "#16a34a", accent: "#dc2626", desc: "綠色小巴好靈活，穿梭香港大街小巷。", line: "🚐 小巴開車，有落唔該！" },
+  { id: "car-taxi", floor: 1, kind: "taxi", name: "香港紅色的士", en: "Hong Kong Taxi", price: 20, body: "#dc2626", body2: "#991b1b", accent: "#e5e7eb", desc: "紅色的士係香港嘅標誌，第一架車就買佢！", line: "🚕 的士到喇，去邊度呀？" },
+];
+const GARAGE_CAR = (id) => GARAGE_CARS.find((c) => c.id === id) || null;
+
+/** One animated wheel: tyre, hub and spokes so the spin is visible. */
+function wheelSVG(cx, cy, r, hub = "#e5e7eb") {
+  const spokes = [0, 60, 120].map((a) =>
+    `<line x1="${cx - r * 0.62}" y1="${cy}" x2="${cx + r * 0.62}" y2="${cy}" stroke="${hub}" stroke-width="${Math.max(3, r * 0.16)}" stroke-linecap="round" transform="rotate(${a} ${cx} ${cy})"/>`).join("");
+  return `<g class="wheel"><circle cx="${cx}" cy="${cy}" r="${r}" fill="#111827"/>
+    <circle cx="${cx}" cy="${cy}" r="${r * 0.72}" fill="none" stroke="#374151" stroke-width="${r * 0.14}"/>
+    ${spokes}<circle cx="${cx}" cy="${cy}" r="${r * 0.24}" fill="${hub}"/></g>`;
+}
+function sparkleSVG(x, y, s, colour = "#fde047", delay = 0) {
+  return `<path class="car-light" style="animation-delay:${delay}s" d="M${x} ${y - s} L${x + s * 0.28} ${y - s * 0.28} L${x + s} ${y} L${x + s * 0.28} ${y + s * 0.28} L${x} ${y + s} L${x - s * 0.28} ${y + s * 0.28} L${x - s} ${y} L${x - s * 0.28} ${y - s * 0.28} Z" fill="${colour}"/>`;
+}
+function carText(x, y, text, size, fill) {
+  return `<text x="${x}" y="${y}" text-anchor="middle" font-size="${size}" font-weight="900" fill="${fill}">${text}</text>`;
+}
+
+/** Draw one garage car as animated SVG (idle bob, shine sweep, puffs). */
+function carSVG(car) {
+  const b = car.body, b2 = car.body2, ac = car.accent;
+  const glass = "#bae6fd", darkGlass = "#1e293b";
+  let body = "", wheels = "", extra = "";
+  const arch = (cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r + 5}" fill="#111827"/>`;
+  const sedanWheels = arch(84, 148, 21) + arch(238, 148, 21) + wheelSVG(84, 148, 21) + wheelSVG(238, 148, 21);
+  const tallWheels = arch(92, 150, 20) + arch(234, 150, 20) + wheelSVG(92, 150, 20) + wheelSVG(234, 150, 20);
+  const winRow = (y, n, x0, w, gap, h) => Array.from({ length: n }, (_, i) =>
+    `<rect x="${x0 + i * (w + gap)}" y="${y}" width="${w}" height="${h}" rx="6" fill="${glass}" stroke="rgba(15,23,42,.25)" stroke-width="2"/>`).join("");
+
+  if (["taxi", "police", "ev-white", "sedan-luxury"].includes(car.kind)) {
+    const winFill = car.kind === "ev-white" ? darkGlass : glass;
+    body = `<path d="M24 146 L26 122 Q28 108 52 102 L92 94 L118 68 Q128 58 148 56 L188 56 Q210 56 226 72 L246 92 L288 100 Q306 104 308 122 L308 146 Q308 153 300 153 L32 153 Q24 153 24 146 Z" fill="${b}"/>
+      <path d="M24 146 L308 146 L308 153 L24 153 Z" fill="${b2}" opacity=".55"/>
+      <polygon points="128,90 147,66 185,66 185,90" fill="${winFill}"/>
+      <polygon points="195,66 217,73 233,90 195,90" fill="${winFill}"/>
+      <path d="M118 68 Q128 58 148 56 L188 56 Q210 56 226 72" fill="none" stroke="${ac}" stroke-width="5" stroke-linecap="round"/>
+      <path d="M150 94 L150 140 M205 94 L205 140" stroke="rgba(15,23,42,.28)" stroke-width="3"/>
+      <rect x="160" y="102" width="20" height="6" rx="3" fill="rgba(15,23,42,.45)"/>
+      <rect x="214" y="102" width="20" height="6" rx="3" fill="rgba(15,23,42,.45)"/>
+      <ellipse cx="297" cy="116" rx="10" ry="7" fill="#fef9c3"/>
+      <rect x="25" y="110" width="9" height="12" rx="3" fill="#ef4444"/>`;
+    wheels = sedanWheels;
+    if (car.kind === "taxi") extra = `<rect x="140" y="30" width="56" height="22" rx="7" fill="#fef9c3" stroke="#92400e" stroke-width="2.5"/>${carText(168, 46, "TAXI", 14, "#92400e")}
+      <rect x="24" y="126" width="284" height="9" fill="#e5e7eb"/>${carText(168, 122, "的士", 17, "#ffffff")}`;
+    if (car.kind === "police") extra = `<rect x="138" y="38" width="28" height="15" rx="5" fill="#dc2626"/><rect x="168" y="38" width="28" height="15" rx="5" fill="#2563eb"/>
+      <rect x="24" y="118" width="284" height="17" fill="#2563eb"/>${carText(168, 132, "警察 POLICE", 15, "#ffffff")}
+      <circle cx="168" cy="106" r="10" fill="#facc15"/>${carText(168, 111, "★", 13, "#92400e")}`;
+    if (car.kind === "ev-white") extra = `<path d="M40 134 Q160 122 296 130" stroke="${ac}" stroke-width="5" fill="none" stroke-linecap="round"/>
+      ${sparkleSVG(168, 108, 11, "#dc2626")}`;
+    if (car.kind === "sedan-luxury") extra = `<rect x="292" y="104" width="15" height="30" rx="4" fill="#374151"/>
+      <path d="M296 106 V132 M301 106 V132" stroke="#e5e7eb" stroke-width="2.5"/>
+      <rect x="24" y="130" width="284" height="6" fill="#e5e7eb"/>${sparkleSVG(168, 106, 12, "#e5e7eb")}`;
+  } else if (["sports-blue", "supercar-red"].includes(car.kind)) {
+    body = `<path d="M18 146 Q20 124 58 116 L116 104 Q150 74 198 73 Q238 73 264 96 L296 106 Q311 112 311 132 L311 147 Q311 154 301 154 L28 154 Q18 154 18 146 Z" fill="${b}"/>
+      <path d="M126 102 Q155 79 195 79 Q226 79 247 99 Q190 106 126 102 Z" fill="${darkGlass}"/>
+      <path d="M30 132 Q160 118 302 128" stroke="${ac}" stroke-width="5" fill="none" stroke-linecap="round" opacity=".85"/>
+      <ellipse cx="296" cy="117" rx="11" ry="7" fill="#fef9c3" transform="rotate(-14 296 117)"/>
+      <rect x="19" y="122" width="10" height="10" rx="3" fill="#ef4444"/>`;
+    wheels = arch(82, 147, 23) + arch(244, 147, 21) + wheelSVG(82, 147, 23, "#facc15") + wheelSVG(244, 147, 21, "#facc15");
+    if (car.kind === "supercar-red") extra = `<path d="M22 92 L76 84 L78 96 L30 104 Z" fill="${b2}"/><rect x="44" y="94" width="9" height="22" fill="${b2}"/>
+      <ellipse cx="128" cy="122" rx="26" ry="10" fill="rgba(15,23,42,.55)"/>
+      <rect x="150" y="108" width="34" height="6" fill="#16a34a"/><rect x="184" y="108" width="34" height="6" fill="#ffffff"/><rect x="218" y="108" width="34" height="6" fill="#dc2626"/>`;
+    else extra = `<circle cx="292" cy="112" r="9" fill="#fef9c3" stroke="${b2}" stroke-width="3"/>${sparkleSVG(180, 118, 11, "#ffffff")}`;
+  } else if (car.kind === "supercar-yellow") {
+    body = `<polygon points="16,148 44,118 118,104 156,74 216,74 252,100 304,112 312,148 300,154 28,154" fill="${b}"/>
+      <polygon points="132,100 164,80 208,80 238,100" fill="${darkGlass}"/>
+      <polygon points="16,148 44,118 118,104 110,118 52,130 34,148" fill="${b2}" opacity=".65"/>
+      <path d="M282 116 L304 122 L286 130" stroke="#fef9c3" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M120 132 L210 132 L196 146 L132 146 Z" fill="rgba(15,23,42,.5)"/>`;
+    wheels = arch(82, 147, 23) + arch(246, 147, 21) + wheelSVG(82, 147, 23, "#111827") + wheelSVG(246, 147, 21, "#111827");
+    extra = `<polygon points="14,84 74,76 76,88 24,96" fill="#111827"/><rect x="42" y="88" width="9" height="24" fill="#111827"/>`;
+  } else if (car.kind === "f1") {
+    body = `<rect x="18" y="48" width="16" height="58" rx="5" fill="${b2}"/>
+      <rect x="10" y="42" width="42" height="13" rx="5" fill="${b2}"/>
+      <path d="M34 128 L96 104 L150 82 Q172 74 196 88 L238 116 L302 134 Q312 137 310 146 L306 152 L60 152 Q36 152 34 128 Z" fill="${b}"/>
+      <path d="M96 104 L150 82 Q172 74 196 88 L172 104 L118 116 Z" fill="${b2}"/>
+      <path d="M140 92 Q166 66 196 88" fill="none" stroke="#111827" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="168" cy="88" r="17" fill="${ac}"/><path d="M152 84 Q168 76 184 84 L184 92 L152 92 Z" fill="#1e293b"/>
+      <rect x="262" y="148" width="50" height="11" rx="4" fill="${b2}"/>
+      <rect x="30" y="140" width="44" height="12" rx="4" fill="#111827"/>
+      <circle cx="128" cy="126" r="15" fill="#ffffff"/>${carText(128, 133, "1", 19, "#dc2626")}
+      <path d="M196 118 L292 138" stroke="${ac}" stroke-width="6" stroke-linecap="round"/>`;
+    wheels = wheelSVG(80, 138, 31, "#facc15") + wheelSVG(250, 142, 27, "#facc15");
+    extra = `<path d="M34 60 L14 60 M34 78 L14 78" stroke="#ffffff" stroke-width="4"/>`;
+  } else {
+    // Tall Hong Kong / hero vehicles: boxy body, window rows, signage.
+    const tall = car.kind === "bus2" || car.kind === "tram";
+    const y = tall ? 24 : 44, h = tall ? 128 : 108;
+    body = `<rect x="34" y="${y}" width="252" height="${h}" rx="17" fill="${b}"/>
+      <rect x="34" y="${y + h - 24}" width="252" height="24" rx="12" fill="${b2}"/>
+      <rect x="250" y="${y + 14}" width="30" height="20" rx="4" fill="#111827"/>${carText(265, y + 29, car.kind === "tram" ? "叮" : car.kind === "ambulance" ? "救護" : car.kind === "fire" ? "消防" : car.kind === "icecream" ? "雪糕" : "101", 11, "#fde047")}
+      <ellipse cx="276" cy="${y + h - 42}" rx="9" ry="7" fill="#fef9c3"/>
+      <rect x="35" y="${y + h - 50}" width="8" height="14" rx="3" fill="#ef4444"/>
+      <rect x="238" y="${y + h - 66}" width="34" height="52" rx="5" fill="rgba(186,230,253,.75)" stroke="rgba(15,23,42,.3)" stroke-width="2.5"/>`;
+    wheels = tallWheels;
+    if (car.kind === "bus2") extra = winRow(38, 4, 48, 42, 8, 30) + winRow(84, 4, 48, 42, 8, 30)
+      + `<rect x="34" y="74" width="252" height="8" fill="${ac}"/>${carText(140, 140, "雙層巴士", 19, "#ffffff")}`;
+    if (car.kind === "bus1") extra = winRow(60, 4, 48, 42, 8, 34)
+      + `<rect x="34" y="104" width="252" height="9" fill="${ac}"/>${carText(140, 136, "巴士 BUS", 18, "#ffffff")}`;
+    if (car.kind === "tram") extra = `<path d="M120 24 L168 4 L216 24 M60 4 L276 4" stroke="#475569" stroke-width="4" fill="none"/>`
+      + winRow(38, 5, 48, 32, 7, 28) + winRow(84, 5, 48, 32, 7, 28)
+      + `<rect x="34" y="74" width="252" height="8" fill="${ac}"/>${carText(140, 140, "叮叮電車", 19, "#ffffff")}
+      <path d="M16 174 H304 M40 174 L56 164 M120 174 L136 164 M200 174 L216 164 M280 174 L296 164" stroke="#64748b" stroke-width="4"/>`;
+    if (car.kind === "minibus") {
+      body = `<rect x="50" y="52" width="220" height="100" rx="17" fill="${b}"/>
+        <path d="M50 69 Q50 52 67 52 L253 52 Q270 52 270 69 L270 78 L50 78 Z" fill="${b2}"/>
+        <rect x="50" y="128" width="220" height="24" rx="12" fill="${b2}"/>
+        <rect x="236" y="62" width="26" height="20" rx="4" fill="#dc2626"/>${carText(249, 77, "16", 13, "#ffffff")}
+        <ellipse cx="258" cy="112" rx="9" ry="7" fill="#fef9c3"/>`;
+      extra = winRow(86, 3, 64, 46, 10, 30) + carText(140, 120, "小巴", 19, "#166534");
+      wheels = arch(100, 150, 20) + arch(224, 150, 20) + wheelSVG(100, 150, 20) + wheelSVG(224, 150, 20);
+    }
+    if (car.kind === "ambulance") extra = winRow(60, 2, 52, 44, 10, 32)
+      + `<rect x="34" y="104" width="252" height="13" fill="${ac}"/>
+         <path d="M150 62 h16 v14 h14 v16 h-14 v14 h-16 v-14 h-14 v-16 h14 Z" fill="${ac}"/>
+         <rect x="120" y="30" width="30" height="14" rx="5" fill="#dc2626"/><rect x="152" y="30" width="30" height="14" rx="5" fill="#2563eb"/>
+         ${carText(140, 140, "救護車", 18, "#ffffff")}`;
+    if (car.kind === "fire") extra = `<g transform="rotate(-5 160 34)"><rect x="58" y="24" width="204" height="7" rx="3" fill="#e5e7eb"/><rect x="58" y="40" width="204" height="7" rx="3" fill="#e5e7eb"/>${[70, 102, 134, 166, 198, 230].map((x) => `<rect x="${x}" y="24" width="7" height="23" fill="#cbd5e1"/>`).join("")}</g>`
+      + winRow(62, 2, 52, 44, 10, 32)
+      + `<circle cx="176" cy="94" r="24" fill="none" stroke="#fef3c7" stroke-width="9"/><circle cx="176" cy="94" r="7" fill="#facc15"/>
+         <rect x="34" y="122" width="252" height="10" fill="${ac}"/>
+         <rect x="228" y="30" width="34" height="14" rx="5" fill="#dc2626"/>${carText(96, 140, "消防車", 18, "#ffffff")}`;
+    if (car.kind === "icecream") extra = `<polygon points="132,54 176,54 154,20" fill="#f59e0b"/>
+      <path d="M140 42 L168 42 M146 31 L162 31" stroke="#b45309" stroke-width="3"/>
+      <circle cx="136" cy="18" r="13" fill="#f9a8d4"/><circle cx="158" cy="14" r="14" fill="#ffffff"/><circle cx="176" cy="20" r="11" fill="#93c5fd"/>`
+      + `<rect x="62" y="66" width="96" height="46" rx="8" fill="#e0f2fe" stroke="rgba(15,23,42,.25)" stroke-width="2.5"/>
+         <path d="M56 66 L164 66 L154 50 L66 50 Z" fill="${ac}"/>
+         <path d="M82 50 L76 66 M110 50 L106 66 M138 50 L136 66" stroke="#ffffff" stroke-width="7"/>
+         <rect x="34" y="118" width="252" height="10" fill="#38bdf8"/>
+         ${carText(214, 92, "雪糕", 21, "#db2777")}${carText(140, 142, "ICE CREAM", 14, "#ffffff")}`
+      + winRow(62, 1, 196, 38, 0, 30);
+  }
+  return `<svg viewBox="0 0 320 190" role="img" aria-label="${esc(car.name)}">
+    <ellipse cx="160" cy="172" rx="132" ry="10" fill="rgba(0,0,0,.38)"/>
+    <g class="car-bob">${body}${extra}
+      <rect class="car-shine" x="70" y="8" width="40" height="168" fill="#ffffff" opacity="0"/>
+      ${wheels}
+      ${sparkleSVG(292, 92, 10, "#fef9c3", 0.2)}${sparkleSVG(52, 44, 8, "#ffffff", 0.9)}
+    </g>
+    <circle class="car-puff" cx="22" cy="150" r="7" fill="#e2e8f0"/>
+    <circle class="car-puff" style="animation-delay:.7s" cx="18" cy="156" r="5" fill="#e2e8f0"/>
+    <circle class="car-puff" style="animation-delay:1.4s" cx="26" cy="144" r="6" fill="#e2e8f0"/>
+  </svg>`;
+}
+
+const CASTLE_WINGS = [
+  { id: "sisters", name: "冰雪姐妹", icon: "❄️", desc: "冰雪公主同陽光公主喺城堡最高嘅塔樓等你！" },
+  { id: "princesses", name: "夢幻公主", icon: "👑", desc: "十三位原創公主，逐位邀請佢哋入住城堡啦！" },
+  { id: "friends", name: "可愛朋友", icon: "🎀", desc: "貓咪朋友同小動物朋友都想搬入嚟住！" },
+];
+
+const CASTLE_RESIDENTS = [
+  // ---- 冰雪姐妹 (original sister princesses) ----
+  { id: "ice-princess", group: "sisters", kind: "princess", name: "冰雪公主", en: "Ice Princess", price: 100, skin: "#ffe3d3", hair: "#f5eeda", style: "braid", dress: "#7dd3fc", dress2: "#0284c7", accent: "#e0f2fe", acc: "snow", eye: "#2563eb", desc: "冰雪公主，揮揮手就落雪花！", line: "❄️ 冰雪公主：一齊玩雪啦！" },
+  { id: "sunshine-princess", group: "sisters", kind: "princess", name: "陽光公主", en: "Sunshine Princess", price: 90, skin: "#ffe0c7", hair: "#b45309", style: "twinbraid", dress: "#0f766e", dress2: "#134e4a", accent: "#db2777", acc: "bow", eye: "#0d9488", desc: "活潑勇敢嘅陽光公主，最鍾意同姐姐玩。", line: "🌻 陽光公主：今日一齊去花園玩啦！" },
+  // ---- 夢幻公主 (thirteen original princesses) ----
+  { id: "apple-princess", group: "princesses", kind: "princess", name: "蘋果公主", en: "Apple Princess", price: 50, skin: "#fff1e6", hair: "#1f2937", style: "bob", dress: "#facc15", dress2: "#2563eb", accent: "#dc2626", acc: "bow", desc: "鍾意蘋果同唱歌，成日同小動物做朋友。", line: "🍎 蘋果公主：今日天氣真好！" },
+  { id: "starlight-princess", group: "princesses", kind: "princess", name: "星光公主", en: "Starlight Princess", price: 60, skin: "#ffe3d3", hair: "#fbbf24", style: "bun", dress: "#93c5fd", dress2: "#3b82f6", accent: "#e0f2fe", acc: "headband", eye: "#2563eb", desc: "著住閃閃舞鞋，鍾意喺舞會跳舞。", line: "✨ 星光公主：一齊跳支舞啦！" },
+  { id: "rose-princess", group: "princesses", kind: "princess", name: "玫瑰公主", en: "Rose Princess", price: 60, skin: "#ffe3d3", hair: "#f59e0b", style: "wavy", dress: "#f9a8d4", dress2: "#db2777", accent: "#facc15", acc: "crown", desc: "粉紅色公主裙，喺森林同小鳥唱歌。", line: "🌹 玫瑰公主：花園嘅玫瑰開咗喇。" },
+  { id: "ocean-princess", group: "princesses", kind: "princess", name: "海洋公主", en: "Ocean Princess", price: 70, skin: "#ffe0c7", hair: "#dc2626", style: "wavy", dress: "#14b8a6", dress2: "#7c3aed", accent: "#f97316", acc: "starfish", outfit: "mermaid", eye: "#0d9488", desc: "紅頭髮海洋公主，喺海底唱歌好好聽。", line: "🧜‍♀️ 海洋公主：海浪聲好好聽呀！" },
+  { id: "story-princess", group: "princesses", kind: "princess", name: "書香公主", en: "Story Princess", price: 70, skin: "#ffe3d3", hair: "#92400e", style: "bun", dress: "#facc15", dress2: "#eab308", accent: "#f59e0b", acc: "bow", desc: "著黃色舞會裙，最鍾意睇書。", line: "📚 書香公主：呢本書嘅故事好精彩！" },
+  { id: "desert-princess", group: "princesses", kind: "princess", name: "沙漠公主", en: "Desert Princess", price: 60, skin: "#c68642", hair: "#111827", style: "ponytail", dress: "#2dd4bf", dress2: "#0d9488", accent: "#facc15", acc: "gem", outfit: "pants", desc: "鍾意喺花園睇星星，好勇敢。", line: "⭐ 沙漠公主：今晚星星好閃呀！" },
+  { id: "forest-princess", group: "princesses", kind: "princess", name: "森林公主", en: "Forest Princess", price: 50, skin: "#a16207", hair: "#1c1917", style: "long", dress: "#d6a35c", dress2: "#b45309", accent: "#2dd4bf", acc: "necklace", desc: "鍾意大自然，聽風同樹葉唱歌。", line: "🍃 森林公主：聽吓，風喺度唱歌。" },
+  { id: "courage-princess", group: "princesses", kind: "princess", name: "勇氣公主", en: "Courage Princess", price: 60, skin: "#ffd9b3", hair: "#1f2937", style: "bun", dress: "#86efac", dress2: "#f9a8d4", accent: "#dc2626", acc: "flower", outfit: "hanfu", desc: "勇敢又孝順，練武功好叻。", line: "🌸 勇氣公主：我會努力，唔會放棄！" },
+  { id: "lotus-princess", group: "princesses", kind: "princess", name: "荷花公主", en: "Lotus Princess", price: 60, skin: "#8d5524", hair: "#1c1917", style: "bun", dress: "#a7f3d0", dress2: "#059669", accent: "#fef9c3", acc: "lily", desc: "努力追夢，煮嘢食好好味。", line: "🪷 荷花公主：努力就可以夢想成真！" },
+  { id: "lantern-princess", group: "princesses", kind: "princess", name: "天燈公主", en: "Lantern Princess", price: 80, skin: "#ffe3d3", hair: "#fde68a", style: "verylong", dress: "#c4b5fd", dress2: "#8b5cf6", accent: "#f9a8d4", acc: "flower", eye: "#16a34a", desc: "金色長髮長到地下，鍾意畫畫同天燈。", line: "🏮 天燈公主：睇吓，天燈飛起喇！" },
+  { id: "archery-princess", group: "princesses", kind: "princess", name: "弓箭公主", en: "Archery Princess", price: 60, skin: "#ffe0c7", hair: "#ea580c", style: "curly", dress: "#0f766e", dress2: "#134e4a", accent: "#facc15", acc: "none", eye: "#2563eb", desc: "紅色捲髮，射箭百發百中。", line: "🏹 弓箭公主：瞄準目標，慢慢嚟！" },
+  { id: "sailing-princess", group: "princesses", kind: "princess", name: "航海公主", en: "Sailing Princess", price: 70, skin: "#b07a45", hair: "#292524", style: "wavy", dress: "#e7c496", dress2: "#dc2626", accent: "#38bdf8", acc: "shell", outfit: "island", desc: "坐船出海，海洋係佢嘅朋友。", line: "🌊 航海公主：我哋一齊揚帆出發！" },
+  { id: "guardian-princess", group: "princesses", kind: "princess", name: "守護公主", en: "Guardian Princess", price: 70, skin: "#c68642", hair: "#1c1917", style: "long", dress: "#92400e", dress2: "#f59e0b", accent: "#facc15", acc: "hat", outfit: "warrior", desc: "同朋友一齊守護家園，好勇敢。", line: "🛡️ 守護公主：我哋一齊守護城堡！" },
+  // ---- 可愛朋友 (original animal friends) ----
+  { id: "cat-friend", group: "friends", kind: "friend", species: "cat", name: "貓咪朋友", en: "Cat Friend", price: 40, c1: "#ffffff", c2: "#db2777", desc: "戴粉紅蝴蝶結，最鍾意同朋友玩。", line: "🎀 貓咪朋友：你好呀，做我朋友啦！" },
+  { id: "pink-bunny", group: "friends", kind: "friend", species: "bunny-pink", name: "粉紅兔兔", en: "Pink Bunny", price: 40, c1: "#f9a8d4", c2: "#db2777", desc: "戴粉紅頭巾，溫柔又可愛。", line: "🌸 粉紅兔兔：今日一齊食蛋糕好唔好？" },
+  { id: "starry-bunny", group: "friends", kind: "friend", species: "bunny-starry", name: "星夜兔兔", en: "Starry Bunny", price: 50, c1: "#1f2937", c2: "#f472b6", desc: "黑色頭巾加粉紅心心，型格又得意。", line: "🖤 星夜兔兔：我嘅星夜造型係咪好型？" },
+  { id: "cloud-puppy", group: "friends", kind: "friend", species: "cloud-puppy", name: "雲朵小狗", en: "Cloud Puppy", price: 50, c1: "#ffffff", c2: "#38bdf8", desc: "長長耳朵可以飛，尾巴捲捲好似雲朵。", line: "☁️ 雲朵小狗：我飛起嚟喇！" },
+  { id: "caramel-puppy", group: "friends", kind: "friend", species: "caramel-puppy", name: "焦糖小狗", en: "Caramel Puppy", price: 40, c1: "#fde68a", c2: "#92400e", desc: "戴啡色貝雷帽，最鍾意瞓覺同布甸。", line: "🍮 焦糖小狗：瞓醒食布甸喇！" },
+  { id: "frog-friend", group: "friends", kind: "friend", species: "frog", name: "青蛙朋友", en: "Frog Friend", price: 30, c1: "#4ade80", c2: "#dc2626", desc: "大眼睛青蛙，鍾意唱歌同游泳。", line: "🐸 青蛙朋友：呱呱！一齊唱歌啦！" },
+  { id: "penguin-friend", group: "friends", kind: "friend", species: "penguin", name: "企鵝朋友", en: "Penguin Friend", price: 30, c1: "#1f2937", c2: "#facc15", desc: "企鵝仔頭髮翹翹，好有型。", line: "🐧 企鵝朋友：我係最型嘅企鵝！" },
+  { id: "star-twins", group: "friends", kind: "friend", species: "twins", name: "星星雙子", en: "Star Twins", price: 60, c1: "#93c5fd", c2: "#f9a8d4", desc: "藍頭髮同粉紅頭髮嘅雙子，住喺星星上面。", line: "⭐ 星星雙子：我哋由星星嚟探你！" },
+];
+const CASTLE_RESIDENT = (id) => CASTLE_RESIDENTS.find((r) => r.id === id) || null;
+
+function bowSVG(x, y, s, colour) {
+  return `<g transform="translate(${x} ${y}) scale(${s})">
+    <ellipse cx="-11" cy="0" rx="12" ry="8" fill="${colour}" transform="rotate(-24)"/>
+    <ellipse cx="11" cy="0" rx="12" ry="8" fill="${colour}" transform="rotate(24)"/>
+    <circle r="5.5" fill="${colour}" stroke="rgba(0,0,0,.18)" stroke-width="1.5"/></g>`;
+}
+function flowerSVG(x, y, s, petal, centre = "#facc15") {
+  const petals = [0, 72, 144, 216, 288].map((a) =>
+    `<ellipse cx="0" cy="-8" rx="5.5" ry="8.5" fill="${petal}" transform="rotate(${a})"/>`).join("");
+  return `<g transform="translate(${x} ${y}) scale(${s})">${petals}<circle r="4.5" fill="${centre}"/></g>`;
+}
+
+/** Draw one princess as animated SVG: bobbing, waving, blinking, swaying. */
+function princessSVG(p) {
+  const hair = p.hair, skin = p.skin;
+  let hairBack = "", hairFrontExtra = "";
+  if (["long", "wavy", "verylong"].includes(p.style)) {
+    const depth = p.style === "verylong" ? 238 : 208;
+    hairBack = `<path d="M64 66 C56 30 78 22 100 22 C122 22 144 30 136 66 C146 116 144 ${depth - 30} 132 ${depth} C124 ${depth - 34} 126 150 124 116 L76 116 C74 150 76 ${depth - 34} 68 ${depth} C56 ${depth - 30} 54 116 64 66 Z" fill="${hair}"/>
+      <path d="M70 84 C66 130 68 168 74 ${depth - 18} M130 84 C134 130 132 168 126 ${depth - 18}" stroke="rgba(255,255,255,.35)" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  } else if (p.style === "braid" || p.style === "twinbraid") {
+    hairBack = `<path d="M64 66 C56 30 78 22 100 22 C122 22 144 30 136 66 C142 104 140 140 132 168 L124 116 L76 116 L68 168 C60 140 58 104 64 66 Z" fill="${hair}"/>`;
+    const braid = (x0, dir) => [0, 1, 2, 3, 4].map((i) =>
+      `<circle cx="${x0 + dir * (i % 2 ? 5 : -2)}" cy="${104 + i * 17}" r="${11 - i}" fill="${hair}" stroke="rgba(0,0,0,.12)" stroke-width="1.5"/>`).join("")
+      + bowSVG(x0 + dir * 2, 196, 0.8, p.accent);
+    hairFrontExtra = p.style === "braid" ? braid(128, 1) : braid(70, -1) + braid(130, 1);
+  } else if (p.style === "bob") {
+    hairBack = `<path d="M62 78 C56 34 78 22 100 22 C122 22 144 34 138 78 C140 100 134 112 126 116 L74 116 C66 112 60 100 62 78 Z" fill="${hair}"/>`;
+  } else if (p.style === "curly") {
+    hairBack = [[66, 52, 20], [82, 34, 21], [104, 30, 21], [126, 38, 20], [138, 58, 19], [60, 80, 17], [142, 82, 17], [64, 108, 15], [138, 110, 15]]
+      .map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${hair}"/>`).join("");
+  } else if (p.style === "ponytail") {
+    hairBack = `<path d="M132 40 C162 52 168 104 154 150 C146 164 130 156 132 140 C140 104 136 72 124 54 Z" fill="${hair}"/>
+      <circle cx="130" cy="44" r="8" fill="${p.accent}"/>`;
+  } else if (p.style === "bun") {
+    hairBack = `<circle cx="100" cy="24" r="17" fill="${hair}"/>
+      <path d="M88 18 Q100 8 112 18" stroke="rgba(255,255,255,.4)" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  }
+
+  let outfit = "";
+  const gown = `<g class="pr-dress">
+      <path d="M100 112 C74 146 56 194 46 230 Q100 244 154 230 C144 194 126 146 100 112 Z" fill="${p.dress}"/>
+      <path d="M100 122 C86 152 76 192 70 228 Q100 236 130 228 C124 192 114 152 100 122 Z" fill="${p.dress2}" opacity=".45"/>
+      <path d="M52 222 Q64 210 76 222 Q88 210 100 222 Q112 210 124 222 Q136 210 148 222" fill="none" stroke="${p.accent}" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <path d="M82 90 L118 90 L112 122 L88 122 Z" fill="${p.dress2}"/>
+    <rect x="86" y="114" width="28" height="9" rx="4" fill="${p.accent}"/>
+    <circle cx="100" cy="102" r="6" fill="${p.accent}" stroke="#fff" stroke-width="2"/>`;
+  if (p.outfit === "mermaid") {
+    outfit = `<g class="pr-dress"><path d="M86 116 Q78 160 88 196 Q94 218 76 230 Q100 240 118 226 Q104 214 112 192 Q122 156 114 116 Z" fill="${p.dress}"/>
+      <path d="M76 230 Q60 216 58 200 Q76 204 86 216 Q94 202 112 198 Q110 216 118 226 Q100 240 76 230 Z" fill="${p.accent}" opacity=".85"/>
+      <path d="M84 150 Q100 160 116 150 M86 178 Q100 188 114 178" stroke="rgba(255,255,255,.5)" stroke-width="4" fill="none"/></g>
+      <path d="M82 90 L118 90 L114 120 L86 120 Z" fill="${p.dress2}"/>
+      <circle cx="91" cy="102" r="9" fill="${p.dress2}"/><circle cx="109" cy="102" r="9" fill="${p.dress2}"/>`;
+  } else if (p.outfit === "pants") {
+    outfit = `<g class="pr-dress"><path d="M84 124 L70 196 Q68 224 84 228 L96 228 L100 160 L104 228 L118 228 Q134 224 131 196 L117 124 Z" fill="${p.dress}"/>
+      <rect x="68" y="218" width="30" height="11" rx="5" fill="${p.dress2}"/><rect x="103" y="218" width="30" height="11" rx="5" fill="${p.dress2}"/></g>
+      <path d="M82 90 L118 90 L114 116 L86 116 Z" fill="${p.dress2}"/>
+      <rect x="84" y="114" width="32" height="11" rx="5" fill="${p.accent}"/><circle cx="100" cy="119" r="6" fill="#38bdf8"/>`;
+  } else if (p.outfit === "island") {
+    outfit = `<g class="pr-dress"><path d="M82 122 L62 222 Q100 236 138 222 L118 122 Z" fill="${p.dress}"/>
+      <path d="M70 200 L66 224 M86 206 L84 230 M100 208 L100 233 M114 206 L116 230 M130 200 L134 224" stroke="#b45309" stroke-width="4" stroke-linecap="round"/>
+      <path d="M74 150 Q100 162 126 150" stroke="${p.accent}" stroke-width="6" fill="none"/></g>
+      <path d="M82 90 L118 90 L114 124 L86 124 Z" fill="${p.dress2}"/>
+      <path d="M84 98 Q100 108 116 98" stroke="#fef3c7" stroke-width="5" fill="none"/>`;
+  } else if (p.outfit === "warrior") {
+    outfit = `<g class="pr-dress"><path d="M84 124 L76 222 L96 222 L100 164 L105 222 L126 222 L117 124 Z" fill="${p.dress}"/>
+      <rect x="72" y="216" width="27" height="12" rx="5" fill="#451a03"/><rect x="102" y="216" width="27" height="12" rx="5" fill="#451a03"/></g>
+      <path d="M80 88 L120 88 L116 126 L84 126 Z" fill="${p.dress2}"/>
+      <path d="M84 92 L116 122 M116 92 L84 122" stroke="${p.accent}" stroke-width="5"/>
+      <rect x="83" y="118" width="34" height="10" rx="4" fill="#451a03"/>`;
+  } else if (p.outfit === "hanfu") {
+    outfit = gown + `<path d="M86 92 L104 116 M114 92 L96 116" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>`;
+  } else {
+    outfit = gown;
+  }
+
+  let acc = "";
+  if (p.acc === "tiara") acc = `<path d="M80 40 Q100 22 120 40" fill="none" stroke="#facc15" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="28" r="6" fill="#38bdf8" stroke="#facc15" stroke-width="2.5"/>`;
+  else if (p.acc === "crown") acc = `<polygon points="80,42 86,18 96,34 100,14 104,34 114,18 120,42" fill="#facc15" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/><circle cx="100" cy="34" r="4.5" fill="#dc2626"/>`;
+  else if (p.acc === "bow") acc = bowSVG(122, 34, 1.05, p.accent === "#f9a8d4" ? "#db2777" : p.accent);
+  else if (p.acc === "flower") acc = flowerSVG(124, 38, 1.05, "#f9a8d4") + flowerSVG(112, 28, 0.75, "#ffffff");
+  else if (p.acc === "lily") acc = flowerSVG(124, 36, 1.15, "#ffffff", "#a7f3d0");
+  else if (p.acc === "headband") acc = `<path d="M68 58 Q72 28 100 26 Q128 28 132 58" fill="none" stroke="${p.accent}" stroke-width="7" stroke-linecap="round"/>`;
+  else if (p.acc === "snow") acc = `<g stroke="#e0f2fe" stroke-width="3.5" stroke-linecap="round"><path d="M124 24 V46 M113 35 H135 M116 27 L132 43 M132 27 L116 43"/></g><circle cx="124" cy="35" r="4" fill="#ffffff"/>`;
+  else if (p.acc === "starfish") acc = `<path d="M124 22 L128 32 L139 32 L130 39 L133 50 L124 43 L115 50 L118 39 L109 32 L120 32 Z" fill="#f97316"/>`;
+  else if (p.acc === "gem") acc = `<path d="M74 44 Q100 28 126 44" fill="none" stroke="#facc15" stroke-width="4"/><polygon points="100,34 108,44 100,56 92,44" fill="#38bdf8" stroke="#facc15" stroke-width="2.5"/>`;
+  else if (p.acc === "necklace" || p.acc === "shell") acc = `<path d="M84 92 Q100 106 116 92" fill="none" stroke="${p.accent}" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="102" r="6" fill="${p.accent}" stroke="#fff" stroke-width="2"/>`;
+  else if (p.acc === "hat") acc = `<polygon points="100,2 142,44 58,44" fill="#e7c496" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="100" cy="45" rx="46" ry="8" fill="#d6a35c"/>`;
+
+  const eye = p.eye || "#4a2c14";
+  return `<svg viewBox="0 0 200 250" role="img" aria-label="${esc(p.name)}">
+    ${sparkleSVG(28, 52, 10, "#f9a8d4")}${sparkleSVG(172, 40, 12, "#fde047", 0.6)}${sparkleSVG(178, 150, 9, "#93c5fd", 1.1)}${sparkleSVG(22, 168, 8, "#fde047", 0.3)}
+    <ellipse cx="100" cy="240" rx="52" ry="8" fill="rgba(219,39,119,.18)"/>
+    <g class="pr-bob">
+      ${hairBack}
+      <path d="M84 98 Q64 116 58 142" fill="none" stroke="${skin}" stroke-width="14" stroke-linecap="round"/>
+      <circle cx="57" cy="146" r="8" fill="${skin}"/>
+      ${outfit}
+      <g class="pr-arm">
+        <path d="M116 98 Q138 84 146 60" fill="none" stroke="${skin}" stroke-width="14" stroke-linecap="round"/>
+        <circle cx="148" cy="55" r="9" fill="${skin}"/>
+        <path d="M148 46 L144 36 M154 48 L154 37 M141 49 L134 41" stroke="${skin}" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <circle cx="82" cy="96" r="13" fill="${p.dress2}"/><circle cx="118" cy="96" r="13" fill="${p.dress2}"/>
+      <rect x="91" y="84" width="18" height="18" rx="7" fill="${skin}"/>
+      <circle cx="66" cy="66" r="8" fill="${skin}"/><circle cx="134" cy="66" r="8" fill="${skin}"/>
+      <circle cx="100" cy="64" r="35" fill="${skin}"/>
+      <g class="pr-eyes">
+        <ellipse cx="87" cy="66" rx="6.5" ry="8" fill="#ffffff"/><ellipse cx="113" cy="66" rx="6.5" ry="8" fill="#ffffff"/>
+        <circle cx="87" cy="67" r="4.2" fill="${eye}"/><circle cx="113" cy="67" r="4.2" fill="${eye}"/>
+        <circle cx="88.5" cy="65" r="1.5" fill="#ffffff"/><circle cx="114.5" cy="65" r="1.5" fill="#ffffff"/>
+        <path d="M80 60 Q87 55 94 60 M106 60 Q113 55 120 60" stroke="#1f2937" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      </g>
+      <path d="M79 52 Q87 48 95 52 M105 52 Q113 48 121 52" stroke="rgba(60,35,15,.65)" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M100 70 Q103 76 99 79" stroke="rgba(160,90,50,.7)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M88 84 Q100 94 112 84" stroke="#be123c" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <circle cx="76" cy="80" r="7" fill="#f9a8d4" opacity=".65"/><circle cx="124" cy="80" r="7" fill="#f9a8d4" opacity=".65"/>
+      <path d="M65 64 C62 34 80 24 100 24 C120 24 138 34 135 64 C128 44 116 37 100 37 C84 37 72 44 65 64 Z" fill="${hair}"/>
+      <path d="M100 27 C88 33 78 42 72 54 M100 27 C112 33 122 42 128 54" stroke="rgba(255,255,255,.4)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      ${hairFrontExtra}${acc}
+    </g>
+  </svg>`;
+}
+
+/** Draw one cute animal friend as animated chibi SVG. */
+function friendSVG(p) {
+  const c1 = p.c1, c2 = p.c2;
+  const face = (eyesY = 96) => `<g class="pr-eyes">
+      <ellipse cx="82" cy="${eyesY}" rx="5" ry="7.5" fill="#1f2937"/><ellipse cx="118" cy="${eyesY}" rx="5" ry="7.5" fill="#1f2937"/>
+      <circle cx="83.5" cy="${eyesY - 2.5}" r="1.7" fill="#ffffff"/><circle cx="119.5" cy="${eyesY - 2.5}" r="1.7" fill="#ffffff"/></g>
+    <circle cx="68" cy="${eyesY + 13}" r="8" fill="#f9a8d4" opacity=".7"/><circle cx="132" cy="${eyesY + 13}" r="8" fill="#f9a8d4" opacity=".7"/>`;
+  const armWave = (colour) => `<g class="pr-arm"><path d="M132 168 Q154 156 160 134" fill="none" stroke="${colour}" stroke-width="15" stroke-linecap="round"/><circle cx="161" cy="130" r="10" fill="${colour}"/></g>
+    <path d="M68 168 Q50 180 46 198" fill="none" stroke="${colour}" stroke-width="15" stroke-linecap="round"/><circle cx="45" cy="202" r="10" fill="${colour}"/>`;
+  const feet = (colour) => `<ellipse cx="78" cy="234" rx="17" ry="9" fill="${colour}"/><ellipse cx="122" cy="234" rx="17" ry="9" fill="${colour}"/>`;
+  let inner = "";
+
+  if (p.species === "cat") {
+    inner = `${armWave("#ffffff")}
+      <path d="M72 156 L128 156 L134 226 Q100 236 66 226 Z" fill="${c2}"/>
+      <rect x="72" y="142" width="56" height="26" rx="10" fill="#facc15"/>
+      <circle cx="86" cy="172" r="5" fill="#ffffff"/><circle cx="114" cy="172" r="5" fill="#ffffff"/>
+      ${feet("#db2777")}
+      <polygon points="58,58 66,24 92,44" fill="#ffffff" stroke="rgba(0,0,0,.12)" stroke-width="2.5"/>
+      <polygon points="142,58 134,24 108,44" fill="#ffffff" stroke="rgba(0,0,0,.12)" stroke-width="2.5"/>
+      <ellipse cx="100" cy="92" rx="52" ry="46" fill="#ffffff" stroke="rgba(0,0,0,.10)" stroke-width="2.5"/>
+      ${face(92)}<ellipse cx="100" cy="104" rx="7" ry="5" fill="#facc15"/>
+      <path d="M52 96 L34 92 M54 108 L38 112 M148 96 L166 92 M146 108 L162 112" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/>
+      ${bowSVG(136, 44, 1.25, c2)}`;
+  } else if (p.species === "bunny-pink" || p.species === "bunny-starry") {
+    const hood = p.species === "bunny-pink" ? c1 : c1;
+    const ears = p.species === "bunny-pink"
+      ? `<path class="pr-ear" d="M58 52 Q34 96 44 150 Q58 158 66 140 Q62 96 70 62 Z" fill="${hood}"/>
+         <path class="pr-ear" d="M142 52 Q166 96 156 150 Q142 158 134 140 Q138 96 130 62 Z" fill="${hood}"/>`
+      : `<path class="pr-ear" d="M60 56 L48 10 L88 38 Z" fill="${hood}"/><circle cx="48" cy="12" r="9" fill="${c2}"/>
+         <path class="pr-ear" d="M140 56 L152 10 L112 38 Z" fill="${hood}"/><circle cx="152" cy="12" r="9" fill="${c2}"/>
+         <path d="M140 196 Q172 190 170 162" fill="none" stroke="${hood}" stroke-width="7" stroke-linecap="round"/>
+         <polygon points="170,146 182,166 158,166" fill="${hood}"/>`;
+    inner = `${ears}${armWave("#ffffff")}
+      <path d="M74 154 L126 154 L140 226 Q100 238 60 226 Z" fill="${p.species === "bunny-pink" ? "#f472b6" : "#1f2937"}"/>
+      ${p.species === "bunny-pink" ? flowerSVG(100, 186, 1.2, "#ffffff") : `<path d="M100 200 C84 184 78 172 88 164 C96 158 104 164 100 172 C96 164 104 158 112 164 C122 172 116 184 100 200 Z" fill="${c2}"/>`}
+      ${feet(p.species === "bunny-pink" ? "#db2777" : "#111827")}
+      <ellipse cx="100" cy="88" rx="54" ry="50" fill="${hood}"/>
+      <ellipse cx="100" cy="98" rx="42" ry="38" fill="#ffffff"/>
+      ${face(96)}<ellipse cx="100" cy="108" rx="6" ry="4.5" fill="#f9a8d4"/>
+      <path d="M92 118 Q100 124 108 118" stroke="#be123c" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      ${p.species === "bunny-pink" ? bowSVG(138, 52, 1.1, "#ffffff") : `<path d="M100 62 C90 50 82 44 88 36 C94 30 100 36 100 42 C100 36 106 30 112 36 C118 44 110 50 100 62 Z" fill="${c2}"/>`}`;
+  } else if (p.species === "cloud-puppy") {
+    inner = `<path class="pr-ear" d="M56 62 Q24 92 34 146 Q50 156 60 134 Q56 96 66 72 Z" fill="#ffffff" stroke="rgba(0,0,0,.10)" stroke-width="2.5"/>
+      <path class="pr-ear" d="M144 62 Q176 92 166 146 Q150 156 140 134 Q144 96 134 72 Z" fill="#ffffff" stroke="rgba(0,0,0,.10)" stroke-width="2.5"/>
+      <path d="M138 204 Q168 204 164 182 Q160 166 146 172 Q136 177 142 188" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+      ${armWave("#ffffff")}
+      <path d="M72 156 L128 156 L134 226 Q100 236 66 226 Z" fill="${c2}"/>
+      <rect x="74" y="142" width="52" height="24" rx="10" fill="#ffffff"/>
+      ${feet("#0284c7")}
+      <ellipse cx="100" cy="92" rx="52" ry="46" fill="#ffffff" stroke="rgba(0,0,0,.10)" stroke-width="2.5"/>
+      <g class="pr-eyes"><ellipse cx="82" cy="92" rx="6" ry="9" fill="#0284c7"/><ellipse cx="118" cy="92" rx="6" ry="9" fill="#0284c7"/>
+      <circle cx="84" cy="89" r="2" fill="#ffffff"/><circle cx="120" cy="89" r="2" fill="#ffffff"/></g>
+      <circle cx="68" cy="106" r="9" fill="#f9a8d4" opacity=".8"/><circle cx="132" cy="106" r="9" fill="#f9a8d4" opacity=".8"/>
+      <path d="M92 106 Q100 114 108 106" stroke="#0369a1" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      ${bowSVG(100, 150, 0.95, "#38bdf8")}`;
+  } else if (p.species === "caramel-puppy") {
+    inner = `<path class="pr-ear" d="M56 60 Q36 92 48 122 Q64 126 68 104 Q64 78 70 62 Z" fill="${c2}"/>
+      <path class="pr-ear" d="M144 60 Q164 92 152 122 Q136 126 132 104 Q136 78 130 62 Z" fill="${c2}"/>
+      ${armWave(c1)}
+      <ellipse cx="100" cy="192" rx="42" ry="44" fill="${c1}"/>
+      <ellipse cx="100" cy="202" rx="26" ry="30" fill="#fff7ed"/>
+      ${feet(c2)}
+      <ellipse cx="100" cy="92" rx="54" ry="48" fill="${c1}"/>
+      ${face(94)}<ellipse cx="100" cy="104" rx="7" ry="5" fill="#451a03"/>
+      <path d="M88 116 Q94 110 100 116 Q106 110 112 116" stroke="#451a03" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="104" cy="42" rx="34" ry="15" fill="${c2}" transform="rotate(-8 104 42)"/>
+      <circle cx="128" cy="32" r="7" fill="${c2}"/>`;
+  } else if (p.species === "frog") {
+    inner = `${armWave(c1)}
+      <path d="M72 156 L128 156 L134 226 Q100 236 66 226 Z" fill="#ffffff"/>
+      <path d="M70 176 H131 M68 198 H133" stroke="${c2}" stroke-width="11"/>
+      ${feet("#16a34a")}
+      <ellipse cx="100" cy="100" rx="56" ry="46" fill="${c1}"/>
+      <circle cx="76" cy="56" r="21" fill="${c1}"/><circle cx="124" cy="56" r="21" fill="${c1}"/>
+      <circle cx="76" cy="56" r="16" fill="#ffffff"/><circle cx="124" cy="56" r="16" fill="#ffffff"/>
+      <g class="pr-eyes"><circle cx="76" cy="58" r="7" fill="#1f2937"/><circle cx="124" cy="58" r="7" fill="#1f2937"/>
+      <circle cx="78.5" cy="55" r="2.4" fill="#ffffff"/><circle cx="126.5" cy="55" r="2.4" fill="#ffffff"/></g>
+      <circle cx="62" cy="112" r="10" fill="#f9a8d4"/><circle cx="138" cy="112" r="10" fill="#f9a8d4"/>
+      <path d="M78 112 Q100 130 122 112" stroke="#14532d" stroke-width="4.5" fill="none" stroke-linecap="round"/>`;
+  } else if (p.species === "penguin") {
+    inner = `${armWave(c1)}
+      <ellipse cx="100" cy="188" rx="44" ry="50" fill="${c1}"/>
+      <ellipse cx="100" cy="200" rx="27" ry="34" fill="#ffffff"/>
+      ${feet(c2)}
+      <polygon points="66,52 74,16 90,42 100,10 110,42 126,16 134,52" fill="${c1}"/>
+      <ellipse cx="100" cy="92" rx="52" ry="48" fill="${c1}"/>
+      <g class="pr-eyes"><ellipse cx="82" cy="88" rx="7" ry="10" fill="#ffffff"/><ellipse cx="118" cy="88" rx="7" ry="10" fill="#ffffff"/>
+      <circle cx="82" cy="90" r="4" fill="#1f2937"/><circle cx="118" cy="90" r="4" fill="#1f2937"/></g>
+      <path d="M72 74 L92 80 M128 74 L108 80" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+      <polygon points="100,98 118,108 100,120 82,108" fill="${c2}"/>
+      <circle cx="64" cy="110" r="8" fill="#f9a8d4" opacity=".75"/><circle cx="136" cy="110" r="8" fill="#f9a8d4" opacity=".75"/>`;
+  } else { // star twins: blue-haired and pink-haired, side by side
+    const mini = (cx, hair, dress, star) => `
+      <path d="M${cx - 20} 158 L${cx + 20} 158 L${cx + 28} 226 Q${cx} 234 ${cx - 28} 226 Z" fill="${dress}"/>
+      <path d="M${cx + 18} 166 Q${cx + 34} 154 ${cx + 36} 138" fill="none" stroke="#ffe3d3" stroke-width="11" stroke-linecap="round"/>
+      <circle cx="${cx}" cy="104" r="34" fill="#ffe3d3"/>
+      <path d="M${cx - 36} 104 C${cx - 40} 66 ${cx - 18} 56 ${cx} 56 C${cx + 18} 56 ${cx + 40} 66 ${cx + 36} 104 C${cx + 30} 80 ${cx + 16} 72 ${cx} 72 C${cx - 16} 72 ${cx - 30} 80 ${cx - 36} 104 Z" fill="${hair}"/>
+      <circle cx="${cx - 34}" cy="118" r="11" fill="${hair}"/><circle cx="${cx + 34}" cy="118" r="11" fill="${hair}"/>
+      <g class="pr-eyes"><ellipse cx="${cx - 12}" cy="106" rx="4" ry="6" fill="#1f2937"/><ellipse cx="${cx + 12}" cy="106" rx="4" ry="6" fill="#1f2937"/></g>
+      <path d="M${cx - 8} 120 Q${cx} 127 ${cx + 8} 120" stroke="#be123c" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <circle cx="${cx - 22}" cy="116" r="6" fill="#f9a8d4" opacity=".8"/><circle cx="${cx + 22}" cy="116" r="6" fill="#f9a8d4" opacity=".8"/>
+      ${sparkleSVG(cx + 24, 62, 11, star)}`;
+    inner = mini(56, "#93c5fd", "#dbeafe", "#fde047") + mini(144, "#f9a8d4", "#fce7f3", "#f9a8d4");
+  }
+  return `<svg viewBox="0 0 200 250" role="img" aria-label="${esc(p.name)}">
+    ${sparkleSVG(26, 46, 10, "#f9a8d4")}${sparkleSVG(174, 38, 11, "#fde047", 0.6)}${sparkleSVG(180, 160, 8, "#93c5fd", 1.1)}
+    <ellipse cx="100" cy="240" rx="54" ry="8" fill="rgba(219,39,119,.18)"/>
+    <g class="pr-bob">${inner}</g>
+  </svg>`;
+}
+function residentSVG(r) {
+  return r.kind === "friend" ? friendSVG(r) : princessSVG(r);
+}
+
 /* ===== js/state.js ===== */
 // OT Play — state: one store, one save path, used by games AND home activities.
 // Fix for the audit bug: home-activity completions used to disappear after
@@ -1146,6 +1837,10 @@ function ensureStudent(st) {
   if (!Array.isArray(st.character.owned)) st.character.owned = [];
   if (typeof st.character.gender !== "string") st.character.gender = "boy";
   if (typeof st.character.name !== "string") st.character.name = "";
+  // Reward worlds: chosen world + owned garage cars / castle residents.
+  if (st.rewardWorld !== "garage" && st.rewardWorld !== "castle") st.rewardWorld = "";
+  if (!Array.isArray(st.garage)) st.garage = [];
+  if (!Array.isArray(st.castle)) st.castle = [];
   return st;
 }
 
@@ -1155,6 +1850,7 @@ function newStudent(name, level) {
     goals: ["saccadic", "visual-scanning", "visual-discrimination"],
     week: [], levels: {}, durations: {}, done: {}, stars: 0, badges: [],
     coins: 0, coinLog: [], character: defaultCharacter(),
+    rewardWorld: "", garage: [], castle: [],
   };
 }
 
@@ -1260,6 +1956,40 @@ function buyItem(code, itemId) {
   if (st.coinLog.length > 200) st.coinLog.length = 200;
   save();
   return { ok: true, coins: st.coins };
+}
+
+/**
+ * Buy a reward-world collectible: a garage car (kind "garage") or a
+ * castle resident (kind "castle"). Same rules as the shop — never
+ * deducts on failure, logs the spend in the coin history.
+ */
+function buyReward(code, kind, id) {
+  const st = ensureStudent(S.students[code]);
+  const item = kind === "garage" ? GARAGE_CAR(id) : CASTLE_RESIDENT(id);
+  if (!st || !item) return { ok: false, reason: "找不到此獎勵" };
+  const owned = kind === "garage" ? st.garage : st.castle;
+  if (owned.includes(id)) return { ok: false, reason: "已經擁有" };
+  if ((st.coins || 0) < item.price) return { ok: false, reason: "金幣唔夠" };
+  st.coins -= item.price;
+  owned.push(id);
+  st.rewardWorld = kind;
+  st.coinLog.unshift({
+    t: Date.now(), date: fmtDate(Date.now()),
+    activity: kind === "garage" ? `夢想車庫購買：${item.name}` : `夢幻城堡邀請：${item.name} 入住`,
+    coins: -item.price, reason: kind === "garage" ? "買車" : "邀請入住城堡",
+  });
+  if (st.coinLog.length > 200) st.coinLog.length = 200;
+  save();
+  return { ok: true, coins: st.coins };
+}
+
+/** Remember which reward world the child picked (switchable any time). */
+function chooseRewardWorld(code, world) {
+  const st = ensureStudent(S.students[code]);
+  if (!st || (world !== "garage" && world !== "castle")) return false;
+  st.rewardWorld = world;
+  save();
+  return true;
 }
 
 /** Equip an owned item (one at a time per category). Returns true/false. */
@@ -1428,10 +2158,12 @@ function seedDemo() {
   const st = newStudent("小宇（示範）", "K3");
   st.week = ["g02", "g08", "g16"];
   st.levels = { g02: "Level 1", g08: "Level 1", g16: "Level 1" };
-  // Demo starts with 30 coins so Pui can try the shop straight away
-  // (enough for one cheap item). Coins are earned by training after that.
-  st.coins = 30;
-  st.coinLog = [{ t: Date.now(), date: "", activity: "示範開始金幣", coins: 30, reason: "試用示範資料" }];
+  // Demo starts with 120 coins so Pui can try the shop, the dream
+  // garage and the dream castle straight away (e.g. a taxi + a
+  // minibus, or a princess or two). Coins are earned by training
+  // after that.
+  st.coins = 120;
+  st.coinLog = [{ t: Date.now(), date: "", activity: "示範開始金幣", coins: 120, reason: "試用示範資料" }];
   st.character.gender = "boy";
   st.character.name = "小宇";
   // The demo code is generated at runtime, like any new child — it is not
@@ -4922,10 +5654,10 @@ function renderLanding(content, app) {
     <p>為 K1 / K2 / K3 小朋友而設的職能治療家居訓練平台：<strong>31 款屏幕遊戲</strong> + <strong>14 款家居活動</strong>，按治療目標編排每週訓練。</p>
     <div class="steps">
       <div class="step-card"><span class="num">1</span><strong>治療師編排</strong><br>治療師為每位小朋友選擇訓練目標，編排每週活動、難度（Level 1–5）及時間（約 1–5 分鐘）。</div>
-      <div class="step-card"><span class="num">2</span><strong>小朋友在家玩</strong><br>小朋友用專屬訓練碼登入，完成每週任務，儲星星同金幣，換取「本週小明星」徽章，仲可以去商店買超人裝備、公主裙同寵物，打扮自己的超人／公主角色。</div>
+      <div class="step-card"><span class="num">2</span><strong>小朋友在家玩</strong><br>小朋友用專屬訓練碼登入，完成每週任務，儲星星同金幣，換取「本週小明星」徽章，仲可以揀獎勵世界：去 5 層樓「夢想車庫」買車收藏，或者去「夢幻城堡」邀請原創公主同可愛朋友入住；亦可以去商店買超人裝備、公主裙同寵物。</div>
       <div class="step-card"><span class="num">3</span><strong>家長及治療師跟進</strong><br>家長可查看訓練紀錄及留言；治療師可按進度調整下週方案。</div>
     </div>
-    <p class="muted">適合對象：正在接受兒童職能治療、需要家居訓練的 K1–K3 小朋友及其家長。新加入七巧板、人海尋寶、中文字鏡像、線條控筆、數字描寫同筆畫順序等 6 款遊戲；迷宮同線條小火車而家逐關推進，唔會完成一次就完。遊戲以繁體中文為主，目標名稱附英文。整個網站都有輕柔背景音樂（右上角 🔊 / 🔇 隨時開關），完成訓練可賺金幣去商店買超人裝備同公主裙，仲有會動的超人男孩／公主女孩陪你玩。</p>
+    <p class="muted">適合對象：正在接受兒童職能治療、需要家居訓練的 K1–K3 小朋友及其家長。新加入七巧板、人海尋寶、中文字鏡像、線條控筆、數字描寫同筆畫順序等 6 款遊戲；迷宮同線條小火車而家逐關推進，唔會完成一次就完。遊戲以繁體中文為主，目標名稱附英文。整個網站都有輕柔背景音樂（右上角 🔊 / 🔇 隨時開關），完成訓練可賺金幣，揀去「夢想車庫」儲齊 15 架車（香港的士、小巴、雙層巴士、豪華房車、紅色超跑、F1 賽車……），或者去「夢幻城堡」邀請冰雪公主、陽光公主、夢幻公主同可愛朋友入住，仲有會動的超人男孩／公主女孩陪你玩。</p>
     <div class="row left"><button class="btn secondary" type="button" id="soundToggle">${audio.enabled() ? "🔊 音樂：開" : "🔇 音樂：關"}</button><span class="muted">今次開啟期間會記住音樂設定；音樂只會喺你第一次撳畫面之後先開始，唔會自動響起。</span></div>
   </section>
 
@@ -4966,7 +5698,7 @@ function renderLanding(content, app) {
 
   <section class="panel">
     <h2>🔒 關於私隱 — 請先閱讀</h2>
-    <p>這個版本<strong>只在今次開啟期間保留資料</strong>，沒有後端伺服器、沒有真正帳戶系統，也不會把資料上傳到任何地方。關閉或重新載入頁面後，紀錄、金幣同商店物品會重設。</p>
+    <p>這個版本<strong>只在今次開啟期間保留資料</strong>，沒有後端伺服器、沒有真正帳戶系統，也不會把資料上傳到任何地方。關閉或重新載入頁面後，紀錄、金幣、商店物品、車庫收藏同城堡住客會重設。</p>
     <p><strong>不適合在未有妥善安排下儲存可識別的真實客戶紀錄。</strong>如要為真實客戶使用，請先建立有帳戶、加密及備份的後端系統，並取得家長同意。示範資料與真實資料請分開使用。</p>
   </section>`;
 
@@ -5049,6 +5781,8 @@ function renderChild(content, app) {
     <div class="row left child-rewards-row">
       <span class="coin-balance small"><span class="coin-big">🪙</span><b>${st.coins || 0}</b><span class="muted">金幣</span></span>
       <button class="btn secondary" type="button" id="toRewards">🏆 獎勵</button>
+      <button class="btn secondary" type="button" id="toGarage">🏎️ 夢想車庫（${(st.garage || []).length}/${GARAGE_CARS.length}）</button>
+      <button class="btn secondary" type="button" id="toCastle">🏰 夢幻城堡（${(st.castle || []).length}/${CASTLE_RESIDENTS.length}）</button>
       <button class="btn secondary" type="button" id="toShop">🛍️ 商店</button>
       <button class="btn secondary" type="button" id="toChar">🧒 我的角色</button>
     </div>
@@ -5086,6 +5820,10 @@ function renderChild(content, app) {
   if (toR) toR.addEventListener("click", () => app.go("rewards"));
   const toS = content.querySelector("#toShop");
   if (toS) toS.addEventListener("click", () => app.go("shop"));
+  const toG = content.querySelector("#toGarage");
+  if (toG) toG.addEventListener("click", () => app.go("garage"));
+  const toCa = content.querySelector("#toCastle");
+  if (toCa) toCa.addEventListener("click", () => app.go("castle"));
   const toC = content.querySelector("#toChar");
   if (toC) toC.addEventListener("click", () => app.go("character"));
   const mini = content.querySelector("#charMini");
@@ -5306,7 +6044,7 @@ function renderTherapist(content, app) {
       <button class="btn secondary" type="button" id="resetDone">重設完成進度</button>
       ${Object.keys(S.students).length > 1 ? `<button class="btn secondary" type="button" id="delChild">刪除此學童</button>` : ""}
     </div>
-    <p class="muted">重設只會清除本週完成進度、星星同徽章；<b>金幣、商店買咗嘅嘢、角色設定同金幣紀錄唔會被重設</b>。</p>
+    <p class="muted">重設只會清除本週完成進度、星星同徽章；<b>金幣、商店買咗嘅嘢、車庫收藏、城堡住客、角色設定同金幣紀錄唔會被重設</b>。</p>
   </div>
 
   <div class="two top">
@@ -5528,12 +6266,20 @@ function renderRewards(content, app) {
   const earned = log.filter((e) => e.coins > 0).reduce((s, e) => s + e.coins, 0);
   const spent = log.filter((e) => e.coins < 0).reduce((s, e) => s - e.coins, 0);
   const owned = (st.character && st.character.owned) || [];
-  const cheapest = SHOP_ITEMS.filter((i) => !owned.includes(i.id)).sort((a, b) => a.price - b.price)[0];
+  const cheapest = [
+    ...SHOP_ITEMS.filter((i) => !owned.includes(i.id)).map((i) => ({ ...i, where: "商店" })),
+    ...GARAGE_CARS.filter((c) => !(st.garage || []).includes(c.id)).map((c) => ({ ...c, where: "夢想車庫" })),
+    ...CASTLE_RESIDENTS.filter((r) => !(st.castle || []).includes(r.id)).map((r) => ({ ...r, where: "夢幻城堡" })),
+  ].sort((a, b) => a.price - b.price)[0];
   const nextHint = cheapest
     ? (coins >= cheapest.price
-      ? `你而家夠金幣買「${cheapest.name}」喇！去商店睇睇！`
-      : `再儲 ${cheapest.price - coins} 個金幣，就可以買「${cheapest.name}」（${cheapest.price} 金幣）！`)
-    : "你已經買晒商店所有物品，好犀利！";
+      ? `你而家夠金幣買「${cheapest.name}」喇！去${cheapest.where}睇睇！`
+      : `再儲 ${cheapest.price - coins} 個金幣，就可以買「${cheapest.name}」（${cheapest.price} 金幣，喺${cheapest.where}）！`)
+    : "你已經買晒商店、車庫同城堡所有嘢，好犀利！";
+  const garageOwned = (st.garage || []).length;
+  const castleOwned = (st.castle || []).length;
+  const garagePct = Math.round((garageOwned / GARAGE_CARS.length) * 100);
+  const castlePct = Math.round((castleOwned / CASTLE_RESIDENTS.length) * 100);
 
   content.innerHTML = `<div class="panel rewards-hero">
     <div class="row"><div>
@@ -5554,7 +6300,35 @@ function renderRewards(content, app) {
       <button class="btn" type="button" id="goShop">🛍️ 去商店</button>
       <button class="btn secondary" type="button" id="goChar">🧒 睇吓我的角色</button>
     </div>
-    <p class="muted" style="margin-top:8px">💡 每週重設完成進度時，金幣、星星以外的獎勵唔會消失 — 金幣同商店買咗嘅嘢會一直保留。</p>
+    <p class="muted" style="margin-top:8px">💡 每週重設完成進度時，金幣、星星以外的獎勵唔會消失 — 金幣、商店物品、車庫嘅車同城堡嘅住客會一直保留。</p>
+  </div>
+
+  <div class="panel">
+    <span class="badge">🎁 獎勵世界</span>
+    <h2 class="h-tight">揀你嘅獎勵世界</h2>
+    <p class="muted">完成每日訓練賺金幣，然後揀一個世界用金幣收藏！男孩女孩都可以揀，隨時可以轉去另一個世界，兩個世界嘅收藏都會保留。</p>
+    <div class="world-chooser">
+      <div class="world-card garage-card">
+        ${st.rewardWorld === "garage" ? `<span class="world-chosen">⭐ 我揀咗呢個</span>` : ""}
+        <div class="world-preview">${carSVG(GARAGE_CAR("car-red-supercar"))}</div>
+        <h3>🏎️ 夢想車庫</h3>
+        <p>5 層樓高級展示車庫：香港的士、小巴、單/雙層巴士、豪華房車、黃色超跑、紅色超跑，仲有 F1 賽車！</p>
+        <div class="world-progress">🚗 已收藏 ${garageOwned} / ${GARAGE_CARS.length} 架車
+          <div class="progress" role="progressbar" aria-valuenow="${garagePct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${garagePct}%"></span></div>
+        </div>
+        <button class="btn block big" type="button" id="goGarage">入車庫買車 ▶</button>
+      </div>
+      <div class="world-card castle-card">
+        ${st.rewardWorld === "castle" ? `<span class="world-chosen">⭐ 我揀咗呢個</span>` : ""}
+        <div class="world-preview">${princessSVG(CASTLE_RESIDENT("ice-princess"))}</div>
+        <h3>🏰 夢幻城堡</h3>
+        <p>邀請冰雪公主、陽光公主、全部夢幻公主同可愛朋友入住城堡，每一位都會郁、會揮手同你打招呼！</p>
+        <div class="world-progress">👑 已有 ${castleOwned} / ${CASTLE_RESIDENTS.length} 位朋友入住
+          <div class="progress" role="progressbar" aria-valuenow="${castlePct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${castlePct}%"></span></div>
+        </div>
+        <button class="btn block big" type="button" id="goCastle">入城堡邀請公主 ▶</button>
+      </div>
+    </div>
   </div>
 
   <div class="panel">
@@ -5566,6 +6340,8 @@ function renderRewards(content, app) {
 
   content.querySelector("#goShop").addEventListener("click", () => app.go("shop"));
   content.querySelector("#goChar").addEventListener("click", () => app.go("character"));
+  content.querySelector("#goGarage").addEventListener("click", () => { audio.click(); app.go("garage"); });
+  content.querySelector("#goCastle").addEventListener("click", () => { audio.click(); app.go("castle"); });
 }
 
 /* ===== js/views/character.js ===== */
@@ -5669,6 +6445,10 @@ function renderShop(content, app) {
         ${SHOP_CATEGORIES.map((c) => `<button class="chip${cat === c.id ? " active" : ""}" type="button" data-cat="${c.id}">${c.icon} ${c.name}</button>`).join("")}
       </div>
       <p class="muted">買咗之後按「裝備」，角色就會著上／攞住。超人裝備同公主裙一次只可以著一套，其他類別一次一件。</p>
+      <div class="row left">
+        <button class="btn secondary" type="button" data-shop-world="garage">🏎️ 夢想車庫買車</button>
+        <button class="btn secondary" type="button" data-shop-world="castle">🏰 夢幻城堡邀請公主</button>
+      </div>
     </div>
     <div class="cards">${items.map((it) => {
       const isOwned = owned().includes(it.id);
@@ -5696,6 +6476,8 @@ function renderShop(content, app) {
     bindActions();
     content.querySelector("#shopToChar").addEventListener("click", () => app.go("character"));
     content.querySelector("#shopToRewards").addEventListener("click", () => app.go("rewards"));
+    content.querySelectorAll("[data-shop-world]").forEach((b) =>
+      b.addEventListener("click", () => { audio.click(); app.go(b.dataset.shopWorld); }));
   }
 
   function bindActions() {
@@ -5736,6 +6518,290 @@ function renderShop(content, app) {
     try { return sessionStorage.getItem("ot_code") || ""; } catch (e) { return ""; }
   }
 
+  draw();
+}
+
+/* ===== js/views/reward-worlds.js ===== */
+// OT Play — the two reward worlds. Children earn coins by completing
+// daily trainings (10 first time, 5 repeat, +20 weekly bonus) and
+// spend them here: cars for the 5-storey dream garage, or residents
+// for the dream castle. Tapping an owned car honks / rings / sirens
+// and it drives a little; tapping a castle resident makes her hop,
+// wave faster and say her line. Buying asks first (no refunds), and
+// never deducts when coins are short.
+function rewardWorldHeader(st, world) {
+  const garageOwned = (st.garage || []).length;
+  const castleOwned = (st.castle || []).length;
+  return `<div class="row left">
+    <button class="btn ${world === "garage" ? "" : "secondary"}" type="button" data-world="garage">🏎️ 夢想車庫（${garageOwned}/${GARAGE_CARS.length} 架車）</button>
+    <button class="btn ${world === "castle" ? "" : "secondary"}" type="button" data-world="castle">🏰 夢幻城堡（${castleOwned}/${CASTLE_RESIDENTS.length} 位住客）</button>
+    <button class="btn secondary" type="button" data-world="child">🎮 去做訓練賺金幣</button>
+  </div>`;
+}
+function bindWorldHeader(content, app) {
+  content.querySelectorAll("[data-world]").forEach((b) =>
+    b.addEventListener("click", () => { audio.click(); app.go(b.dataset.world); }));
+}
+async function confirmRewardBuy(item, coins, verb) {
+  return uiConfirm(`${verb}「${item.name}」要 ${item.price} 金幣。\n你而家有 ${coins} 金幣，買完剩 ${coins - item.price} 金幣。\n確定嗎？`);
+}
+
+function renderGarage(content, app) {
+  const st = ensureStudent(curStudent());
+  if (!st) {
+    content.innerHTML = `<div class="panel"><p class="note">未有學童資料，請先在治療師專區新增學童。</p></div>`;
+    return;
+  }
+  chooseRewardWorld(curCode(), "garage");
+  let speech = "🏎️ 歡迎嚟到夢想車庫！完成訓練賺金幣，買你鍾意嘅車，儲齊 5 層樓 15 架車！撳吓你買咗嘅車，佢會響咹俾你聽！";
+  let justBought = "";
+
+  function draw() {
+    const coins = st.coins || 0;
+    const owned = st.garage || [];
+    const pct = Math.round((owned.length / GARAGE_CARS.length) * 100);
+    const next = GARAGE_CARS.filter((c) => !owned.includes(c.id)).sort((a, b) => a.price - b.price)[0];
+    content.innerHTML = `<div class="panel garage-hero">
+      <div class="row"><div>
+        <span class="badge">🏎️ 獎勵世界 · 車庫</span>
+        <h2 class="h-tight">夢想車庫</h2>
+        <p class="muted">5 層樓高級展示車庫！完成每日訓練得金幣（第一次 10 個、再玩 5 個、完成本週全部任務加 20 個），用金幣買車收藏。</p>
+      </div>
+      <div class="coin-balance"><span class="coin-big">🪙</span><span>${coins}</span><span class="muted">金幣</span></div></div>
+      <p class="world-progress">🚗 已收藏 ${owned.length} / ${GARAGE_CARS.length} 架車（${pct}%）
+        ${next ? `· 下一架目標：「${esc(next.name)}」${next.price} 金幣${coins >= next.price ? "，夠金幣買喇！" : `，再儲 ${next.price - coins} 個金幣就買到！`}` : "· 🎉 你儲齊全部車喇，係車庫之王！"}</p>
+      <div class="progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct}%;background:linear-gradient(90deg,#f59e0b,#facc15)"></span></div>
+      ${rewardWorldHeader(st, "garage")}
+      <div class="world-speech" id="garageSpeech" role="status">${esc(speech)}</div>
+      <div class="row left" style="margin-top:10px">
+        ${GARAGE_FLOORS.map((f) => `<button class="chip" type="button" data-floor-jump="${f.floor}">${f.icon} ${f.floor}F ${esc(f.name)}</button>`).join("")}
+      </div>
+    </div>
+    <div class="garage-building">
+      <div class="garage-roof">🏎️ 夢想車庫 DREAM GARAGE 🏎️<small>5 STOREYS · 15 CARS</small></div>
+      ${GARAGE_FLOORS.map((f) => `
+      <section class="garage-floor" id="garageFloor${f.floor}">
+        <div class="garage-floor-head"><span class="floor-no">${f.floor}F</span> ${f.icon} ${esc(f.name)} <small>${esc(f.desc)}</small></div>
+        <div class="garage-bays">
+        ${GARAGE_CARS.filter((c) => c.floor === f.floor).map((car) => {
+          const isOwned = owned.includes(car.id);
+          const afford = coins >= car.price;
+          return `<div class="car-bay${isOwned ? " owned" : ""}${justBought === car.id ? " just-bought" : ""}" data-bay="${car.id}">
+            ${isOwned ? `<span class="owned-tag">⭐ 我的車</span>` : `<span class="lock-tag">🔒 🪙 ${car.price}</span>`}
+            <button class="car-stage" type="button" data-car="${car.id}" aria-label="${esc(car.name)}${isOwned ? "，撳吓響咹" : `，未買，要 ${car.price} 金幣`}">${carSVG(car)}</button>
+            <h3>${esc(car.name)} <small>${esc(car.en)}</small></h3>
+            <div class="muted">${esc(car.desc)}</div>
+            ${isOwned
+              ? `<span class="pill">✅ 已收藏喺 ${car.floor} 樓</span>
+                 <button class="btn secondary block" type="button" data-play-car="${car.id}">🔊 撳吓響咹</button>`
+              : `<span class="pill">🪙 ${car.price} 金幣</span>
+                 <button class="btn block" type="button" data-buy-car="${car.id}">${afford ? `買呢架車（🪙 ${car.price}）` : `金幣唔夠（要 🪙 ${car.price}）`}</button>`}
+          </div>`;
+        }).join("")}
+        </div>
+      </section>`).join("")}
+    </div>
+    <div class="row center-row" style="margin-top:14px">
+      <button class="btn" type="button" data-world="child">🎮 去做訓練賺金幣</button>
+      <button class="btn secondary" type="button" data-world="castle">🏰 去夢幻城堡睇吓</button>
+      <button class="btn secondary" type="button" data-world="rewards">🏆 睇吓我的金幣</button>
+    </div>`;
+
+    bindWorldHeader(content, app);
+    const speechEl = content.querySelector("#garageSpeech");
+    const say = (text) => { speech = text; if (speechEl) speechEl.textContent = text; };
+    const playCar = (car, stage) => {
+      if (["bus1", "bus2", "tram"].includes(car.kind)) audio.bell();
+      else if (["police", "fire", "ambulance"].includes(car.kind)) audio.siren();
+      else audio.honk();
+      say(car.line);
+      if (stage) {
+        stage.classList.remove("driving");
+        void stage.offsetWidth; // restart the drive animation
+        stage.classList.add("driving");
+        setTimeout(() => stage.classList.remove("driving"), 1200);
+      }
+    };
+    content.querySelectorAll("[data-floor-jump]").forEach((b) =>
+      b.addEventListener("click", () => {
+        audio.click();
+        const el = content.querySelector(`#garageFloor${b.dataset.floorJump}`);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }));
+    content.querySelectorAll("[data-car]").forEach((b) =>
+      b.addEventListener("click", () => {
+        const car = GARAGE_CAR(b.dataset.car);
+        if (!car) return;
+        if ((st.garage || []).includes(car.id)) playCar(car, b);
+        else {
+          audio.hint();
+          say(`🔒 「${car.name}」要 ${car.price} 金幣。你而家有 ${st.coins || 0} 金幣${(st.coins || 0) >= car.price ? "，夠買喇！撳下面個掣買啦！" : `，再儲 ${car.price - (st.coins || 0)} 個就買到。去做訓練啦！`}`);
+        }
+      }));
+    content.querySelectorAll("[data-play-car]").forEach((b) =>
+      b.addEventListener("click", () => {
+        const car = GARAGE_CAR(b.dataset.playCar);
+        const stage = content.querySelector(`[data-car="${b.dataset.playCar}"]`);
+        if (car) playCar(car, stage);
+      }));
+    content.querySelectorAll("[data-buy-car]").forEach((b) =>
+      b.addEventListener("click", async () => {
+        const car = GARAGE_CAR(b.dataset.buyCar);
+        if (!car) return;
+        if ((st.coins || 0) < car.price) {
+          audio.wrong();
+          say(`🪙 金幣唔夠買「${car.name}」呀，要 ${car.price} 個，你有 ${st.coins || 0} 個。再做多啲訓練賺金幣啦！`);
+          notify("🪙 金幣唔夠，再做多啲訓練啦！");
+          return;
+        }
+        if (!(await confirmRewardBuy(car, st.coins || 0, "買"))) return;
+        const res = buyReward(curCode(), "garage", car.id);
+        if (res.ok) {
+          justBought = car.id;
+          speech = `🎉 買到「${car.name}」喇！佢已經泊咗喺車庫 ${car.floor} 樓。${car.line}`;
+          audio.coin();
+          setTimeout(() => audio.honk(), 350);
+          notify(`🎉 買到「${car.name}」喇！`);
+          draw();
+          const bay = content.querySelector(`[data-bay="${car.id}"]`);
+          if (bay) bay.scrollIntoView({ behavior: "smooth", block: "center" });
+        } else {
+          audio.wrong();
+          notify(`❌ ${res.reason || "買唔到"}`);
+        }
+      }));
+  }
+  draw();
+}
+
+function renderCastle(content, app) {
+  const st = ensureStudent(curStudent());
+  if (!st) {
+    content.innerHTML = `<div class="panel"><p class="note">未有學童資料，請先在治療師專區新增學童。</p></div>`;
+    return;
+  }
+  chooseRewardWorld(curCode(), "castle");
+  let speech = "🏰 歡迎嚟到夢幻城堡！完成訓練賺金幣，邀請原創公主同可愛朋友入住。撳吓已經入住嘅朋友，佢會同你打招呼！";
+  let justBought = "";
+
+  function draw() {
+    const coins = st.coins || 0;
+    const owned = st.castle || [];
+    const pct = Math.round((owned.length / CASTLE_RESIDENTS.length) * 100);
+    const next = CASTLE_RESIDENTS.filter((r) => !owned.includes(r.id)).sort((a, b) => a.price - b.price)[0];
+    content.innerHTML = `<div class="panel castle-hero">
+      <div class="row"><div>
+        <span class="badge">🏰 獎勵世界 · 城堡</span>
+        <h2 class="h-tight">夢幻城堡</h2>
+        <p class="muted">完成每日訓練得金幣（第一次 10 個、再玩 5 個、完成本週全部任務加 20 個），用金幣邀請冰雪公主、陽光公主、夢幻公主同可愛朋友入住城堡，每一位都會郁、會揮手！</p>
+      </div>
+      <div class="coin-balance"><span class="coin-big">🪙</span><span>${coins}</span><span class="muted">金幣</span></div></div>
+      <p class="world-progress">👑 已有 ${owned.length} / ${CASTLE_RESIDENTS.length} 位朋友入住（${pct}%）
+        ${next ? `· 下一位目標：「${esc(next.name)}」${next.price} 金幣${coins >= next.price ? "，夠金幣邀請喇！" : `，再儲 ${next.price - coins} 個金幣就可以邀請佢！`}` : "· 🎉 城堡住滿晒朋友喇，好熱鬧！"}</p>
+      <div class="progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct}%;background:linear-gradient(90deg,#f9a8d4,#facc15)"></span></div>
+      ${rewardWorldHeader(st, "castle")}
+      <div class="world-speech" id="castleSpeech" role="status">${esc(speech)}</div>
+      <div class="row left" style="margin-top:10px">
+        ${CASTLE_WINGS.map((w) => `<button class="chip" type="button" data-wing-jump="${w.id}">${w.icon} ${esc(w.name)}</button>`).join("")}
+      </div>
+    </div>
+    <div class="castle-building">
+      <div class="castle-towers" aria-hidden="true">
+        <div class="castle-tower"><div class="castle-flag">🚩</div><div class="roof"></div><div class="tower-body">❄️</div></div>
+        <div class="castle-tower main"><div class="castle-flag">👑</div><div class="roof"></div><div class="tower-body">🏰</div></div>
+        <div class="castle-tower"><div class="castle-flag">🎀</div><div class="roof"></div><div class="tower-body">🌸</div></div>
+      </div>
+      ${CASTLE_WINGS.map((w) => `
+      <section class="castle-wing" id="castleWing-${w.id}">
+        <div class="castle-wing-head">${w.icon} ${esc(w.name)} <small>${esc(w.desc)}</small></div>
+        <div class="castle-rooms">
+        ${CASTLE_RESIDENTS.filter((r) => r.group === w.id).map((r) => {
+          const isOwned = owned.includes(r.id);
+          const afford = coins >= r.price;
+          return `<div class="castle-room${isOwned ? " owned" : " locked"}${justBought === r.id ? " just-bought" : ""}" data-room="${r.id}">
+            ${isOwned ? `<span class="owned-tag">⭐ 已入住</span>` : `<span class="lock-tag">🔒 🪙 ${r.price}</span>`}
+            <button class="room-window" type="button" data-resident="${r.id}" aria-label="${esc(r.name)}${isOwned ? "，撳吓打招呼" : `，未入住，要 ${r.price} 金幣邀請`}">${residentSVG(r)}</button>
+            <div class="room-balcony" aria-hidden="true"></div>
+            <h3>${esc(r.name)}<small>${esc(r.en)}</small></h3>
+            <div class="muted">${esc(r.desc)}</div>
+            ${isOwned
+              ? `<span class="pill">🏰 住喺城堡入面</span>
+                 <button class="btn secondary block" type="button" data-greet="${r.id}">👋 同佢打招呼</button>`
+              : `<span class="pill">🪙 ${r.price} 金幣</span>
+                 <button class="btn block" type="button" data-buy-resident="${r.id}">${afford ? `邀請入住（🪙 ${r.price}）` : `金幣唔夠（要 🪙 ${r.price}）`}</button>`}
+          </div>`;
+        }).join("")}
+        </div>
+      </section>`).join("")}
+    </div>
+    <div class="row center-row" style="margin-top:14px">
+      <button class="btn" type="button" data-world="child">🎮 去做訓練賺金幣</button>
+      <button class="btn secondary" type="button" data-world="garage">🏎️ 去夢想車庫睇吓</button>
+      <button class="btn secondary" type="button" data-world="rewards">🏆 睇吓我的金幣</button>
+    </div>`;
+
+    bindWorldHeader(content, app);
+    const speechEl = content.querySelector("#castleSpeech");
+    const say = (text) => { speech = text; if (speechEl) speechEl.textContent = text; };
+    const greet = (r, win) => {
+      audio.magic();
+      say(r.line);
+      if (win) {
+        win.classList.remove("greeting");
+        void win.offsetWidth;
+        win.classList.add("greeting");
+        setTimeout(() => win.classList.remove("greeting"), 1800);
+      }
+    };
+    content.querySelectorAll("[data-wing-jump]").forEach((b) =>
+      b.addEventListener("click", () => {
+        audio.click();
+        const el = content.querySelector(`#castleWing-${b.dataset.wingJump}`);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }));
+    content.querySelectorAll("[data-resident]").forEach((b) =>
+      b.addEventListener("click", () => {
+        const r = CASTLE_RESIDENT(b.dataset.resident);
+        if (!r) return;
+        if ((st.castle || []).includes(r.id)) greet(r, b);
+        else {
+          audio.hint();
+          say(`🔒 「${r.name}」要 ${r.price} 金幣先可以邀請入住。你而家有 ${st.coins || 0} 金幣${(st.coins || 0) >= r.price ? "，夠喇！撳下面個掣邀請佢啦！" : `，再儲 ${r.price - (st.coins || 0)} 個就可以。去做訓練啦！`}`);
+        }
+      }));
+    content.querySelectorAll("[data-greet]").forEach((b) =>
+      b.addEventListener("click", () => {
+        const r = CASTLE_RESIDENT(b.dataset.greet);
+        const win = content.querySelector(`[data-resident="${b.dataset.greet}"]`);
+        if (r) greet(r, win);
+      }));
+    content.querySelectorAll("[data-buy-resident]").forEach((b) =>
+      b.addEventListener("click", async () => {
+        const r = CASTLE_RESIDENT(b.dataset.buyResident);
+        if (!r) return;
+        if ((st.coins || 0) < r.price) {
+          audio.wrong();
+          say(`🪙 金幣唔夠邀請「${r.name}」呀，要 ${r.price} 個，你有 ${st.coins || 0} 個。再做多啲訓練賺金幣啦！`);
+          notify("🪙 金幣唔夠，再做多啲訓練啦！");
+          return;
+        }
+        if (!(await confirmRewardBuy(r, st.coins || 0, "邀請"))) return;
+        const res = buyReward(curCode(), "castle", r.id);
+        if (res.ok) {
+          justBought = r.id;
+          speech = `🎉 「${r.name}」搬入城堡喇！${r.line}`;
+          audio.coin();
+          setTimeout(() => audio.magic(), 350);
+          notify(`🎉 「${r.name}」入住城堡喇！`);
+          draw();
+          const room = content.querySelector(`[data-room="${r.id}"]`);
+          if (room) room.scrollIntoView({ behavior: "smooth", block: "center" });
+        } else {
+          audio.wrong();
+          notify(`❌ ${res.reason || "邀請唔到"}`);
+        }
+      }));
+  }
   draw();
 }
 
@@ -5839,6 +6905,8 @@ function render() {
   else if (view === "rewards") renderRewards(content, app);
   else if (view === "character") renderCharacter(content, app);
   else if (view === "shop") renderShop(content, app);
+  else if (view === "garage") renderGarage(content, app);
+  else if (view === "castle") renderCastle(content, app);
 }
 
 function levelOptions(sel) {
@@ -6007,7 +7075,8 @@ function recordComplete(act, detail, preview, elapsed, lv, rounds) {
     <div class="row center-row">
       <button class="btn" type="button" id="bkHome">${preview ? "返回全部活動" : "返回今日任務"}</button>
       ${preview ? "" : `<button class="btn secondary" type="button" id="bkRec">查看訓練紀錄</button>`}
-      ${!preview && res.recorded ? `<button class="btn secondary" type="button" id="bkRewards">🏆 睇吓我的金幣</button>` : ""}
+      ${!preview && res.recorded ? `<button class="btn secondary" type="button" id="bkRewards">🏆 睇吓我的金幣</button>
+      <button class="btn secondary" type="button" id="bkWorld">${st && st.rewardWorld === "castle" ? "🏰 去夢幻城堡" : st && st.rewardWorld === "garage" ? "🏎️ 去夢想車庫" : "🎁 揀獎勵世界"}</button>` : ""}
     </div>
   </div>`;
   document.getElementById("bkHome").addEventListener("click", () => setView(preview ? "explore" : "child"));
@@ -6015,6 +7084,9 @@ function recordComplete(act, detail, preview, elapsed, lv, rounds) {
   if (bkRec) bkRec.addEventListener("click", () => setView("records"));
   const bkR = document.getElementById("bkRewards");
   if (bkR) bkR.addEventListener("click", () => setView("rewards"));
+  const bkW = document.getElementById("bkWorld");
+  if (bkW) bkW.addEventListener("click", () =>
+    setView(st && st.rewardWorld === "castle" ? "castle" : st && st.rewardWorld === "garage" ? "garage" : "rewards"));
 }
 
 tabs.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => setView(t.dataset.view)));
@@ -6046,6 +7118,6 @@ render();
 </script>
 <style>@media (max-width:640px){.table{min-width:0!important;font-size:.9rem}.scroll-x{overflow-x:auto}}</style>
 <script src="config.js?v=1"></script>
-<script src="sync.js?v=2"></script>
+<script src="sync.js?v=3"></script>
 </body>
 </html>

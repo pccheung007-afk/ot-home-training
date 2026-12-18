@@ -341,7 +341,7 @@ button.step-card.done-step .step-num { background: var(--green); }
 .coin-balance {
   display: inline-flex; align-items: center; gap: 8px;
   background: linear-gradient(135deg, #fef9c3, #fde68a);
-  border: 2px solid #f59e0b; border-radius: 999px; padding: 8px 18px;
+  border: 2px solid #f59e0b; border-radius: 999px; padding: 6px 14px;
   font-size: 1.4rem; font-weight: 800; color: #92400e;
 }
 .coin-balance.small { font-size: 1.1rem; padding: 6px 14px; }
@@ -891,10 +891,10 @@ button.room-window { min-height: 0; cursor: pointer; }
   background: none; border: none; padding: 0 2px; text-align: center; min-height: 0;
   display: flex; flex-direction: column; align-items: center;
 }
-.scene-resident svg { width: clamp(104px, 24vw, 156px); height: auto; display: block; }
+.scene-resident svg { width: clamp(88px, 26vw, 156px); height: auto; display: block; }
 .scene-resident .name-plate {
   background: #fff; border: 2px solid var(--room-accent, #db2777); color: var(--ink);
-  border-radius: 999px; padding: 2px 12px; font-weight: 900; font-size: .92rem; margin-top: -8px;
+  border-radius: 999px; padding: 2px 9px; font-weight: 900; font-size: .85rem; margin-top: -8px; white-space: nowrap;
 }
 .scene-resident.locked svg { filter: grayscale(.8) opacity(.45); }
 .scene-resident.locked .name-plate { border-style: dashed; color: var(--muted); }
@@ -911,6 +911,106 @@ button.room-window { min-height: 0; cursor: pointer; }
 .room-empty-note { text-align: center; font-weight: 800; margin: 8px 0 0; }
 .room-cards-head { margin: 18px 0 0; font-size: 1.2rem; }
 .castle-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+/* ---- Drawn scenes: garage wall art, castle facade, hall + stairs, room furniture ---- */
+/* Garage showroom wall: drawn glass cabinet / model-car wall / lounge, no labels */
+.glass-cabinet, .model-wall, .lounge-corner { padding: 4px; }
+.glass-cabinet svg, .model-wall svg, .lounge-corner svg { display: block; width: 100%; height: auto; }
+@media (max-width: 560px) { .lounge-corner { display: block; } }
+
+/* Castle exterior scene (original fairytale facade drawn as SVG) */
+.castle-scene { position: relative; max-width: 880px; margin: 10px auto 0; }
+.castle-scene > svg { display: block; width: 100%; height: auto; border-radius: 16px; }
+.facade-resident {
+  position: absolute; width: 8.5%; aspect-ratio: 3 / 4.4; overflow: hidden;
+  border-radius: 999px 999px 8px 8px; pointer-events: none;
+  background: radial-gradient(ellipse 90% 70% at 50% 22%, #fff7cc, #fde68a 80%);
+  box-shadow: inset 0 0 0 3px rgba(180,120,20,.55);
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.facade-resident svg { width: 118%; height: auto; display: block; margin-bottom: -16%; }
+.castle-gate-btn {
+  position: absolute; left: 50%; top: 68%; width: 21%; height: 27%;
+  transform: translateX(-50%); background: transparent; border: none; padding: 0;
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.castle-gate-btn .gate-pill {
+  background: linear-gradient(180deg, #facc15, #d97706); color: #451a03;
+  border: 3px solid #fff7ed; border-radius: 999px; padding: 6px 14px;
+  font-size: clamp(.88rem, 3vw, 1.18rem); font-weight: 900; white-space: nowrap;
+  box-shadow: 0 10px 22px rgba(69,26,3,.45); margin-bottom: -6px;
+  animation: gate-pulse 1.8s ease-in-out infinite;
+}
+.castle-gate-btn:hover .gate-pill, .castle-gate-btn:focus-visible .gate-pill { filter: brightness(1.12); }
+@keyframes gate-pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+.cloud-drift { animation: cloud-drift 26s ease-in-out infinite alternate; }
+.cloud-drift.slow { animation-duration: 38s; }
+@keyframes cloud-drift { from { transform: translateX(-14px); } to { transform: translateX(18px); } }
+.twinkle { animation: twinkle 1.9s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.twinkle.d1 { animation-delay: .5s; } .twinkle.d2 { animation-delay: 1.1s; }
+@keyframes twinkle { 0%,100% { opacity: .25; transform: scale(.7); } 50% { opacity: 1; transform: scale(1.15); } }
+
+/* Castle hall: starry vault, chandelier, grand staircase, room doors */
+.hall-scene { position: relative; max-width: 880px; margin: 8px auto 0; }
+.hall-scene > svg { display: block; width: 100%; height: auto; border-radius: 16px; }
+.chandelier-sway { transform-box: fill-box; transform-origin: 50% 0%; animation: chandelier-sway 5.5s ease-in-out infinite; }
+@keyframes chandelier-sway { 0%,100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
+.hall-door {
+  position: absolute; transform: translateX(-50%); padding: 6px 2px 4px;
+  border-radius: 999px 999px 10px 10px; border: 3px solid #b45309;
+  background:
+    radial-gradient(ellipse 80% 46% at 50% 16%, rgba(255,247,204,.95), rgba(255,247,204,0) 70%),
+    linear-gradient(180deg, var(--room-a, #fce7f3), var(--room-b, #fff) 78%);
+  box-shadow: inset 0 0 0 3px rgba(255,255,255,.65), 0 8px 18px rgba(69,26,3,.35);
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 1px;
+  color: var(--ink); min-height: 0; overflow: hidden;
+}
+.hall-door::after {
+  content: ""; position: absolute; inset: 9px; pointer-events: none;
+  border: 2.5px solid rgba(180,120,20,.45); border-radius: 999px 999px 8px 8px;
+  background: radial-gradient(circle 7px at calc(100% - 16px) 58%, #f6c945 98%, transparent);
+}
+.hall-door > * { position: relative; z-index: 1; }
+.hall-door:hover, .hall-door:focus-visible { filter: brightness(1.07); border-color: #f59e0b; }
+.hall-door.opening { filter: brightness(1.22); box-shadow: 0 0 0 4px #facc15, 0 0 34px rgba(250,204,21,.85); }
+.hall-door .door-art { line-height: 1; font-size: clamp(1.15rem, 4.6vw, 2rem); }
+.hall-door .door-name {
+  background: linear-gradient(180deg, #fde68a, #f59e0b); color: #451a03;
+  border: 1.5px solid #92400e; border-radius: 8px; padding: 1px 6px;
+  font-weight: 900; font-size: clamp(.58rem, 2.3vw, .92rem); line-height: 1.25;
+  white-space: normal; text-align: center; max-width: 100%; word-break: keep-all;
+}
+.hall-door .door-count {
+  background: rgba(255,255,255,.92); border: 1.5px solid var(--room-accent, #db2777);
+  color: var(--room-accent, #9d174d); border-radius: 999px; padding: 0 7px;
+  font-weight: 900; font-size: clamp(.58rem, 2.3vw, .82rem); line-height: 1.5; white-space: nowrap;
+}
+.hall-door .door-faces { display: flex; justify-content: center; align-items: flex-end; margin-top: auto; }
+.hall-door .door-faces svg { width: clamp(22px, 6vw, 40px); height: auto; display: block; margin: 0 -5px; }
+.hall-walker {
+  position: absolute; z-index: 4; font-size: clamp(1.7rem, 6vw, 2.7rem); line-height: 1;
+  transform: translate(-50%, -100%); pointer-events: none;
+  filter: drop-shadow(0 6px 6px rgba(69,26,3,.45));
+  transition: left .65s ease-in-out, top .65s ease-in-out;
+}
+.hall-walker .walker-bob { display: inline-block; animation: pr-bob 1.1s ease-in-out infinite; }
+
+/* Inside a room: drawn windows, garland, chandelier and furniture (no labels) */
+.room-ceiling svg { width: clamp(96px, 24vw, 150px); height: auto; display: block; margin: 0 auto; }
+.room-arch-window { padding: 0; background: none; border: none; outline: none; width: clamp(72px, 19vw, 104px); height: auto; }
+.room-arch-window svg { display: block; width: 100%; height: auto; }
+.room-decor svg { width: min(300px, 52vw); height: auto; display: block; }
+.room-furniture-scene {
+  display: flex; justify-content: center; align-items: flex-end; gap: 6px;
+  flex-wrap: wrap; margin-top: 4px; position: relative; z-index: 0;
+}
+.room-furniture-scene .furn { flex: 1 1 150px; max-width: 240px; min-width: 118px; }
+.room-furniture-scene .furn svg { display: block; width: 100%; height: auto; }
+.castle-interior .room-residents { margin-top: -30px; }
+@media (max-width: 560px) {
+  .castle-interior .room-residents { margin-top: -16px; }
+  .room-furniture-scene .furn { flex-basis: 104px; min-width: 96px; }
+}
 
 /* ---- New games: tangram, crowd search, stroke order, rotation ---- */
 .tangram-board { max-width: 560px; margin: 0 auto; background: #f8fafc; border: 2px solid var(--line); border-radius: 12px; }
@@ -1841,31 +1941,31 @@ const CASTLE_RESIDENT = (id) => CASTLE_RESIDENTS.find((r) => r.id === id) || nul
 const CASTLE_ROOMS = [
   { id: "ice-tower", name: "冰雪塔樓房", icon: "❄️", desc: "冰雪公主同陽光公主嘅塔樓房，窗外落住雪花。",
     a: "#dbeafe", b: "#eff6ff", accent: "#0284c7", decor: ["❄️", "⛄", "🌨️"],
-    furniture: [["🛏️", "冰雪大床"], ["🪞", "雪花鏡"], ["☃️", "小雪人"]],
+    furniture: ["ice-bed", "snow-mirror", "snowman"],
     residents: ["ice-princess", "sunshine-princess"] },
   { id: "ballroom", name: "星光舞會廳", icon: "✨", desc: "有鋼琴同水晶燈，公主們喺度跳舞唱歌。",
     a: "#fce7f3", b: "#fdf2f8", accent: "#db2777", decor: ["✨", "🎵", "🌹"],
-    furniture: [["🎹", "大鋼琴"], ["💃", "舞池"], ["🕯️", "燭台"]],
+    furniture: ["piano", "dance-floor", "candelabra"],
     residents: ["apple-princess", "starlight-princess", "rose-princess", "story-princess"] },
   { id: "ocean-room", name: "海洋航海房", icon: "🐚", desc: "圓窗望住大海，貝殼床同魚缸陪住佢哋。",
     a: "#cffafe", b: "#ecfeff", accent: "#0891b2", decor: ["🐚", "🪸", "🐠"],
-    furniture: [["🛏️", "貝殼床"], ["🪑", "珊瑚椅"], ["🐠", "魚缸"]],
+    furniture: ["shell-bed", "coral-chair", "fish-tank"],
     residents: ["ocean-princess", "sailing-princess"] },
   { id: "garden-room", name: "勇氣花園房", icon: "🌿", desc: "大樹同花花入咗房，勇敢嘅公主喺度練習。",
     a: "#dcfce7", b: "#f0fdf4", accent: "#16a34a", decor: ["🌿", "🌸", "🦋"],
-    furniture: [["🏹", "練習靶"], ["🌳", "大樹"], ["🪑", "花園椅"]],
+    furniture: ["target", "tree", "garden-bench"],
     residents: ["forest-princess", "courage-princess", "archery-princess", "guardian-princess"] },
   { id: "dream-room", name: "夢想臥室", icon: "🌙", desc: "月亮燈同天燈，瞓喺雲朵床上面發夢。",
     a: "#ede9fe", b: "#f5f3ff", accent: "#7c3aed", decor: ["🌙", "⭐", "🏮"],
-    furniture: [["🛏️", "雲朵床"], ["📚", "故事書櫃"], ["🪞", "梳妝鏡"]],
+    furniture: ["cloud-bed", "bookshelf", "vanity"],
     residents: ["desert-princess", "lotus-princess", "lantern-princess"] },
   { id: "bunny-room", name: "貓咪兔兔房", icon: "🎀", desc: "粉紅梳化同蛋糕枱，可愛朋友嘅茶會房。",
     a: "#fdf2f8", b: "#fff1f2", accent: "#ec4899", decor: ["🎀", "🌸", "🍰"],
-    furniture: [["🛋️", "粉紅梳化"], ["🍰", "蛋糕枱"], ["🧸", "毛公仔"]],
+    furniture: ["pink-sofa", "cake-table", "plush"],
     residents: ["cat-friend", "pink-bunny", "starry-bunny", "cloud-puppy"] },
   { id: "star-room", name: "星星遊戲房", icon: "⭐", desc: "玩具箱、畫畫枱同小滑梯，玩到唔捨得走。",
     a: "#fef9c3", b: "#fffbeb", accent: "#d97706", decor: ["⭐", "🌈", "🎈"],
-    furniture: [["🧸", "玩具箱"], ["🎨", "畫畫枱"], ["🛝", "小滑梯"]],
+    furniture: ["toy-box", "art-table", "slide"],
     residents: ["caramel-puppy", "frog-friend", "penguin-friend", "star-twins"] },
 ];
 const CASTLE_ROOM = (id) => CASTLE_ROOMS.find((r) => r.id === id) || null;
@@ -1885,6 +1985,621 @@ function flowerSVG(x, y, s, petal, centre = "#facc15") {
     `<ellipse cx="0" cy="-8" rx="5.5" ry="8.5" fill="${petal}" transform="rotate(${a})"/>`).join("");
   return `<g transform="translate(${x} ${y}) scale(${s})">${petals}<circle r="4.5" fill="${centre}"/></g>`;
 }
+
+/* ---- Drawn scene art (original SVG): garage wall decor, castle facade,
+ *      hall with staircase, room windows and furniture. No text labels:
+ *      every decoration is drawn inside the scene itself. ---- */
+function starPoints(cx, cy, r) {
+  const pts = [];
+  for (let i = 0; i < 10; i++) {
+    const rad = i % 2 ? r * 0.45 : r;
+    const a = (Math.PI / 5) * i - Math.PI / 2;
+    pts.push(`${(cx + rad * Math.cos(a)).toFixed(1)},${(cy + rad * Math.sin(a)).toFixed(1)}`);
+  }
+  return pts.join(" ");
+}
+function sparkleSVG(x, y, s, colour, cls) {
+  return `<path class="${cls || ""}" d="M${x} ${y - s} Q${x + s * 0.18} ${y - s * 0.18} ${x + s} ${y} Q${x + s * 0.18} ${y + s * 0.18} ${x} ${y + s} Q${x - s * 0.18} ${y + s * 0.18} ${x - s} ${y} Q${x - s * 0.18} ${y - s * 0.18} ${x} ${y - s} Z" fill="${colour}"/>`;
+}
+function snowflakeSVG(x, y, s, colour) {
+  const arms = [0, 60, 120].map((a) =>
+    `<line x1="${-s}" y1="0" x2="${s}" y2="0" transform="rotate(${a})"/>`).join("");
+  const tips = [0, 60, 120, 180, 240, 300].map((a) =>
+    `<circle cx="${(s * Math.cos(a * Math.PI / 180)).toFixed(1)}" cy="${(s * Math.sin(a * Math.PI / 180)).toFixed(1)}" r="${Math.max(1.6, s * 0.14)}"/>`).join("");
+  return `<g transform="translate(${x} ${y})" stroke="${colour}" stroke-width="${Math.max(2, s * 0.16)}" stroke-linecap="round" fill="${colour}">${arms}${tips}<circle r="${Math.max(2, s * 0.18)}" stroke="none"/></g>`;
+}
+/** One tiny model car for the garage display wall / cabinet. */
+function miniCarSVG(x, y, s, colour) {
+  return `<g transform="translate(${x} ${y}) scale(${s})">
+    <path d="M-26 0 L-22 -9 Q-10 -12 -4 -19 L14 -19 Q22 -12 27 -8 L28 0 Z" fill="${colour}"/>
+    <path d="M-2 -17 L12 -17 L18 -10 L-6 -10 Z" fill="#dbeafe" opacity=".9"/>
+    <rect x="-27" y="-3" width="56" height="5" rx="2.5" fill="rgba(0,0,0,.28)"/>
+    <circle cx="-15" cy="2" r="5.5" fill="#111827"/><circle cx="-15" cy="2" r="2.2" fill="#d1d5db"/>
+    <circle cx="16" cy="2" r="5.5" fill="#111827"/><circle cx="16" cy="2" r="2.2" fill="#d1d5db"/>
+    <path d="M-20 -8 L24 -8" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-linecap="round"/></g>`;
+}
+/** Garage showroom wall art: glass cabinet, model-car wall, lounge corner. */
+function garageWallSVG(kind) {
+  if (kind === "cabinet") {
+    return `<svg viewBox="0 0 220 150" aria-hidden="true">
+      <rect x="6" y="6" width="208" height="138" rx="10" fill="#171a20" stroke="#8a6d1f" stroke-width="4"/>
+      <rect x="16" y="16" width="188" height="118" fill="#232833"/>
+      <line x1="16" y1="58" x2="204" y2="58" stroke="#c9a227" stroke-width="3"/>
+      <line x1="16" y1="100" x2="204" y2="100" stroke="#c9a227" stroke-width="3"/>
+      <g><path d="M48 22 h30 l-4 18 q-2 8 -11 8 q-9 0 -11 -8 Z" fill="#f6c945" stroke="#b8860b" stroke-width="2"/>
+      <path d="M48 26 q-14 0 -10 10 q3 8 14 6 M78 26 q14 0 10 10 q-3 8 -14 6" fill="none" stroke="#f6c945" stroke-width="4"/>
+      <rect x="59" y="48" width="8" height="6" fill="#b8860b"/><rect x="48" y="54" width="30" height="4" rx="2" fill="#8a6d1f"/>
+      ${sparkleSVG(92, 26, 7, "#fff3c4", "twinkle")}</g>
+      ${miniCarSVG(140, 48, 1.05, "#dc2626")}
+      ${miniCarSVG(58, 90, 1.0, "#2563eb")}
+      <g><circle cx="128" cy="80" r="15" fill="#111827"/><path d="M114 76 q14 -8 28 0 l-2 7 q-12 -5 -24 0 Z" fill="#f6c945"/>
+      <rect x="118" y="94" width="20" height="5" rx="2" fill="#4b5563"/></g>
+      ${miniCarSVG(176, 90, 0.95, "#f59e0b")}
+      ${miniCarSVG(56, 128, 0.95, "#e5e7eb")}
+      ${miniCarSVG(122, 128, 0.95, "#7c3aed")}
+      ${miniCarSVG(182, 128, 0.9, "#059669")}
+      <polygon points="30,16 84,16 40,134 16,134 16,60" fill="rgba(190,220,255,.13)"/>
+      <polygon points="150,16 176,16 120,134 104,134" fill="rgba(190,220,255,.09)"/>
+    </svg>`;
+  }
+  if (kind === "model-wall") {
+    const colours = ["#dc2626", "#2563eb", "#f59e0b", "#e5e7eb", "#7c3aed", "#059669", "#ec4899", "#0ea5e9", "#111827", "#f97316", "#84cc16", "#b91c1c"];
+    let cars = "";
+    colours.forEach((c, i) => {
+      const col = i % 4, row = Math.floor(i / 4);
+      cars += miniCarSVG(52 + col * 74, 42 + row * 42, 1.0, c);
+    });
+    return `<svg viewBox="0 0 320 150" aria-hidden="true">
+      <rect x="6" y="6" width="308" height="138" rx="10" fill="#f4f1e8" stroke="#8a6d1f" stroke-width="4"/>
+      <rect x="16" y="14" width="288" height="122" fill="#fffdf4"/>
+      ${[52, 94, 136].map((y) => `<line x1="16" y1="${y}" x2="304" y2="${y}" stroke="#d6c48a" stroke-width="3"/>`).join("")}
+      ${cars}
+      <polygon points="40,14 96,14 52,136 16,136 16,70" fill="rgba(190,220,255,.16)"/>
+    </svg>`;
+  }
+  return `<svg viewBox="0 0 200 150" aria-hidden="true">
+    <ellipse cx="100" cy="136" rx="86" ry="10" fill="rgba(0,0,0,.4)"/>
+    <g><line x1="164" y1="136" x2="164" y2="52" stroke="#9ca3af" stroke-width="5" stroke-linecap="round"/>
+    <path d="M146 52 L182 52 L172 26 L156 26 Z" fill="#f6c945" stroke="#b8860b" stroke-width="2"/>
+    <circle cx="164" cy="46" r="26" fill="rgba(255,215,94,.28)"/></g>
+    <g><path d="M34 128 Q26 84 44 52 Q52 38 68 44 Q84 50 82 74 L80 96 Q104 92 112 104 Q118 116 106 124 L58 130 Q40 132 34 128 Z" fill="#e07b24"/>
+    <path d="M44 60 Q56 50 68 56 Q78 62 76 84 L74 98 Q58 100 48 92 Q40 76 44 60 Z" fill="#f59e42"/>
+    <path d="M80 100 Q100 96 108 106" fill="none" stroke="#b45309" stroke-width="5" stroke-linecap="round"/>
+    <line x1="48" y1="130" x2="42" y2="140" stroke="#6b7280" stroke-width="5" stroke-linecap="round"/>
+    <line x1="100" y1="126" x2="106" y2="140" stroke="#6b7280" stroke-width="5" stroke-linecap="round"/></g>
+    <g><ellipse cx="132" cy="112" rx="22" ry="6" fill="#374151"/>
+    <line x1="132" y1="112" x2="132" y2="136" stroke="#9ca3af" stroke-width="4"/>
+    <ellipse cx="132" cy="138" rx="14" ry="3.5" fill="#4b5563"/>
+    <path d="M124 106 h14 l-2 6 h-10 Z" fill="#e5e7eb"/><path d="M138 107 q7 1 4 5" fill="none" stroke="#e5e7eb" stroke-width="2.5"/></g>
+  </svg>`;
+}
+/** Golden chandelier drawn as SVG (room ceilings + castle hall). */
+function chandelierSVG() {
+  const candles = (cx, cy, spread, n) => {
+    let out = "";
+    for (let i = 0; i < n; i++) {
+      const x = cx - spread + (2 * spread * i) / (n - 1);
+      const y = cy + Math.abs(i - (n - 1) / 2) * 7;
+      out += `<circle cx="${x}" cy="${y - 16}" r="11" fill="rgba(255,215,94,.4)"/>
+        <rect x="${x - 3}" y="${y - 12}" width="6" height="14" rx="2" fill="#fff7ed"/>
+        <ellipse cx="${x}" cy="${y - 17}" rx="3.4" ry="6" fill="#ffb020"/>`;
+    }
+    return out;
+  };
+  const drops = (cx, cy, spread, n) => {
+    let out = "";
+    for (let i = 0; i < n; i++) {
+      const x = cx - spread + (2 * spread * i) / (n - 1);
+      out += `<line x1="${x}" y1="${cy}" x2="${x}" y2="${cy + 12}" stroke="#d9a92c" stroke-width="1.6"/>
+        <circle cx="${x}" cy="${cy + 16}" r="3.6" fill="#fef3c7" stroke="#d9a92c" stroke-width="1.2"/>`;
+    }
+    return out;
+  };
+  return `<svg viewBox="0 0 200 150" aria-hidden="true">
+    <line x1="100" y1="0" x2="100" y2="34" stroke="#b8860b" stroke-width="4"/>
+    <circle cx="100" cy="40" r="7" fill="#f6c945" stroke="#b8860b" stroke-width="2"/>
+    <line x1="100" y1="44" x2="100" y2="118" stroke="#b8860b" stroke-width="5"/>
+    <path d="M34 92 Q100 58 166 92" fill="none" stroke="#b8860b" stroke-width="5"/>
+    <path d="M56 66 Q100 44 144 66" fill="none" stroke="#b8860b" stroke-width="4"/>
+    ${candles(100, 84, 62, 5)}
+    ${candles(100, 58, 40, 3)}
+    ${drops(100, 96, 58, 7)}
+    <circle cx="100" cy="126" r="9" fill="#f6c945" stroke="#b8860b" stroke-width="2"/>
+    ${sparkleSVG(38, 52, 8, "#ffe9a8", "twinkle")}${sparkleSVG(164, 46, 7, "#ffe9a8", "twinkle d1")}
+    ${sparkleSVG(100, 24, 6, "#ffe9a8", "twinkle d2")}
+  </svg>`;
+}
+/** Arched room window with a drawn themed view (no emoji). */
+function roomWindowSVG(room, suffix) {
+  const motifs = {
+    "ice-tower": `<circle cx="72" cy="34" r="11" fill="#fff7cc"/>${snowflakeSVG(34, 52, 13, "#ffffff")}${snowflakeSVG(66, 86, 10, "#e0f2fe")}${snowflakeSVG(30, 104, 8, "#ffffff")}
+      <path d="M8 132 Q34 104 58 126 Q80 108 92 128 L92 140 L8 140 Z" fill="#ffffff"/>`,
+    "ballroom": `<circle cx="50" cy="46" r="17" fill="#fde68a"/><path d="M50 29 v34 M33 46 h34 M38 34 l24 24 M62 34 L38 58" stroke="#d97706" stroke-width="2.5"/>
+      ${sparkleSVG(26, 88, 9, "#f9a8d4", "twinkle")}${sparkleSVG(72, 96, 8, "#facc15", "twinkle d1")}
+      <path d="M30 124 q6 -14 14 -6 q-8 10 -14 6 M70 124 q-6 -14 -14 -6 q8 10 14 6" fill="#e11d48"/>`,
+    "ocean-room": `<circle cx="70" cy="36" r="12" fill="#fff7cc"/>
+      <path d="M6 92 q12 -12 24 0 q12 12 24 0 q12 -12 24 0 q12 12 18 4 l0 44 l-90 0 Z" fill="#38bdf8" opacity=".85"/>
+      <path d="M6 110 q12 -12 24 0 q12 12 24 0 q12 -12 24 0 q8 8 16 2 l0 28 l-88 0 Z" fill="#0284c7" opacity=".8"/>
+      <path d="M34 66 q10 -8 20 0 q-10 8 -20 0 M54 66 l10 -7 l0 14 Z" fill="#fb923c"/><circle cx="40" cy="64" r="2" fill="#1f2937"/>`,
+    "garden-room": `<circle cx="70" cy="34" r="12" fill="#fde047"/>
+      <path d="M8 140 L8 116 Q50 92 92 116 L92 140 Z" fill="#4ade80"/>
+      <circle cx="30" cy="88" r="17" fill="#22c55e"/><circle cx="48" cy="76" r="14" fill="#16a34a"/>
+      <rect x="36" y="94" width="7" height="26" fill="#92400e"/>
+      <g><ellipse cx="70" cy="70" rx="9" ry="6" fill="#f472b6" transform="rotate(-30 70 70)"/>
+      <ellipse cx="82" cy="70" rx="9" ry="6" fill="#a78bfa" transform="rotate(30 82 70)"/>
+      <rect x="74" y="62" width="4" height="16" rx="2" fill="#374151"/></g>`,
+    "dream-room": `<rect x="6" y="6" width="88" height="134" fill="#312e81"/>
+      <path d="M66 30 a20 20 0 1 0 12 34 a16 16 0 1 1 -12 -34 Z" fill="#fde68a"/>
+      ${[[24, 34], [40, 60], [22, 88], [78, 96], [52, 112]].map(([x, y]) =>
+        `<polygon points="${starPoints(x, y, 6)}" fill="#fef9c3"/>`).join("")}
+      <path d="M14 128 q14 -14 30 -4 q12 -12 26 -2 q14 -8 24 6 l0 12 l-80 0 Z" fill="#c4b5fd"/>`,
+    "bunny-room": `<circle cx="70" cy="36" r="12" fill="#fff7cc"/>
+      <path d="M10 140 L10 118 Q50 100 90 118 L90 140 Z" fill="#fbcfe8"/>
+      ${[[28, 108], [50, 100], [72, 108]].map(([x, y]) =>
+        `<g><line x1="${x}" y1="${y + 18}" x2="${x}" y2="${y + 4}" stroke="#16a34a" stroke-width="3"/>${flowerSVG(x, y, 0.85, "#f472b6")}</g>`).join("")}
+      <path d="M50 62 c-6 -10 -24 -6 -24 6 c0 10 14 16 24 24 c10 -8 24 -14 24 -24 c0 -12 -18 -16 -24 -6 Z" fill="#ec4899" opacity=".9"/>`,
+    "star-room": `<path d="M16 104 a36 36 0 0 1 68 0" fill="none" stroke="#ef4444" stroke-width="7"/>
+      <path d="M24 104 a28 28 0 0 1 52 0" fill="none" stroke="#f59e0b" stroke-width="7"/>
+      <path d="M32 104 a20 20 0 0 1 36 0" fill="none" stroke="#22c55e" stroke-width="7"/>
+      <path d="M40 104 a12 12 0 0 1 20 0" fill="none" stroke="#38bdf8" stroke-width="7"/>
+      <ellipse cx="18" cy="108" rx="14" ry="9" fill="#ffffff"/><ellipse cx="82" cy="108" rx="14" ry="9" fill="#ffffff"/>
+      <polygon points="${starPoints(50, 38, 15)}" fill="#facc15" stroke="#d97706" stroke-width="2"/>`,
+  };
+  const sky = room.id === "dream-room" ? "#312e81" : "#bae6fd";
+  return `<svg viewBox="0 0 100 140" aria-hidden="true">
+    <defs><clipPath id="win-${room.id}-${suffix || "a"}"><path d="M8 140 L8 52 Q8 8 50 8 Q92 8 92 52 L92 140 Z"/></clipPath></defs>
+    <path d="M8 140 L8 52 Q8 8 50 8 Q92 8 92 52 L92 140 Z" fill="${sky}"/>
+    <g clip-path="url(#win-${room.id}-${suffix || "a"})">${motifs[room.id] || ""}
+      <path d="M8 8 L30 8 Q22 60 28 104 L8 118 Z" fill="${room.accent}" opacity=".88"/>
+      <path d="M92 8 L70 8 Q78 60 72 104 L92 118 Z" fill="${room.accent}" opacity=".88"/>
+      <line x1="50" y1="10" x2="50" y2="140" stroke="rgba(255,255,255,.75)" stroke-width="4"/>
+    </g>
+    <path d="M8 140 L8 52 Q8 8 50 8 Q92 8 92 52 L92 140" fill="none" stroke="#ffffff" stroke-width="7"/>
+    <path d="M8 140 L8 52 Q8 8 50 8 Q92 8 92 52 L92 140" fill="none" stroke="${room.accent}" stroke-width="3"/>
+    <rect x="2" y="136" width="96" height="6" rx="3" fill="#ffffff" stroke="${room.accent}" stroke-width="2"/>
+  </svg>`;
+}
+/** Bunting garland for the wall between the room windows. */
+function garlandSVG(room) {
+  const cols = [room.accent, "#facc15", "#f9a8d4", "#38bdf8", "#4ade80"];
+  let flags = "";
+  for (let i = 0; i < 9; i++) {
+    const x = 22 + i * 32;
+    const y = 18 + Math.sin((i / 8) * Math.PI) * 26;
+    flags += `<polygon points="${x - 12},${y} ${x + 12},${y} ${x},${y + 26}" fill="${cols[i % cols.length]}"/>`;
+  }
+  return `<svg viewBox="0 0 300 86" aria-hidden="true">
+    <path d="M6 12 Q150 66 294 12" fill="none" stroke="${room.accent}" stroke-width="3.5"/>
+    ${flags}
+    ${sparkleSVG(46, 66, 8, "#facc15", "twinkle")}${sparkleSVG(150, 76, 9, room.accent, "twinkle d1")}${sparkleSVG(254, 66, 8, "#facc15", "twinkle d2")}
+  </svg>`;
+}
+/** One piece of room furniture, drawn (no emoji, no label). */
+function furnitureSVG(key, accent) {
+  const A = accent || "#db2777";
+  const shadow = `<ellipse cx="80" cy="104" rx="62" ry="7" fill="rgba(0,0,0,.14)"/>`;
+  const bed = (head, blanket, pillow) => `${shadow}${head}
+    <rect x="18" y="66" width="124" height="26" rx="8" fill="#ffffff" stroke="rgba(0,0,0,.14)" stroke-width="2"/>
+    <path d="M18 74 Q80 62 142 74 L142 92 L18 92 Z" fill="${blanket}"/>
+    <rect x="26" y="58" width="38" height="18" rx="8" fill="${pillow}" stroke="rgba(0,0,0,.1)" stroke-width="2"/>
+    <rect x="26" y="92" width="9" height="12" fill="#92400e"/><rect x="126" y="92" width="9" height="12" fill="#92400e"/>`;
+  const art = {
+    "ice-bed": bed(
+      `<path d="M16 92 L16 34 L30 52 L42 22 L54 50 L64 34 L64 92 Z" fill="#7dd3fc" stroke="#0284c7" stroke-width="3" stroke-linejoin="round"/>
+       ${snowflakeSVG(40, 66, 10, "#ffffff")}`,
+      "#38bdf8", "#e0f2fe") + snowflakeSVG(112, 78, 8, "#ffffff") + snowflakeSVG(84, 84, 6, "#e0f2fe"),
+    "snow-mirror": `${shadow}
+      <ellipse cx="80" cy="50" rx="38" ry="44" fill="#bae6fd" stroke="#0284c7" stroke-width="6"/>
+      <ellipse cx="80" cy="50" rx="29" ry="35" fill="#e0f2fe"/>
+      <path d="M62 78 L92 26" stroke="#ffffff" stroke-width="9" stroke-linecap="round" opacity=".8"/>
+      ${snowflakeSVG(80, 16, 11, "#38bdf8")}${snowflakeSVG(44, 34, 8, "#7dd3fc")}${snowflakeSVG(116, 34, 8, "#7dd3fc")}
+      <path d="M62 104 L72 90 M98 104 L88 90" stroke="#0284c7" stroke-width="6" stroke-linecap="round"/>`,
+    "snowman": `${shadow}
+      <circle cx="80" cy="82" r="26" fill="#ffffff" stroke="#bae6fd" stroke-width="3"/>
+      <circle cx="80" cy="44" r="19" fill="#ffffff" stroke="#bae6fd" stroke-width="3"/>
+      <path d="M56 66 L30 48 M104 66 L130 46" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>
+      <rect x="62" y="8" width="36" height="10" rx="4" fill="#1f2937"/><rect x="68" y="-2" width="24" height="14" rx="3" fill="#1f2937" transform="translate(0 4)"/>
+      <circle cx="73" cy="42" r="2.6" fill="#1f2937"/><circle cx="87" cy="42" r="2.6" fill="#1f2937"/>
+      <polygon points="80,46 98,50 80,53" fill="#f97316"/>
+      <path d="M70 56 Q80 62 90 56" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linecap="round"/>
+      <rect x="60" y="60" width="40" height="10" rx="5" fill="#e11d48"/>
+      <rect x="88" y="68" width="11" height="22" rx="4" fill="#be123c"/>
+      <circle cx="80" cy="82" r="3" fill="#1f2937"/><circle cx="80" cy="94" r="3" fill="#1f2937"/>`,
+    "piano": `${shadow}
+      <path d="M22 62 L96 62 Q140 62 138 42 Q136 26 104 26 L58 26 L58 44 L22 44 Z" fill="#1f2937"/>
+      <path d="M58 26 L104 26 Q136 26 138 42 L96 44 L58 44 Z" fill="#374151"/>
+      <line x1="58" y1="26" x2="40" y2="6" stroke="#1f2937" stroke-width="5" stroke-linecap="round"/>
+      <rect x="20" y="58" width="62" height="12" rx="3" fill="#ffffff" stroke="#9ca3af" stroke-width="2"/>
+      ${[28, 38, 48, 58, 68].map((x) => `<rect x="${x}" y="58" width="5" height="8" fill="#1f2937"/>`).join("")}
+      <rect x="28" y="70" width="8" height="32" fill="#1f2937"/><rect x="122" y="62" width="8" height="40" fill="#1f2937"/>
+      <path d="M70 70 L70 102" stroke="#1f2937" stroke-width="7"/>
+      <g fill="${A}"><ellipse cx="118" cy="14" rx="6" ry="4.5" transform="rotate(-18 118 14)"/><rect x="122" y="-6" width="3.4" height="20" transform="translate(0 6)"/></g>
+      ${sparkleSVG(142, 30, 7, "#facc15", "twinkle")}`,
+    "dance-floor": `${shadow}
+      <polygon points="80,6 34,86 126,86" fill="rgba(250,204,21,.28)"/>
+      <ellipse cx="80" cy="90" rx="66" ry="17" fill="#b45309"/>
+      <ellipse cx="80" cy="87" rx="66" ry="17" fill="#d97706"/>
+      ${[-44, -22, 0, 22, 44].map((dx) => `<path d="M${80 + dx} 72 L${80 + dx * 1.25} 102" stroke="#92400e" stroke-width="2.5"/>`).join("")}
+      <ellipse cx="80" cy="87" rx="34" ry="9" fill="none" stroke="#fde68a" stroke-width="3"/>
+      ${sparkleSVG(48, 44, 9, "#f9a8d4", "twinkle")}${sparkleSVG(112, 36, 8, "#facc15", "twinkle d1")}${sparkleSVG(80, 58, 7, "#ffffff", "twinkle d2")}`,
+    "candelabra": `${shadow}
+      <path d="M80 104 L80 44 M80 62 Q52 62 48 40 M80 62 Q108 62 112 40" fill="none" stroke="#b8860b" stroke-width="6" stroke-linecap="round"/>
+      <ellipse cx="80" cy="106" rx="24" ry="5" fill="#8a6d1f"/>
+      ${[[48, 40], [80, 30], [112, 40]].map(([x, y]) =>
+        `<circle cx="${x}" cy="${y - 18}" r="13" fill="rgba(255,190,60,.4)"/>
+         <rect x="${x - 5}" y="${y - 16}" width="10" height="18" rx="3" fill="#fff7ed" stroke="#e7c496" stroke-width="1.5"/>
+         <ellipse cx="${x}" cy="${y - 21}" rx="4" ry="7" fill="#ffb020"/>`).join("")}`,
+    "shell-bed": bed(
+      `<path d="M14 92 Q6 40 44 24 Q78 12 84 48 Q86 76 66 92 Z" fill="#f9a8d4" stroke="#db2777" stroke-width="3"/>
+       <path d="M44 30 Q40 60 46 90 M62 28 Q66 58 60 90 M26 44 Q24 68 32 90" fill="none" stroke="#f472b6" stroke-width="4"/>`,
+      "#2dd4bf", "#fdf2f8") + `<path d="M104 80 q8 -8 16 0 q-8 7 -16 0" fill="#ffffff" opacity=".85"/>`,
+    "coral-chair": `${shadow}
+      <g stroke="#fb7185" stroke-width="9" stroke-linecap="round" fill="none">
+        <path d="M52 96 L50 44 M50 62 L34 46 M50 52 L66 38"/>
+        <path d="M108 96 L110 44 M110 62 L126 46 M110 52 L94 38"/>
+        <path d="M80 96 L80 34 M80 52 L64 40 M80 46 L96 34"/></g>
+      <g fill="#fda4af"><circle cx="34" cy="44" r="6"/><circle cx="66" cy="36" r="6"/><circle cx="80" cy="30" r="7"/>
+      <circle cx="94" cy="32" r="6"/><circle cx="126" cy="44" r="6"/></g>
+      <rect x="40" y="78" width="80" height="18" rx="9" fill="#f472b6"/>
+      <rect x="48" y="94" width="9" height="12" fill="#be185d"/><rect x="104" y="94" width="9" height="12" fill="#be185d"/>
+      ${flowerSVG(80, 86, 0.9, "#ffffff", "#facc15")}`,
+    "fish-tank": `${shadow}
+      <rect x="22" y="22" width="116" height="62" rx="8" fill="#bae6fd" stroke="#0891b2" stroke-width="5"/>
+      <path d="M26 40 q14 -10 28 0 q14 10 28 0 q14 -10 28 0 q10 7 24 2 l0 38 l-108 0 Z" fill="#38bdf8" opacity=".75"/>
+      <g><path d="M48 62 q12 -10 24 0 q-12 10 -24 0 M72 62 l12 -8 l0 16 Z" fill="#fb923c"/><circle cx="56" cy="60" r="2.4" fill="#1f2937"/></g>
+      <g><path d="M112 52 q-10 -8 -20 0 q10 8 20 0 M92 52 l-10 -7 l0 14 Z" fill="#f472b6"/><circle cx="106" cy="50" r="2.2" fill="#1f2937"/></g>
+      ${[[66, 44], [76, 34], [118, 68], [40, 74]].map(([x, y]) =>
+        `<circle cx="${x}" cy="${y}" r="3.4" fill="rgba(255,255,255,.85)"/>`).join("")}
+      <path d="M34 84 q2 -14 -4 -20 M42 84 q0 -16 6 -22 M122 84 q-2 -12 4 -18" stroke="#16a34a" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <rect x="30" y="88" width="100" height="8" rx="3" fill="#92400e"/>
+      <rect x="38" y="96" width="8" height="10" fill="#78350f"/><rect x="114" y="96" width="8" height="10" fill="#78350f"/>`,
+    "target": `${shadow}
+      <path d="M80 78 L58 106 M80 78 L102 106 M80 78 L80 106" stroke="#92400e" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="80" cy="48" r="38" fill="#ffffff" stroke="#9ca3af" stroke-width="3"/>
+      <circle cx="80" cy="48" r="29" fill="#38bdf8"/><circle cx="80" cy="48" r="20" fill="#ef4444"/>
+      <circle cx="80" cy="48" r="11" fill="#facc15"/><circle cx="80" cy="48" r="4.5" fill="#dc2626"/>
+      <line x1="112" y1="16" x2="84" y2="44" stroke="#92400e" stroke-width="4" stroke-linecap="round"/>
+      <polygon points="112,16 100,14 108,26" fill="#22c55e"/><polygon points="112,16 122,24 108,26" fill="#f472b6"/>`,
+    "tree": `${shadow}
+      <path d="M74 106 Q78 78 72 58 L88 58 Q82 80 88 106 Z" fill="#92400e"/>
+      <circle cx="52" cy="48" r="26" fill="#22c55e"/><circle cx="108" cy="48" r="26" fill="#22c55e"/>
+      <circle cx="80" cy="30" r="30" fill="#16a34a"/><circle cx="80" cy="52" r="26" fill="#4ade80"/>
+      ${[[56, 38], [96, 30], [78, 52], [112, 56], [44, 60]].map(([x, y]) =>
+        `<circle cx="${x}" cy="${y}" r="5" fill="#ef4444"/>`).join("")}
+      <line x1="104" y1="58" x2="104" y2="86" stroke="#92400e" stroke-width="3"/>
+      <line x1="126" y1="58" x2="126" y2="86" stroke="#92400e" stroke-width="3"/>
+      <rect x="98" y="86" width="34" height="6" rx="3" fill="#b45309"/>`,
+    "garden-bench": `${shadow}
+      ${[30, 44, 58].map((y) => `<rect x="26" y="${y}" width="108" height="9" rx="4" fill="#b45309"/>`).join("")}
+      <rect x="22" y="74" width="116" height="11" rx="5" fill="#92400e"/>
+      <rect x="30" y="85" width="9" height="20" fill="#374151"/><rect x="121" y="85" width="9" height="20" fill="#374151"/>
+      <path d="M26 74 Q14 66 20 54 M134 74 Q146 66 140 54" fill="none" stroke="#374151" stroke-width="6" stroke-linecap="round"/>
+      ${flowerSVG(44, 96, 0.8, "#f472b6")}${flowerSVG(118, 98, 0.8, "#facc15", "#f97316")}`,
+    "cloud-bed": `${shadow}
+      <g fill="#ede9fe" stroke="#c4b5fd" stroke-width="3">
+        <ellipse cx="44" cy="72" rx="30" ry="20"/><ellipse cx="82" cy="62" rx="34" ry="24"/>
+        <ellipse cx="116" cy="74" rx="28" ry="18"/><rect x="24" y="70" width="112" height="24" rx="12"/></g>
+      <path d="M52 44 a17 17 0 1 0 10 28 a13 13 0 1 1 -10 -28 Z" fill="#fde68a"/>
+      <polygon points="${starPoints(112, 34, 11)}" fill="#facc15"/>
+      <polygon points="${starPoints(132, 56, 8)}" fill="#f9a8d4"/>
+      <path d="M34 86 q46 10 92 0" fill="none" stroke="#a78bfa" stroke-width="5" stroke-linecap="round"/>`,
+    "bookshelf": `${shadow}
+      <rect x="30" y="10" width="100" height="94" rx="6" fill="#92400e"/>
+      <rect x="38" y="18" width="84" height="78" fill="#fef3c7"/>
+      <line x1="38" y1="56" x2="122" y2="56" stroke="#92400e" stroke-width="6"/>
+      ${[["#ef4444", 44, 30], ["#38bdf8", 56, 24], ["#22c55e", 68, 32], ["#f59e0b", 80, 26], ["#a78bfa", 92, 30]]
+        .map(([c, x, h]) => `<rect x="${x}" y="${56 - h}" width="10" height="${h}" rx="2" fill="${c}"/>`).join("")}
+      ${[["#ec4899", 44, 28], ["#0ea5e9", 56, 32], ["#84cc16", 68, 25], ["#f97316", 80, 30]]
+        .map(([c, x, h]) => `<rect x="${x}" y="${96 - h}" width="10" height="${h}" rx="2" fill="${c}"/>`).join("")}
+      <g transform="rotate(14 108 82)"><rect x="102" y="66" width="10" height="30" rx="2" fill="#7c3aed"/></g>
+      ${sparkleSVG(116, 30, 7, "#facc15", "twinkle")}`,
+    "vanity": `${shadow}
+      <ellipse cx="80" cy="38" rx="30" ry="34" fill="#fbcfe8" stroke="${A}" stroke-width="6"/>
+      <ellipse cx="80" cy="38" rx="22" ry="26" fill="#fdf2f8"/>
+      <path d="M66 58 L90 20" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity=".85"/>
+      ${flowerSVG(52, 14, 0.8, "#f472b6")}${flowerSVG(108, 14, 0.8, "#f472b6")}
+      <rect x="34" y="74" width="92" height="10" rx="4" fill="${A}"/>
+      <rect x="42" y="84" width="8" height="20" fill="#9d174d"/><rect x="110" y="84" width="8" height="20" fill="#9d174d"/>
+      <rect x="48" y="60" width="9" height="14" rx="3" fill="#38bdf8"/><rect x="104" y="58" width="9" height="16" rx="3" fill="#facc15"/>
+      <ellipse cx="80" cy="96" rx="20" ry="8" fill="#f9a8d4"/><rect x="76" y="100" width="8" height="7" fill="#9d174d"/>`,
+    "pink-sofa": `${shadow}
+      <rect x="30" y="34" width="100" height="44" rx="16" fill="#f472b6"/>
+      <rect x="40" y="42" width="36" height="30" rx="10" fill="#f9a8d4"/>
+      <rect x="84" y="42" width="36" height="30" rx="10" fill="#f9a8d4"/>
+      <rect x="16" y="56" width="26" height="38" rx="12" fill="#ec4899"/>
+      <rect x="118" y="56" width="26" height="38" rx="12" fill="#ec4899"/>
+      <rect x="36" y="72" width="88" height="22" rx="10" fill="#fbcfe8"/>
+      <path d="M80 58 c-4 -7 -16 -4 -16 4 c0 7 9 11 16 16 c7 -5 16 -9 16 -16 c0 -8 -12 -11 -16 -4 Z" fill="#e11d48"/>
+      <rect x="34" y="94" width="9" height="11" fill="#9d174d"/><rect x="118" y="94" width="9" height="11" fill="#9d174d"/>`,
+    "cake-table": `${shadow}
+      <ellipse cx="80" cy="72" rx="58" ry="11" fill="#ffffff" stroke="#f9a8d4" stroke-width="3"/>
+      <rect x="74" y="78" width="12" height="24" fill="#db2777"/><ellipse cx="80" cy="104" rx="24" ry="5" fill="#be185d"/>
+      <g><rect x="52" y="52" width="56" height="16" rx="5" fill="#f9a8d4"/>
+      <rect x="60" y="38" width="40" height="15" rx="5" fill="#ffffff" stroke="#f9a8d4" stroke-width="2"/>
+      <path d="M60 42 q6 8 12 0 q6 8 12 0 q6 8 16 0 l0 -4 l-40 0 Z" fill="#f472b6"/>
+      <circle cx="80" cy="32" r="7" fill="#e11d48"/><path d="M80 26 q4 -7 10 -7" fill="none" stroke="#16a34a" stroke-width="3"/></g>
+      <g><path d="M116 62 h16 l-3 9 h-10 Z" fill="#bae6fd"/><path d="M132 64 q8 1 5 6" fill="none" stroke="#38bdf8" stroke-width="3"/></g>`,
+    "plush": `${shadow}
+      <circle cx="52" cy="30" r="15" fill="#d97706"/><circle cx="108" cy="30" r="15" fill="#d97706"/>
+      <circle cx="52" cy="30" r="8" fill="#fde68a"/><circle cx="108" cy="30" r="8" fill="#fde68a"/>
+      <ellipse cx="80" cy="76" rx="34" ry="30" fill="#f59e0b"/>
+      <ellipse cx="80" cy="82" rx="20" ry="19" fill="#fde68a"/>
+      <circle cx="80" cy="44" r="26" fill="#f59e0b"/>
+      <ellipse cx="80" cy="54" rx="13" ry="10" fill="#fde68a"/>
+      <circle cx="70" cy="40" r="3.2" fill="#1f2937"/><circle cx="90" cy="40" r="3.2" fill="#1f2937"/>
+      <ellipse cx="80" cy="50" rx="5" ry="4" fill="#92400e"/>
+      <path d="M80 54 q0 6 -7 6 M80 54 q0 6 7 6" fill="none" stroke="#92400e" stroke-width="2.5" stroke-linecap="round"/>
+      <ellipse cx="44" cy="72" rx="12" ry="18" fill="#d97706" transform="rotate(24 44 72)"/>
+      <ellipse cx="116" cy="72" rx="12" ry="18" fill="#d97706" transform="rotate(-24 116 72)"/>
+      ${bowSVG(104, 22, 0.9, "#ec4899")}`,
+    "toy-box": `${shadow}
+      <circle cx="52" cy="38" r="17" fill="#ef4444"/><path d="M38 28 q14 10 28 0 M40 50 q12 -8 24 0" stroke="#ffffff" stroke-width="4" fill="none"/>
+      <rect x="92" y="24" width="30" height="30" rx="5" fill="#38bdf8" transform="rotate(12 107 39)"/>
+      <polygon points="${starPoints(107, 39, 10)}" fill="#facc15"/>
+      <path d="M24 58 L136 58 L128 104 L32 104 Z" fill="#f59e0b" stroke="#b45309" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="18" y="48" width="124" height="14" rx="6" fill="#d97706"/>
+      <polygon points="${starPoints(80, 82, 13)}" fill="#fff7cc"/>
+      <circle cx="46" cy="82" r="7" fill="#ec4899"/><circle cx="114" cy="82" r="7" fill="#22c55e"/>`,
+    "art-table": `${shadow}
+      <rect x="26" y="62" width="108" height="10" rx="4" fill="#b45309"/>
+      <rect x="34" y="72" width="9" height="32" fill="#92400e"/><rect x="117" y="72" width="9" height="32" fill="#92400e"/>
+      <rect x="46" y="30" width="62" height="34" rx="3" fill="#ffffff" stroke="#d1d5db" stroke-width="2" transform="rotate(-4 77 47)"/>
+      <path d="M56 58 a20 20 0 0 1 40 0" fill="none" stroke="#ef4444" stroke-width="5"/>
+      <path d="M62 58 a14 14 0 0 1 28 0" fill="none" stroke="#f59e0b" stroke-width="5"/>
+      <path d="M68 58 a8 8 0 0 1 16 0" fill="none" stroke="#22c55e" stroke-width="5"/>
+      <circle cx="98" cy="40" r="6" fill="#facc15"/>
+      ${[["#ef4444", 112], ["#38bdf8", 120], ["#22c55e", 128]].map(([c, x]) =>
+        `<rect x="${x}" y="44" width="6" height="20" rx="3" fill="${c}" transform="rotate(10 ${x} 54)"/>`).join("")}`,
+    "slide": `${shadow}
+      <path d="M34 104 L34 40 M58 104 L58 40" stroke="#0891b2" stroke-width="7" stroke-linecap="round"/>
+      ${[52, 68, 84].map((y) => `<line x1="34" y1="${y}" x2="58" y2="${y}" stroke="#0e7490" stroke-width="6" stroke-linecap="round"/>`).join("")}
+      <rect x="26" y="30" width="42" height="11" rx="5" fill="#f59e0b"/>
+      <path d="M62 38 Q104 52 128 92 Q134 104 122 104 L104 104 Q84 70 58 50 Z" fill="#ec4899"/>
+      <path d="M62 38 Q104 52 128 92" fill="none" stroke="#f9a8d4" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="140" cy="96" r="11" fill="#38bdf8"/><path d="M131 89 q9 7 18 0" stroke="#ffffff" stroke-width="3.5" fill="none"/>`,
+  };
+  return `<svg viewBox="0 0 160 112" aria-hidden="true">${art[key] || shadow}</svg>`;
+}
+/** Original fairytale castle facade: blue spires, gold finials, pink
+ *  walls, stone base and a big arched gate (drawn, not a photo). */
+function castleFacadeSVG() {
+  const win = (cx, cy, w, h) =>
+    `<path d="M${cx - w / 2} ${cy + h / 2} L${cx - w / 2} ${cy - h / 4} Q${cx - w / 2} ${cy - h / 2} ${cx} ${cy - h / 2} Q${cx + w / 2} ${cy - h / 2} ${cx + w / 2} ${cy - h / 4} L${cx + w / 2} ${cy + h / 2} Z"
+       fill="#fde68a" stroke="#b45309" stroke-width="4"/>
+     <line x1="${cx}" y1="${cy - h / 2 + 4}" x2="${cx}" y2="${cy + h / 2}" stroke="#b45309" stroke-width="3"/>`;
+  const spire = (cx, apexY, baseY, halfW, colour) =>
+    `<polygon points="${cx},${apexY} ${cx - halfW},${baseY} ${cx + halfW},${baseY}" fill="${colour}"/>
+     <polygon points="${cx},${apexY} ${cx},${baseY} ${cx + halfW},${baseY}" fill="rgba(255,255,255,.16)"/>
+     <rect x="${cx - halfW - 5}" y="${baseY}" width="${halfW * 2 + 10}" height="13" rx="5" fill="#d9a92c"/>`;
+  const finial = (cx, y, flag) =>
+    `<line x1="${cx}" y1="${y}" x2="${cx}" y2="${y - 42}" stroke="#b8860b" stroke-width="4"/>
+     <circle cx="${cx}" cy="${y - 8}" r="7" fill="#f6c945" stroke="#b8860b" stroke-width="2"/>
+     <polygon class="flag-wave" points="${cx},${y - 42} ${cx + 34},${y - 34} ${cx},${y - 25}" fill="${flag}"/>`;
+  const stoneLines = [668, 694, 720].map((y) =>
+    `<line x1="118" y1="${y}" x2="782" y2="${y}" stroke="rgba(0,0,0,.22)" stroke-width="3"/>`).join("")
+    + [180, 260, 340, 560, 640, 720].map((x) =>
+      `<line x1="${x}" y1="646" x2="${x}" y2="736" stroke="rgba(0,0,0,.18)" stroke-width="3"/>`).join("");
+  const battlements = Array.from({ length: 15 }, (_, i) =>
+    `<rect x="${126 + i * 45}" y="622" width="26" height="26" rx="4" fill="#8b93a1"/>`).join("");
+  const flowers = [70, 130, 200, 270, 630, 700, 770, 830].map((x, i) =>
+    flowerSVG(x, 742 + (i % 2) * 16, 1.0, ["#f472b6", "#facc15", "#fb923c", "#e11d48"][i % 4])).join("");
+  return `<svg viewBox="0 0 900 780" role="img" aria-label="粉紅色牆身、藍色尖塔同金色尖頂嘅童話城堡">
+    <defs>
+      <linearGradient id="fac-sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#7dd3fc"/><stop offset=".55" stop-color="#bae6fd"/><stop offset="1" stop-color="#fdf2f8"/>
+      </linearGradient>
+      <linearGradient id="fac-roof" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#3b5bdb"/><stop offset="1" stop-color="#1e3a8a"/>
+      </linearGradient>
+      <linearGradient id="fac-wall" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fbcfe8"/><stop offset="1" stop-color="#f9a8d4"/>
+      </linearGradient>
+      <linearGradient id="fac-stone" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#a8b0bd"/><stop offset="1" stop-color="#6b7280"/>
+      </linearGradient>
+    </defs>
+    <rect width="900" height="780" fill="url(#fac-sky)"/>
+    <circle cx="782" cy="104" r="58" fill="rgba(253,224,71,.4)"/>
+    <circle cx="782" cy="104" r="38" fill="#fde047"/>
+    <g class="cloud-drift" fill="#ffffff" opacity=".95">
+      <ellipse cx="150" cy="104" rx="72" ry="26"/><ellipse cx="196" cy="86" rx="48" ry="24"/><ellipse cx="104" cy="88" rx="42" ry="20"/></g>
+    <g class="cloud-drift slow" fill="#ffffff" opacity=".85">
+      <ellipse cx="640" cy="66" rx="60" ry="21"/><ellipse cx="678" cy="52" rx="38" ry="18"/></g>
+    <g class="cloud-drift" fill="#ffffff" opacity=".7">
+      <ellipse cx="330" cy="150" rx="52" ry="18"/><ellipse cx="362" cy="138" rx="34" ry="15"/></g>
+    <path d="M0 700 Q160 620 330 688 L330 780 L0 780 Z" fill="#86efac"/>
+    <path d="M900 700 Q740 620 570 688 L570 780 L900 780 Z" fill="#86efac"/>
+    <rect y="724" width="900" height="56" fill="#4ade80"/>
+    <!-- back spires -->
+    <rect x="272" y="330" width="58" height="300" fill="#f9a8d4"/>
+    <rect x="570" y="330" width="58" height="300" fill="#f9a8d4"/>
+    ${spire(301, 196, 336, 44, "url(#fac-roof)")}${spire(599, 196, 336, 44, "url(#fac-roof)")}
+    ${finial(301, 196, "#38bdf8")}${finial(599, 196, "#a78bfa")}
+    ${win(301, 420, 40, 62)}${win(599, 420, 40, 62)}
+    <!-- centre tower -->
+    <rect x="402" y="262" width="96" height="380" fill="url(#fac-wall)"/>
+    <rect x="402" y="262" width="96" height="16" fill="#d9a92c"/>
+    ${spire(450, 96, 268, 66, "url(#fac-roof)")}
+    ${finial(450, 96, "#ec4899")}
+    ${win(450, 348, 52, 78)}
+    <circle cx="450" cy="466" r="37" fill="#7c3aed" stroke="#d9a92c" stroke-width="7"/>
+    <polygon points="${starPoints(450, 466, 25)}" fill="#fde68a"/>
+    ${[0, 60, 120, 180, 240, 300].map((a) =>
+      `<circle cx="${450 + 30 * Math.cos(a * Math.PI / 180)}" cy="${466 + 30 * Math.sin(a * Math.PI / 180)}" r="5" fill="#f9a8d4"/>`).join("")}
+    <!-- wings -->
+    <rect x="248" y="500" width="128" height="170" fill="#fbcfe8"/>
+    <rect x="524" y="500" width="128" height="170" fill="#fbcfe8"/>
+    <polygon points="238,504 312,448 386,504" fill="url(#fac-roof)"/>
+    <polygon points="514,504 588,448 662,504" fill="url(#fac-roof)"/>
+    ${win(312, 572, 48, 72)}${win(588, 572, 48, 72)}
+    <!-- main block -->
+    <rect x="362" y="520" width="176" height="160" fill="url(#fac-wall)"/>
+    <rect x="362" y="520" width="176" height="14" fill="#d9a92c"/>
+    <polygon points="382,534 410,534 396,596" fill="#db2777"/>
+    <polygon points="490,534 518,534 504,596" fill="#7c3aed"/>
+    <polygon points="${starPoints(396, 556, 9)}" fill="#fde68a"/>
+    <polygon points="${starPoints(504, 556, 9)}" fill="#fde68a"/>
+    <!-- front round towers -->
+    <rect x="146" y="478" width="118" height="220" rx="20" fill="url(#fac-wall)"/>
+    <rect x="636" y="478" width="118" height="220" rx="20" fill="url(#fac-wall)"/>
+    ${spire(205, 336, 486, 78, "url(#fac-roof)")}${spire(695, 336, 486, 78, "url(#fac-roof)")}
+    ${finial(205, 336, "#f59e0b")}${finial(695, 336, "#22c55e")}
+    ${win(205, 566, 52, 78)}${win(695, 566, 52, 78)}
+    <!-- stone base + gate -->
+    ${battlements}
+    <rect x="112" y="642" width="676" height="96" fill="url(#fac-stone)"/>
+    ${stoneLines}
+    <path d="M398 738 L398 606 Q398 540 450 540 Q502 540 502 606 L502 738 Z" fill="#451a03"/>
+    <path d="M410 738 L410 610 Q410 556 450 552 L450 738 Z" fill="#92400e"/>
+    <path d="M490 738 L490 610 Q490 556 450 552 L450 738 Z" fill="#b45309"/>
+    <path d="M398 738 L398 606 Q398 540 450 540 Q502 540 502 606 L502 738" fill="none" stroke="#d9a92c" stroke-width="9"/>
+    <circle cx="436" cy="652" r="7" fill="#f6c945"/><circle cx="464" cy="652" r="7" fill="#f6c945"/>
+    <path d="M410 738 L490 738 L566 780 L334 780 Z" fill="#e7c496"/>
+    <path d="M450 738 L450 780 M402 758 L498 758" stroke="#c49a5c" stroke-width="4"/>
+    <!-- trees, lamps, flowers -->
+    ${[[84, 664], [816, 664]].map(([x, y]) =>
+      `<rect x="${x - 7}" y="${y}" width="14" height="52" fill="#92400e"/>
+       <circle cx="${x}" cy="${y - 26}" r="42" fill="#22c55e"/><circle cx="${x - 30}" cy="${y - 2}" r="28" fill="#16a34a"/>
+       <circle cx="${x + 30}" cy="${y - 2}" r="28" fill="#4ade80"/>`).join("")}
+    ${[252, 648].map((x) =>
+      `<line x1="${x}" y1="742" x2="${x}" y2="676" stroke="#374151" stroke-width="6"/>
+       <circle cx="${x}" cy="664" r="17" fill="rgba(253,224,71,.45)"/><circle cx="${x}" cy="664" r="10" fill="#fde047"/>
+       <polygon points="${x - 14},656 ${x + 14},656 ${x},640" fill="#374151"/>`).join("")}
+    ${flowers}
+    ${sparkleSVG(356, 250, 12, "#ffffff", "twinkle")}${sparkleSVG(548, 226, 10, "#fde68a", "twinkle d1")}
+    ${sparkleSVG(160, 300, 10, "#ffffff", "twinkle d2")}${sparkleSVG(744, 300, 10, "#fde68a", "twinkle")}
+  </svg>`;
+}
+/** Castle hall: purple starry vault, golden chandelier, tall stained-
+ *  glass windows, wooden floor and a grand staircase to the landing. */
+function castleHallSVG() {
+  let stars = "";
+  for (let i = 0; i < 80; i++) {
+    const x = 70 + ((i * 137) % 760);
+    const y = 42 + ((i * 89) % 250) - Math.abs(x - 450) * 0.2;
+    if (y < 36) continue;
+    stars += `<circle cx="${x}" cy="${y.toFixed(0)}" r="${1.6 + (i % 3)}" fill="#fef9c3" opacity="${0.45 + (i % 4) * 0.14}"/>`;
+  }
+  const stained = (cx, cy, w, h) => {
+    const panes = ["#f9a8d4", "#7dd3fc", "#fde68a", "#c4b5fd", "#86efac", "#fda4af"];
+    let cells = "";
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 2; c++) {
+      cells += `<rect x="${cx - w / 2 + 5 + c * (w / 2 - 4)}" y="${cy - h / 2 + 34 + r * ((h - 40) / 4)}"
+        width="${w / 2 - 9}" height="${(h - 40) / 4 - 5}" fill="${panes[(r * 2 + c) % panes.length]}" opacity=".82"/>`;
+    }
+    return `<path d="M${cx - w / 2} ${cy + h / 2} L${cx - w / 2} ${cy - h / 4} Q${cx - w / 2} ${cy - h / 2} ${cx} ${cy - h / 2} Q${cx + w / 2} ${cy - h / 2} ${cx + w / 2} ${cy - h / 4} L${cx + w / 2} ${cy + h / 2} Z"
+        fill="#fef9c3" stroke="#92400e" stroke-width="6"/>${cells}
+      <circle cx="${cx}" cy="${cy - h / 2 + 26}" r="13" fill="#f472b6" stroke="#92400e" stroke-width="3.5"/>
+      <line x1="${cx}" y1="${cy - h / 2 + 6}" x2="${cx}" y2="${cy + h / 2}" stroke="#92400e" stroke-width="3.5"/>`;
+  };
+  const balusters = Array.from({ length: 25 }, (_, i) =>
+    `<line x1="${196 + i * 21}" y1="442" x2="${196 + i * 21}" y2="472" stroke="#b45309" stroke-width="4"/>`).join("");
+  let steps = "";
+  for (let i = 0; i < 9; i++) {
+    const y = 852 - i * 40;
+    const half = 168 - i * 7;
+    steps += `<rect x="${450 - half}" y="${y - 34}" width="${half * 2}" height="36" fill="${i % 2 ? "#e7c496" : "#d9b078"}" stroke="#b45309" stroke-width="2.5"/>`;
+  }
+  const plankLines = [-320, -220, -120, 120, 220, 320].map((dx) =>
+    `<line x1="${450 + dx * 0.55}" y1="748" x2="${450 + dx}" y2="880" stroke="rgba(120,53,15,.4)" stroke-width="3"/>`).join("");
+  return `<svg viewBox="0 0 900 880" role="img" aria-label="紫色星空拱頂、金色吊燈同大樓梯嘅城堡大堂">
+    <defs>
+      <linearGradient id="hall-wall" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f3d9a4"/><stop offset=".6" stop-color="#e9c07c"/><stop offset="1" stop-color="#d9a85c"/>
+      </linearGradient>
+      <linearGradient id="hall-vault" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#4c1d95"/><stop offset="1" stop-color="#7c3aed"/>
+      </linearGradient>
+      <linearGradient id="hall-floor" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#78350f"/>
+      </linearGradient>
+    </defs>
+    <rect width="900" height="880" fill="url(#hall-wall)"/>
+    <polygon points="0,0 120,0 120,880 0,880" fill="rgba(146,64,14,.20)"/>
+    <polygon points="900,0 780,0 780,880 900,880" fill="rgba(146,64,14,.20)"/>
+    <!-- starry vault -->
+    <path d="M40 330 Q450 -150 860 330 L860 368 Q450 6 40 368 Z" fill="url(#hall-vault)"/>
+    ${stars}
+    ${[-300, -180, -60, 60, 180, 300].map((dx) =>
+      `<path d="M450 66 Q${450 + dx * 0.7} 190 ${450 + dx * 1.32} 330" fill="none" stroke="#d9a92c" stroke-width="4" opacity=".85"/>`).join("")}
+    <path d="M40 330 Q450 -150 860 330" fill="none" stroke="#d9a92c" stroke-width="8"/>
+    <rect x="30" y="344" width="840" height="16" rx="7" fill="#b45309"/>
+    <!-- tall stained-glass windows -->
+    ${stained(96, 520, 86, 300)}${stained(804, 520, 86, 300)}
+    ${stained(208, 452, 64, 210)}${stained(692, 452, 64, 210)}
+    <!-- wall panels + sconces -->
+    ${[160, 740].map((x) =>
+      `<rect x="${x - 44}" y="640" width="88" height="120" rx="12" fill="none" stroke="rgba(146,64,14,.5)" stroke-width="4"/>`).join("")}
+    ${[52, 848].map((x) =>
+      `<circle cx="${x}" cy="618" r="24" fill="rgba(255,190,60,.4)"/>
+       <rect x="${x - 5}" y="606" width="10" height="22" rx="3" fill="#fff7ed"/>
+       <ellipse cx="${x}" cy="600" rx="4.5" ry="8" fill="#ffb020"/>`).join("")}
+    <!-- wooden floor -->
+    <polygon points="0,880 0,748 900,748 900,880" fill="url(#hall-floor)"/>
+    ${plankLines}
+    <line x1="0" y1="748" x2="900" y2="748" stroke="#92400e" stroke-width="5"/>
+    <!-- landing balcony -->
+    <rect x="172" y="472" width="556" height="26" rx="8" fill="#92400e"/>
+    <rect x="172" y="472" width="556" height="9" fill="#d9a92c"/>
+    ${balusters}
+    <rect x="182" y="432" width="536" height="12" rx="6" fill="#b45309"/>
+    ${[182, 450, 718].map((x) =>
+      `<rect x="${x - 8}" y="420" width="16" height="56" rx="6" fill="#92400e"/>
+       <circle cx="${x}" cy="414" r="11" fill="#f6c945" stroke="#b8860b" stroke-width="2.5"/>`).join("")}
+    <!-- grand staircase with red carpet -->
+    ${steps}
+    <polygon points="398,880 502,880 486,512 414,512" fill="#be123c"/>
+    <polygon points="398,880 414,512 428,512 420,880" fill="#e11d48"/>
+    <path d="M282 866 L336 502" stroke="#b8860b" stroke-width="11" stroke-linecap="round"/>
+    <path d="M618 866 L564 502" stroke="#b8860b" stroke-width="11" stroke-linecap="round"/>
+    ${Array.from({ length: 7 }, (_, i) => {
+      const t = i / 6;
+      return `<line x1="${292 + t * 46}" y1="${840 - t * 316}" x2="${292 + t * 46}" y2="${884 - t * 356}" stroke="#92400e" stroke-width="5"/>
+              <line x1="${608 - t * 46}" y1="${840 - t * 316}" x2="${608 - t * 46}" y2="${884 - t * 356}" stroke="#92400e" stroke-width="5"/>`;
+    }).join("")}
+    <circle cx="280" cy="856" r="17" fill="#f6c945" stroke="#b8860b" stroke-width="3"/>
+    <circle cx="620" cy="856" r="17" fill="#f6c945" stroke="#b8860b" stroke-width="3"/>
+    <!-- chandelier -->
+    <g transform="translate(81 2) scale(0.82)"><g class="chandelier-sway">
+      <line x1="450" y1="58" x2="450" y2="150" stroke="#b8860b" stroke-width="5"/>
+      <circle cx="450" cy="158" r="10" fill="#f6c945" stroke="#b8860b" stroke-width="2.5"/>
+      <line x1="450" y1="164" x2="450" y2="300" stroke="#b8860b" stroke-width="6"/>
+      <path d="M336 262 Q450 208 564 262" fill="none" stroke="#b8860b" stroke-width="6"/>
+      <path d="M372 212 Q450 176 528 212" fill="none" stroke="#b8860b" stroke-width="5"/>
+      ${[348, 399, 450, 501, 552].map((x, i) => {
+        const y = 252 - Math.abs(i - 2) * -8 - (i === 2 ? 16 : 0);
+        return `<circle cx="${x}" cy="${y - 26}" r="20" fill="rgba(255,215,94,.42)"/>
+          <rect x="${x - 5}" y="${y - 22}" width="10" height="24" rx="3" fill="#fff7ed"/>
+          <ellipse cx="${x}" cy="${y - 29}" rx="5" ry="9" fill="#ffb020"/>`;
+      }).join("")}
+      ${[384, 450, 516].map((x, i) => {
+        const y = i === 1 ? 188 : 204;
+        return `<circle cx="${x}" cy="${y - 24}" r="17" fill="rgba(255,215,94,.42)"/>
+          <rect x="${x - 4.5}" y="${y - 20}" width="9" height="21" rx="3" fill="#fff7ed"/>
+          <ellipse cx="${x}" cy="${y - 27}" rx="4.5" ry="8" fill="#ffb020"/>`;
+      }).join("")}
+      ${Array.from({ length: 9 }, (_, i) => {
+        const x = 352 + i * 24.5;
+        return `<line x1="${x}" y1="272" x2="${x}" y2="290" stroke="#d9a92c" stroke-width="2"/>
+                <circle cx="${x}" cy="296" r="5" fill="#fef3c7" stroke="#d9a92c" stroke-width="1.5"/>`;
+      }).join("")}
+      <circle cx="450" cy="316" r="13" fill="#f6c945" stroke="#b8860b" stroke-width="2.5"/>
+    </g></g>
+    ${sparkleSVG(300, 180, 11, "#fef9c3", "twinkle")}${sparkleSVG(606, 160, 10, "#fef9c3", "twinkle d1")}
+    ${sparkleSVG(450, 392, 10, "#fde68a", "twinkle d2")}
+  </svg>`;
+}
+/** Where each room door sits in the hall scene (percent of scene box).
+ *  Upper doors are on the landing, reached by the staircase. */
+const HALL_DOOR_POS = {
+  "star-room": { x: 28, y: 30.5, w: 16, h: 23, upper: true },
+  "ice-tower": { x: 50, y: 30.5, w: 16, h: 23, upper: true },
+  "dream-room": { x: 72, y: 30.5, w: 16, h: 23, upper: true },
+  "ballroom": { x: 10.5, y: 66, w: 15.5, h: 27, upper: false },
+  "bunny-room": { x: 26.5, y: 66, w: 15.5, h: 27, upper: false },
+  "garden-room": { x: 73.5, y: 66, w: 15.5, h: 27, upper: false },
+  "ocean-room": { x: 89.5, y: 66, w: 15.5, h: 27, upper: false },
+};
 
 /** Draw one princess as animated SVG: bobbing, waving, blinking, swaying. */
 function princessSVG(p) {
@@ -6925,9 +7640,9 @@ function renderGarage(content, app) {
           <div class="showroom-ceiling" aria-hidden="true"><span class="light-strip"></span><span class="light-strip second"></span></div>
           <div class="garage-floor-head"><span class="floor-no">${currentFloor}F</span> ${info.icon} ${esc(info.name)} <small>${esc(info.desc)}</small></div>
           <div class="showroom-wall" aria-hidden="true">
-            <div class="glass-cabinet">🏆🚗🏎️<small>玻璃展示櫃</small></div>
-            <div class="model-wall"><span class="model-cars">🚗🚙🏎️🚕🚐🚗<br>🏎️🚗🚙🚕🏎️🚗</span><small>模型車展示牆</small></div>
-            <div class="lounge-corner">🛋️<small>休閒椅</small></div>
+            <div class="glass-cabinet">${garageWallSVG("cabinet")}</div>
+            <div class="model-wall">${garageWallSVG("model-wall")}</div>
+            <div class="lounge-corner">${garageWallSVG("lounge")}</div>
           </div>
           <div class="garage-bays">
           ${floorCars.map((car) => {
@@ -7101,24 +7816,28 @@ function renderCastle(content, app) {
 
   function exteriorHTML(owned) {
     const peek = CASTLE_RESIDENTS.filter((r) => owned.includes(r.id)).slice(0, 6);
+    // Window spots on the drawn facade (percent of the scene box).
+    const spots = [
+      { left: 47.1, top: 39.6, w: 5.8 },   // centre tower
+      { left: 19.9, top: 67.6, w: 5.8 },   // left front tower
+      { left: 74.3, top: 67.6, w: 5.8 },   // right front tower
+      { left: 31.9, top: 68.4, w: 5.4 },   // left wing
+      { left: 62.7, top: 68.4, w: 5.4 },   // right wing
+      { left: 31.2, top: 49.9, w: 4.5 },   // left back spire
+    ];
     return `<div class="castle-building">
-      <div class="castle-towers" aria-hidden="true">
-        <div class="castle-tower"><div class="castle-flag">🚩</div><div class="roof"></div><div class="tower-body">❄️</div></div>
-        <div class="castle-tower main"><div class="castle-flag">👑</div><div class="roof"></div><div class="tower-body">🏰</div></div>
-        <div class="castle-tower"><div class="castle-flag">🎀</div><div class="roof"></div><div class="tower-body">🌸</div></div>
+      <div class="castle-scene">
+        ${castleFacadeSVG()}
+        ${peek.map((r, i) => `<div class="facade-resident" aria-hidden="true"
+          style="left:${spots[i].left}%;top:${spots[i].top}%;width:${spots[i].w}%">${residentSVG(r)}</div>`).join("")}
+        <button class="castle-gate-btn" type="button" data-enter-castle="hall"
+          aria-label="推開城堡大門，行入大堂揀房間">
+          <span class="gate-pill">🚪 入城堡大門</span></button>
       </div>
       <div class="castle-facade">
-        <div class="castle-windows" aria-hidden="true">
-          ${peek.length
-            ? peek.map((r) => `<div class="castle-window">${residentSVG(r)}</div>`).join("")
-            : `<div class="castle-window">✨</div><div class="castle-window">🪟</div><div class="castle-window">✨</div>`}
-        </div>
         <p class="world-progress">${owned.length
-          ? `👑 已經有 ${owned.length} 位朋友住喺城堡入面，喺窗口望住你呀！入去探佢哋啦！`
-          : "👑 城堡入面有 7 間房等緊公主同朋友入住，入去揀房邀請佢哋啦！"}</p>
-        <button class="castle-door-btn" type="button" data-enter-castle="hall">🚪 入城堡大門
-          <small>行入大堂，揀一間房入去睇吓</small></button>
-        <div class="castle-path" aria-hidden="true">🌷🌸🌻🌸🌷</div>
+          ? `👑 已經有 ${owned.length} 位朋友住喺城堡入面，喺窗口望住你呀！推開大門入去探佢哋啦！`
+          : "👑 城堡入面有 7 間房等緊公主同朋友入住，推開大門入去揀房邀請佢哋啦！"}</p>
       </div>
     </div>`;
   }
@@ -7126,26 +7845,24 @@ function renderCastle(content, app) {
   function hallHTML(owned) {
     return `<div class="castle-building">
       <div class="castle-hall-head">
-        <div class="chandelier" aria-hidden="true">✨🕯️✨</div>
         <h3>🏰 城堡大堂</h3>
-        <p class="muted">大堂有 7 道房門，撳一道門就可以入房。買咗嘅公主同朋友會住喺自己間房入面！</p>
+        <p class="muted">紫色星空天花、金色吊燈，仲有大樓梯！樓下有 4 道房門，行上樓梯去平台仲有 3 間房。撳一道門，公主就會行過去入房！</p>
       </div>
-      <div class="room-doors">
-      ${CASTLE_ROOMS.map((room) => {
-        const here = ownedInRoom(room, owned);
-        const total = room.residents.length;
-        return `<button class="room-door" type="button" data-enter-room="${room.id}" style="${roomStyle(room)}"
-          aria-label="入${esc(room.name)}，已經有 ${here.length} 位朋友入住，呢間房可以住 ${total} 位">
-          <span class="door-icon" aria-hidden="true">${room.icon}</span>
-          <h4>${esc(room.name)}</h4>
-          <span class="muted">${esc(room.desc)}</span>
-          <span class="door-residents" aria-hidden="true">${here.length
-            ? here.map((r) => residentSVG(r)).join("")
-            : `<span class="muted">🚪 等你邀請朋友入嚟住</span>`}</span>
-          <span class="pill">👑 已入住 ${here.length} / ${total} 位</span>
-          <span class="door-enter">入房睇吓 ▶</span>
-        </button>`;
-      }).join("")}
+      <div class="hall-scene" id="hallScene">
+        ${castleHallSVG()}
+        ${CASTLE_ROOMS.map((room) => {
+          const pos = HALL_DOOR_POS[room.id];
+          const here = ownedInRoom(room, owned);
+          return `<button class="hall-door" type="button" data-hall-room="${room.id}"
+            style="left:${pos.x}%;top:${pos.y}%;width:${pos.w}%;height:${pos.h}%;${roomStyle(room)}"
+            aria-label="${pos.upper ? "行上樓梯去" : "入"}${esc(room.name)}，已經有 ${here.length} 位朋友入住，呢間房可以住 ${room.residents.length} 位">
+            <span class="door-art" aria-hidden="true">${room.icon}</span>
+            <span class="door-name">${esc(room.name)}</span>
+            <span class="door-count">👑 ${here.length} / ${room.residents.length}</span>
+            <span class="door-faces" aria-hidden="true">${here.slice(0, 3).map((r) => residentSVG(r)).join("")}</span>
+          </button>`;
+        }).join("")}
+        <div class="hall-walker" id="hallWalker" aria-hidden="true" style="left:50%;top:99%"><span class="walker-bob">👸</span></div>
       </div>
       <div class="castle-nav">
         <button class="chip" type="button" data-enter-castle="outside">🏰 返去城堡門口</button>
@@ -7157,16 +7874,16 @@ function renderCastle(content, app) {
     const residents = roomResidents(room);
     const here = ownedInRoom(room, owned);
     return `<div class="castle-interior" style="${roomStyle(room)}" id="castleRoomScene">
-        <div class="room-ceiling" aria-hidden="true">✨🕯️✨</div>
+        <div class="room-ceiling" aria-hidden="true">${chandelierSVG()}</div>
         <h3 class="room-title">${room.icon} ${esc(room.name)}</h3>
         <p class="room-subtitle">${esc(room.desc)}</p>
         <div class="room-windows" aria-hidden="true">
-          <div class="room-arch-window">${room.decor[0]}</div>
-          <div class="room-decor">${room.decor.map((d) => `<span>${d}</span>`).join("")}</div>
-          <div class="room-arch-window">${room.decor[room.decor.length - 1]}</div>
+          <div class="room-arch-window">${roomWindowSVG(room, "l")}</div>
+          <div class="room-decor">${garlandSVG(room)}</div>
+          <div class="room-arch-window">${roomWindowSVG(room, "r")}</div>
         </div>
-        <div class="room-furniture" aria-hidden="true">
-          ${room.furniture.map(([emoji, label]) => `<span class="furniture-item">${emoji} ${esc(label)}</span>`).join("")}
+        <div class="room-furniture-scene" aria-hidden="true">
+          ${room.furniture.map((key) => `<div class="furn">${furnitureSVG(key, room.accent)}</div>`).join("")}
         </div>
         ${here.length
           ? `<p class="room-empty-note">👑 ${here.map((r) => esc(r.name)).join("、")} 住喺呢間房，撳吓佢哋打招呼啦！</p>`
@@ -7251,7 +7968,7 @@ function renderCastle(content, app) {
       if (place === "outside") {
         speech = "🏰 你返到城堡門口喇。撳大門就可以入返去探公主同朋友！";
       } else if (place === "hall") {
-        speech = "🚪 入到城堡大堂喇！呢度有 7 道房門：冰雪塔樓房、星光舞會廳、海洋航海房、勇氣花園房、夢想臥室、貓咪兔兔房同星星遊戲房。撳一道門入房啦！";
+        speech = "🚪 入到城堡大堂喇！樓下有星光舞會廳、貓咪兔兔房、勇氣花園房同海洋航海房；行上大樓梯去平台，仲有星星遊戲房、冰雪塔樓房同夢想臥室。撳一道房門，公主就會行過去！";
       } else {
         const rm = CASTLE_ROOM(place);
         const here = rm ? ownedInRoom(rm, ownedNow) : [];
@@ -7270,6 +7987,44 @@ function renderCastle(content, app) {
       b.addEventListener("click", () => goPlace(b.dataset.enterCastle)));
     content.querySelectorAll("[data-enter-room]").forEach((b) =>
       b.addEventListener("click", () => goPlace(b.dataset.enterRoom)));
+    // Hall doors: the little princess walks to the door (up the grand
+    // staircase for landing rooms), the door glows, then the room opens.
+    let walking = false;
+    content.querySelectorAll("[data-hall-room]").forEach((b) =>
+      b.addEventListener("click", () => {
+        if (walking) return;
+        const roomId = b.dataset.hallRoom;
+        const pos = HALL_DOOR_POS[roomId];
+        const walker = content.querySelector("#hallWalker");
+        const reduced = window.matchMedia &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!walker || !pos || reduced) { goPlace(roomId); return; }
+        walking = true;
+        audio.click();
+        const room = CASTLE_ROOM(roomId);
+        say(pos.upper
+          ? `🪜 行上大樓梯，去平台上面嘅「${room.name}」喇……`
+          : `🚪 行去「${room.name}」門口喇……`);
+        const doorY = pos.y + pos.h + 1.5;
+        const arrive = () => {
+          b.classList.add("opening");
+          audio.bell();
+          setTimeout(() => goPlace(roomId), 420);
+        };
+        if (pos.upper) {
+          walker.style.left = "50%";
+          walker.style.top = "96%";
+          setTimeout(() => {
+            walker.style.left = pos.x + "%";
+            walker.style.top = doorY + "%";
+            setTimeout(arrive, 680);
+          }, 480);
+        } else {
+          walker.style.left = pos.x + "%";
+          walker.style.top = doorY + "%";
+          setTimeout(arrive, 680);
+        }
+      }));
 
     const greet = (r) => {
       audio.magic();
@@ -7646,6 +8401,6 @@ render();
 </script>
 <style>@media (max-width:640px){.table{min-width:0!important;font-size:.9rem}.scroll-x{overflow-x:auto}}</style>
 <script src="config.js?v=1"></script>
-<script src="sync.js?v=4"></script>
+<script src="sync.js?v=5"></script>
 </body>
 </html>

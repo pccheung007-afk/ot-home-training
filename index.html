@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
-<meta name="theme-color" content="#ee7618">
+<meta name="theme-color" content="#ff6a00">
 <meta name="description" content="童心動 OT Play — 兒童職能治療家居訓練遊戲平台，31 款遊戲 + 14 款家居活動，K1 / K2 / K3 目標為本家居訓練。">
 <title>OT家居訓練 • 31 款遊戲 + 14 款家居活動</title>
 <style>
@@ -1769,16 +1769,17 @@ img, canvas, svg { max-width: 100%; }
 
 /* ===== HKLSS solid-orange theme =====
    Organisation orange sampled from the supplied HKLSS logo artwork
-   (#ee7618). UI surfaces are flat solid colour only: white / light
+   (#ee7618), brightened to a vivid solid orange (#ff6a00) at
+   Pui's request. UI surfaces are flat solid colour only: white / light
    orange grounds, solid orange buttons, headings, card borders and
    progress bars. The garage showroom and castle scenes keep their
    own scene colours; semantic game colours (correct/wrong, colour
    matching, traffic lights) are unchanged. */
 :root{
-  --org:#ee7618; --org-btn:#c65300; --org-btn-hover:#a34400;
-  --org-deep:#7c2d12; --org-heading:#8f3a00;
-  --org-soft:#fff3e6; --org-soft-2:#ffe3c7; --org-line:#f3b27a;
-  --orange:#ee7618; --orange-dark:#a34400; --orange-soft:#fff3e6;
+  --org:#ff6a00; --org-btn:#f26000; --org-btn-hover:#d94f00;
+  --org-deep:#8a2d00; --org-heading:#c94a00;
+  --org-soft:#fff0e0; --org-soft-2:#ffd7ae; --org-line:#ffab5e;
+  --orange:#ff6a00; --orange-dark:#c94a00; --orange-soft:#fff0e0;
   --ink:#33231a; --muted:#6b5548; --line:#f0d7c3; --bg:#fff8f1;
   --shadow:0 2px 10px rgba(124,45,18,.10);
 }
@@ -1859,7 +1860,7 @@ h1,h2,h3{color:var(--org-heading)}
 .progress>span,.rewards-side .progress>span{background:var(--org)}
 .coin-balance{background:var(--org-soft-2);border:2px solid var(--org);color:var(--org-deep)}
 .coin-pop{color:var(--org-heading)}
-.character-stage,.child-char-mini .character-wrap{background:var(--org-soft);border:3px solid var(--org-line)}
+.character-stage,.child-char-mini .character-wrap{background:transparent;border:none;box-shadow:none}
 .char-name{color:var(--org-heading)}
 
 /* Reward-world entry cards and heroes are UI: solid orange/white.
@@ -1925,6 +1926,100 @@ h1,h2,h3{color:var(--org-heading)}
   .org-banner{padding:12px 12px 8px}
   .org-banner .org-logo{width:100%}
   .header .brand{padding:12px}
+}
+
+/* ===== Free-roaming chibi avatar (no frame, transparent) =====
+   The avatar stands directly on the page and walks around its
+   area: legs/arms swing while walking, it blinks, waves, jumps,
+   twirls and dances, and tapping it makes it act + speak. */
+.character-stage{max-width:none;margin:0;padding:0;background:transparent;border:none;cursor:default}
+.child-char-mini{max-width:none;margin:0;cursor:default}
+.child-char-mini .character-wrap{background:transparent;border:none;padding:0}
+.character-wrap{background:transparent}
+.avatar-roam{position:relative;width:100%;height:250px;overflow:visible;background:transparent}
+.avatar-roam.tall{height:352px}
+.avatar-roam.compact{height:222px}
+.avatar-ground{position:absolute;left:2%;right:2%;bottom:14px;height:10px;border-radius:999px;
+  background:radial-gradient(ellipse at center,rgba(255,106,0,.20),rgba(255,106,0,0) 70%)}
+.avatar-walker{position:absolute;bottom:0;left:0;width:146px;padding:0;border:none;background:transparent;
+  cursor:pointer;-webkit-tap-highlight-color:transparent}
+.avatar-roam.tall .avatar-walker{width:196px}
+.avatar-roam.compact .avatar-walker{width:112px}
+.avatar-walker:focus-visible{outline:3px solid var(--org);outline-offset:2px;border-radius:18px}
+.avatar-flip{display:block;transition:transform .25s ease}
+.avatar-flip.facing-left{transform:scaleX(-1)}
+.avatar-body{transform-origin:50% 92%}
+.avatar-walker.act-jump .avatar-body{animation:avatar-jump .85s ease-in-out}
+.avatar-walker.act-spin .avatar-body{animation:avatar-spin .95s ease-in-out}
+.avatar-walker.act-dance .avatar-body{animation:avatar-dance 1.5s ease-in-out}
+@keyframes avatar-jump{0%,100%{transform:translateY(0) scale(1,1)}25%{transform:translateY(4px) scale(1.06,.9)}
+  55%{transform:translateY(-52px) scale(.96,1.05)}80%{transform:translateY(0) scale(1.05,.92)}}
+@keyframes avatar-spin{0%{transform:scaleX(1) translateY(0)}25%{transform:scaleX(.08) translateY(-14px)}
+  50%{transform:scaleX(-1) translateY(-22px)}75%{transform:scaleX(-.08) translateY(-14px)}
+  100%{transform:scaleX(1) translateY(0)}}
+@keyframes avatar-dance{0%,100%{transform:translateY(0) rotate(0)}18%{transform:translateY(-16px) rotate(-5deg)}
+  38%{transform:translateY(0) rotate(5deg)}58%{transform:translateY(-16px) rotate(5deg)}
+  78%{transform:translateY(0) rotate(-5deg)}}
+.avatar-speech{position:absolute;bottom:calc(100% - 6px);left:50%;transform:translateX(-50%) translateY(6px);
+  width:max-content;max-width:230px;background:#ffffff;border:3px solid var(--org);color:var(--ink);
+  border-radius:16px;padding:7px 12px;font-weight:800;font-size:.98rem;line-height:1.35;text-align:center;
+  opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:3;
+  box-shadow:0 4px 14px rgba(138,45,0,.18)}
+.avatar-speech.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.avatar-speech::after{content:"";position:absolute;left:50%;bottom:-11px;width:16px;height:16px;
+  background:#ffffff;border-right:3px solid var(--org);border-bottom:3px solid var(--org);
+  transform:translateX(-50%) rotate(45deg)}
+.avatar-toggle{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 2px}
+.avatar-toggle .btn{flex:0 0 auto}
+.row.center-row .avatar-toggle{justify-content:center}
+.avatar-toggle .avatar-toggle-label{font-weight:800;color:var(--org-heading)}
+/* Therapist boy/girl avatar picker: frameless previews, orange ring when chosen */
+.avatar-pick{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px}
+.avatar-pick-btn{display:flex;flex-direction:column;align-items:center;gap:2px;width:132px;
+  padding:8px 6px 10px;background:transparent;border:3px solid transparent;border-radius:20px;cursor:pointer}
+.avatar-pick-btn .character-wrap{width:104px}
+.avatar-pick-btn .avatar-pick-name{font-weight:800;color:var(--org-deep)}
+.avatar-pick-btn:hover{background:var(--org-soft)}
+.avatar-pick-btn.chosen{border-color:transparent;background:var(--org-soft-2)}
+.avatar-pick-btn.chosen .avatar-pick-name{color:#ffffff;background:var(--org-btn);border-radius:999px;padding:2px 14px}
+/* Chibi body-part animation (SVG user units) */
+.char-bob{transform-origin:130px 300px}
+.char-eyes{transform-origin:130px 104px}
+.char-arm-left{transform-origin:90px 182px}
+.char-arm-right{transform-origin:170px 182px}
+.char-leg-left{transform-origin:112px 250px}
+.char-leg-right{transform-origin:148px 250px}
+.char-cape{transform-origin:130px 168px}
+.char-pet{transform-origin:232px 292px}
+.character-wrap.waving .char-arm-right,
+.avatar-walker.act-wave .char-arm-right,
+.avatar-walker.act-dance .char-arm-right{animation:char-wave 1.2s ease-in-out infinite}
+.character-wrap.waving .char-arm-left,
+.avatar-walker.act-dance .char-arm-left{animation:char-wave-left 1.2s ease-in-out infinite}
+@keyframes char-wave{0%,100%{transform:rotate(0deg)}25%{transform:rotate(-128deg)}
+  50%{transform:rotate(-96deg)}75%{transform:rotate(-128deg)}}
+@keyframes char-wave-left{0%,100%{transform:rotate(0deg)}25%{transform:rotate(118deg)}
+  50%{transform:rotate(88deg)}75%{transform:rotate(118deg)}}
+.avatar-walker.walking .char-leg-left{animation:char-step .52s ease-in-out infinite}
+.avatar-walker.walking .char-leg-right{animation:char-step .52s ease-in-out infinite reverse}
+.avatar-walker.walking .char-arm-left{animation:char-swing .52s ease-in-out infinite reverse}
+.avatar-walker.walking .char-arm-right{animation:char-swing .52s ease-in-out infinite}
+.avatar-walker.walking .char-bob{animation-duration:.52s}
+@keyframes char-step{0%,100%{transform:rotate(15deg)}50%{transform:rotate(-15deg)}}
+@keyframes char-swing{0%,100%{transform:rotate(11deg)}50%{transform:rotate(-11deg)}}
+@media (max-width:700px){
+  .avatar-roam{height:242px}
+  .avatar-roam.tall{height:334px}
+  .avatar-walker{width:134px}
+  .avatar-roam.tall .avatar-walker{width:176px}
+  .avatar-speech{max-width:190px;font-size:.92rem}
+  .avatar-pick-btn{width:118px}
+}
+@media (prefers-reduced-motion: reduce){
+  .avatar-walker .char-leg-left,.avatar-walker .char-leg-right,
+  .avatar-walker .char-arm-left,.avatar-walker .char-arm-right,
+  .avatar-walker.act-jump .avatar-body,.avatar-walker.act-spin .avatar-body,
+  .avatar-walker.act-dance .avatar-body{animation:none !important}
 }
 
 </style>
@@ -3648,7 +3743,7 @@ function ensureStudent(st) {
   if (!st.character || typeof st.character !== "object") st.character = defaultCharacter();
   if (!st.character.equipped) st.character.equipped = { clothes: null, hair: null, pet: null, tool: null };
   if (!Array.isArray(st.character.owned)) st.character.owned = [];
-  if (typeof st.character.gender !== "string") st.character.gender = "boy";
+  if (st.character.gender !== "boy" && st.character.gender !== "girl") st.character.gender = "boy";
   if (typeof st.character.name !== "string") st.character.name = "";
   // Reward worlds: chosen world + owned garage cars / castle residents.
   if (st.rewardWorld !== "garage" && st.rewardWorld !== "castle") st.rewardWorld = "";
@@ -4029,14 +4124,21 @@ function download(name, text, type) {
 }
 
 /* ===== js/character.js ===== */
-// OT Play — animated character, detailed SVG + CSS only (no external
-// images). The boy is a superhero (cape, emblem suit, belt, boots) and
-// the girl is a princess (long hair, tiara, layered gown) by default.
-// Shop hero gear / princess dresses replace the whole outfit; hairstyle,
-// pet and tool show too. The character idles with blinking, gentle
-// bouncing, a swaying cape / twinkling gown sparkles, and waves when
-// tapped (the view adds the "waving" class for ~1.2s).
+// OT Play — free-roaming chibi avatar, original SVG + CSS only (no
+// external images, no frame, transparent background). The boy follows
+// Pui's reference: big head, messy brown hair, big brown eyes, a
+// blue-green hooded jacket over a pale tee, dark shorts, grey socks
+// and brown boots. The girl is the matching chibi: brown wavy bob,
+// big eyes, a pale dress with a green bow + sash, and brown boots.
+// Shop hero gear / princess dresses replace the outfit; hairstyle,
+// pet and tool show too. On the landing / child / character pages
+// the avatar walks around freely (mountRoamingAvatar): it strolls,
+// pauses, waves, jumps, twirls and dances, blinks throughout, and
+// tapping it makes it act and speak.
 let charUid = 0;
+// Boy/girl choice for frameless previews where no child is signed in
+// (landing page + therapist trial). Demo/therapist can switch it too.
+let avatarPreviewGender = "boy";
 
 function equippedOf(st) {
   const eq = (st && st.character && st.character.equipped) || {};
@@ -4048,9 +4150,11 @@ function equippedOf(st) {
   };
 }
 
-// Plain starter outfits — bought gear/dresses are richer and shinier.
-const DEFAULT_HERO = { kind: "hero", suit: "#3b82f6", suitDark: "#2563eb", cape: "#f87171", capeDark: "#dc2626", accent: "#ef4444", belt: "#fde68a", emblem: "star", emblemColour: "#ffffff" };
-const DEFAULT_DRESS = { kind: "dress", dress: "#f9a8d4", dressDark: "#ec4899", dressLight: "#fce7f3", accent: "#ffffff" };
+/** A stand-in student for avatar previews (base outfit, no name). */
+function avatarPreviewStudent(gender) {
+  return { name: "", character: { gender: gender === "girl" ? "girl" : "boy", name: "",
+    equipped: { clothes: null, hair: null, pet: null, tool: null }, owned: [] } };
+}
 
 function emblemSVG(type, cx, cy, s, colour) {
   const shapes = {
@@ -4065,45 +4169,57 @@ function emblemSVG(type, cx, cy, s, colour) {
 
 function hairBackSVG(gender, style, uid) {
   const fill = `url(#hair${uid})`;
-  if (style === "long") {
-    return `<path d="M68 72 C58 28 86 16 112 16 C138 16 166 28 156 72 C166 122 162 172 148 208 C139 186 141 148 139 118 L85 118 C83 148 85 186 76 208 C62 172 58 122 68 72 Z" fill="${fill}"/>
-      <path d="M74 80 C70 124 72 164 80 196 M150 80 C154 124 152 164 144 196" stroke="rgba(255,220,180,.35)" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  if (style === "bob" || style === "long") {
+    const hem = style === "long" ? 214 : 188;
+    return `<path d="M56 148 C40 92 54 30 130 24 C206 30 220 92 204 148 C210 ${hem - 12} 198 ${hem + 4} 184 ${hem - 6} C192 158 190 126 186 102 L74 102 C70 126 68 158 76 ${hem - 6} C62 ${hem + 4} 50 ${hem - 12} 56 148 Z" fill="${fill}"/>
+      <path d="M62 92 C58 128 62 158 70 178 M198 92 C202 128 198 158 190 178" stroke="rgba(255,214,170,.35)" stroke-width="5" fill="none" stroke-linecap="round"/>`;
   }
   if (style === "ponytail") {
-    return `<path d="M152 52 C184 62 190 108 176 146 C168 158 152 152 152 138 C160 106 156 78 144 62 Z" fill="${fill}"/>
-      <path d="M160 70 C172 96 172 122 164 142" stroke="rgba(255,220,180,.35)" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+    return `<path d="M196 62 C232 76 240 132 222 180 C212 196 192 188 194 168 C204 128 200 92 184 72 Z" fill="${fill}"/>
+      <path d="M208 86 C222 116 220 148 210 172" stroke="rgba(255,214,170,.4)" stroke-width="5" fill="none" stroke-linecap="round"/>`;
   }
   return "";
 }
 
 function hairFrontSVG(gender, style, uid) {
   const fill = `url(#hair${uid})`;
-  const strand = `stroke="rgba(255,220,180,.4)" stroke-width="3.5" fill="none" stroke-linecap="round"`;
+  const strand = `stroke="rgba(255,214,170,.45)" stroke-width="4" fill="none" stroke-linecap="round"`;
   if (style === "curly") {
-    return `<circle cx="76" cy="56" r="17" fill="${fill}"/><circle cx="96" cy="40" r="18" fill="${fill}"/><circle cx="120" cy="38" r="18" fill="${fill}"/><circle cx="144" cy="52" r="17" fill="${fill}"/><circle cx="68" cy="76" r="13" fill="${fill}"/><circle cx="156" cy="76" r="13" fill="${fill}"/>
-      <path d="M88 44 Q96 36 104 44 M118 40 Q126 32 134 40" ${strand}/>`;
+    return `<circle cx="74" cy="66" r="24" fill="${fill}"/><circle cx="102" cy="44" r="26" fill="${fill}"/>
+      <circle cx="134" cy="40" r="26" fill="${fill}"/><circle cx="164" cy="48" r="24" fill="${fill}"/>
+      <circle cx="188" cy="72" r="22" fill="${fill}"/><circle cx="62" cy="96" r="18" fill="${fill}"/>
+      <circle cx="198" cy="96" r="18" fill="${fill}"/>
+      <path d="M94 44 Q104 34 114 44 M140 40 Q150 30 160 40" ${strand}/>`;
   }
-  if (gender === "girl" && style !== "short") {
-    return `<path d="M69 78 C65 36 86 20 112 20 C138 20 159 36 155 78 C146 52 131 42 112 42 C93 42 78 52 69 78 Z" fill="${fill}"/>
-      <path d="M112 26 C100 34 88 44 80 60 M112 26 C124 34 136 44 144 60" ${strand}/>`;
+  if (style === "bob" || style === "long" || (gender === "girl" && style === "ponytail")) {
+    return `<path d="M62 96 C62 48 92 28 130 28 C168 28 198 48 198 96 C188 72 174 62 158 66 C166 78 160 88 148 82 C138 68 122 68 112 82 C100 88 94 78 102 66 C86 62 72 72 62 96 Z" fill="${fill}"/>
+      <path d="M84 52 C100 40 120 36 140 40 M96 64 C110 54 128 52 144 56" ${strand}/>
+      <g transform="translate(190 76)"><circle cx="0" cy="-8" r="6" fill="#f9a8d4"/><circle cx="8" cy="0" r="6" fill="#f9a8d4"/>
+      <circle cx="0" cy="8" r="6" fill="#f9a8d4"/><circle cx="-8" cy="0" r="6" fill="#f9a8d4"/><circle r="4.5" fill="#facc15"/></g>`;
   }
-  return `<path d="M69 76 C65 38 86 22 112 22 C140 22 157 40 155 74 C148 50 132 42 110 44 C90 46 76 56 69 76 Z" fill="${fill}"/>
-    <path d="M82 52 C96 38 118 34 136 42 M90 62 C102 50 120 46 134 52" ${strand}/>`;
+  if (style === "short") {
+    return `<path d="M60 100 C56 54 88 30 130 30 C172 30 204 54 200 100 C192 74 176 62 152 64 C160 74 154 84 144 78 C128 66 106 68 94 80 C84 86 78 76 84 66 C70 70 62 82 60 100 Z" fill="${fill}"/>
+      <path d="M86 52 C106 40 134 38 156 46" ${strand}/>`;
+  }
+  // Boy default: messy spiky brown hair with a soft blue rim light,
+  // like the reference picture.
+  return `<path d="M54 108 C38 82 46 54 68 42 C58 24 76 10 96 18 C100 2 124 -2 136 12 C150 -2 172 8 172 24 C194 16 212 36 202 54 C220 66 216 94 202 108 C204 88 196 72 184 66 C190 82 184 94 174 88 C170 70 156 60 142 64 C148 76 142 86 132 80 C122 64 104 62 94 72 C98 84 90 92 82 86 C74 72 60 76 58 92 C54 96 53 102 54 108 Z" fill="${fill}"/>
+    <path d="M72 40 C92 22 122 16 150 24 M64 62 C84 44 112 36 140 40" stroke="rgba(165,215,245,.55)" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M96 52 C112 42 134 40 152 48" ${strand}/>`;
 }
 
 function accessorySVG(style, gender, accent) {
   if (style === "mask") {
-    return `<path fill-rule="evenodd" d="M70 72 Q112 60 154 72 Q157 94 141 101 Q112 109 83 101 Q67 94 70 72 Z M88 84 m-9 0 a9 8 0 1 0 18 0 a9 8 0 1 0 -18 0 Z M128 84 m-9 0 a9 8 0 1 0 18 0 a9 8 0 1 0 -18 0 Z" fill="${accent}" stroke="rgba(30,41,59,.25)" stroke-width="2"/>`;
+    return `<path fill-rule="evenodd" d="M68 92 Q130 76 192 92 Q196 120 172 128 Q130 138 88 128 Q64 120 68 92 Z
+      M101 104 m-15 0 a15 13 0 1 0 30 0 a15 13 0 1 0 -30 0 Z M159 104 m-15 0 a15 13 0 1 0 30 0 a15 13 0 1 0 -30 0 Z"
+      fill="${accent}" stroke="rgba(30,41,59,.25)" stroke-width="2.5"/>`;
   }
   if (style === "crown") {
-    return `<polygon points="84,46 90,18 103,36 112,12 121,36 134,18 140,46" fill="#facc15" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/>
-      <circle cx="112" cy="38" r="5" fill="#e11d48"/><circle cx="94" cy="40" r="4" fill="#38bdf8"/><circle cx="130" cy="40" r="4" fill="#a855f7"/>`;
+    return `<polygon points="96,44 104,10 122,32 130,4 138,32 156,10 164,44" fill="#facc15" stroke="#b45309" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="130" cy="34" r="6" fill="#e11d48"/><circle cx="108" cy="36" r="5" fill="#38bdf8"/><circle cx="152" cy="36" r="5" fill="#a855f7"/>`;
   }
   if (style === "starband") {
-    return `<path d="M78 56 Q112 36 146 56" stroke="#facc15" stroke-width="5" fill="none" stroke-linecap="round"/>${emblemSVG("star", 112, 34, 0.9, "#facc15")}`;
-  }
-  if (gender === "girl" && style === "long") {
-    return `<path d="M88 38 Q112 24 136 38" stroke="#facc15" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="112" cy="29" r="4.5" fill="#f472b6" stroke="#facc15" stroke-width="2"/>`;
+    return `<path d="M74 66 Q130 38 186 66" stroke="#facc15" stroke-width="6" fill="none" stroke-linecap="round"/>${emblemSVG("star", 130, 40, 1.1, "#facc15")}`;
   }
   return "";
 }
@@ -4111,12 +4227,12 @@ function accessorySVG(style, gender, accent) {
 function toolSVG(toolItem) {
   if (!toolItem) return "";
   if (toolItem.toolKind === "shield") {
-    return `<g transform="translate(186 190)"><path d="M0 -28 L21 -19 L21 4 C21 19 10 27 0 34 C-10 27 -21 19 -21 4 L-21 -19 Z" fill="#2563eb" stroke="#facc15" stroke-width="4" stroke-linejoin="round"/>${emblemSVG("star", 0, 2, 0.95, "#facc15")}</g>`;
+    return `<g transform="translate(206 238)"><path d="M0 -30 L23 -20 L23 5 C23 21 11 30 0 37 C-11 30 -23 21 -23 5 L-23 -20 Z" fill="#2563eb" stroke="#facc15" stroke-width="4" stroke-linejoin="round"/>${emblemSVG("star", 0, 2, 1, "#facc15")}</g>`;
   }
   if (toolItem.toolKind === "wand") {
-    return `<path d="M166 202 L194 160" stroke="#d97706" stroke-width="5" stroke-linecap="round"/>${emblemSVG("star", 198, 150, 1.15, "#facc15")}<circle cx="182" cy="142" r="3" fill="#f472b6"/><circle cx="210" cy="166" r="3" fill="#38bdf8"/>`;
+    return `<path d="M188 248 L216 202" stroke="#d97706" stroke-width="6" stroke-linecap="round"/>${emblemSVG("star", 220, 192, 1.25, "#facc15")}<circle cx="202" cy="184" r="3.5" fill="#f472b6"/><circle cx="236" cy="210" r="3.5" fill="#38bdf8"/>`;
   }
-  return `<text x="186" y="198" font-size="32" text-anchor="middle">${toolItem.tool}</text>`;
+  return `<text x="208" y="250" font-size="36" text-anchor="middle">${toolItem.tool}</text>`;
 }
 
 /** Mini outfit preview for shop cards (drawn, not emoji). */
@@ -4149,109 +4265,270 @@ function shopPreviewSVG(item) {
   </svg>`;
 }
 
-/** Build the character SVG. `waving` adds the wave animation class. */
+/**
+ * Build the chibi avatar SVG (transparent, frameless, full body).
+ * `waving` adds the wave animation class; `noName` hides the name
+ * plate (previews / picker); `small` caps the height.
+ */
 function characterSVG(st, opts = {}) {
   const ch = (st && st.character) || {};
-  const gender = ch.gender === "boy" ? "boy" : "girl";
+  const gender = ch.gender === "girl" ? "girl" : "boy";
   const eq = equippedOf(st);
-  const outfit = eq.clothes && eq.clothes.kind ? eq.clothes : (gender === "boy" ? DEFAULT_HERO : DEFAULT_DRESS);
-  const isHero = outfit.kind === "hero";
-  const hairStyle = eq.hair ? eq.hair.style : (gender === "boy" ? "short" : "long");
-  const skin = "#ffd9b3", skinDark = "#e8a56b";
+  const outfit = eq.clothes && eq.clothes.kind ? eq.clothes : null; // null = reference outfit
+  const isHero = outfit && outfit.kind === "hero";
+  const isDress = outfit && outfit.kind === "dress";
+  const hairStyle = eq.hair ? eq.hair.style : (gender === "boy" ? "messy" : "bob");
+  const skin = "#ffe0c7", skinDark = "#e0a173";
   const pet = eq.pet ? eq.pet.pet : "";
-  const name = (ch.name || (st ? st.name : "") || "").trim();
+  const name = opts.noName ? "" : (ch.name || (st ? st.name : "") || "").trim();
   const uid = ++charUid;
-  const dressStops = outfit.rainbow
+  const dressStops = isDress && outfit.rainbow
     ? `<stop offset="0" stop-color="#f472b6"/><stop offset=".25" stop-color="#fb923c"/><stop offset=".45" stop-color="#facc15"/><stop offset=".65" stop-color="#4ade80"/><stop offset=".85" stop-color="#38bdf8"/><stop offset="1" stop-color="#a855f7"/>`
-    : `<stop offset="0" stop-color="${outfit.dressLight || "#fce7f3"}"/><stop offset=".45" stop-color="${outfit.dress || "#ec4899"}"/><stop offset="1" stop-color="${outfit.dressDark || "#be185d"}"/>`;
+    : isDress
+      ? `<stop offset="0" stop-color="${outfit.dressLight}"/><stop offset=".45" stop-color="${outfit.dress}"/><stop offset="1" stop-color="${outfit.dressDark}"/>`
+      : `<stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dff2e4"/>`;
 
-  const capeOrSkirt = isHero
-    ? `<g class="char-cape"><path d="M80 132 C52 150 40 210 34 264 C58 252 72 270 92 258 C104 270 120 270 132 258 C152 270 166 252 190 264 C184 210 172 150 144 132 C128 121 96 121 80 132 Z" fill="url(#cape${uid})"/>
-        <path d="M72 150 C60 190 56 224 58 252 M152 150 C164 190 168 224 166 252" stroke="rgba(0,0,0,.18)" stroke-width="5" fill="none" stroke-linecap="round"/></g>`
-    : `<path d="M112 166 C86 190 62 232 52 274 C84 287 140 287 172 274 C162 232 138 190 112 166 Z" fill="url(#dress${uid})"/>
-       <path d="M112 176 C94 198 80 232 74 268 C92 276 104 272 112 258 C120 272 132 276 150 268 C144 232 130 198 112 176 Z" fill="${outfit.dressLight}" opacity=".5"/>
-       <path d="M96 184 C86 214 80 242 78 268 M128 184 C138 214 144 242 146 268" stroke="rgba(255,255,255,.4)" stroke-width="4" fill="none" stroke-linecap="round"/>
-       <path d="M56 270 C86 282 138 282 168 270" stroke="${outfit.accent}" stroke-width="4" fill="none" stroke-linecap="round" opacity=".85"/>
-       <ellipse cx="94" cy="286" rx="12" ry="6" fill="${outfit.dressDark}"/><ellipse cx="130" cy="286" rx="12" ry="6" fill="${outfit.dressDark}"/>`;
+  // Boots (brown, like both reference pictures) or hero/dress shoes.
+  const boot = (cx, colour, sole) => `
+    <path d="M${cx - 13} 296 L${cx + 13} 296 L${cx + 13} 306 Q${cx + 20} 308 ${cx + 20} 314 L${cx - 15} 314 Q${cx - 15} 304 ${cx - 13} 296 Z" fill="${colour}"/>
+    <path d="M${cx - 15} 314 L${cx + 20} 314" stroke="${sole}" stroke-width="4" stroke-linecap="round"/>`;
+  const legSkin = (cx, sock, shoe, sole) => `
+    <path d="M${cx - 9} 258 L${cx + 9} 258 L${cx + 8} 298 L${cx - 8} 298 Z" fill="${skin}"/>
+    <rect x="${cx - 11}" y="284" width="22" height="15" rx="4" fill="${sock}"/>
+    ${boot(cx, shoe, sole)}`;
 
-  const legs = isHero
-    ? `<path d="M92 202 L110 202 L108 258 L90 258 Z M114 202 L132 202 L134 258 L116 258 Z" fill="${outfit.suitDark}"/>
-       <path d="M88 252 L110 252 L110 276 L82 276 C82 264 84 256 88 252 Z M114 252 L136 252 C140 256 142 264 142 276 L114 276 Z" fill="${outfit.accent}"/>
-       <path d="M82 276 H110 M114 276 H142" stroke="rgba(0,0,0,.25)" stroke-width="4" stroke-linecap="round"/>`
-    : "";
+  let behind = "", legs = "", torso = "", sleeve = "", handFill = skin;
+  if (isHero) {
+    behind = `<g class="char-cape"><path d="M88 172 C56 194 46 252 54 302 C84 290 104 304 130 294 C156 304 176 290 206 302 C214 252 204 194 172 172 Q130 156 88 172 Z" fill="url(#cape${uid})"/>
+      <path d="M74 196 C64 232 62 264 66 292 M186 196 C196 232 198 264 194 292" stroke="rgba(0,0,0,.18)" stroke-width="5" fill="none" stroke-linecap="round"/></g>`;
+    legs = `<g class="char-leg-left"><path d="M100 240 L124 240 L122 298 L102 298 Z" fill="${outfit.suitDark}"/>${boot(112, outfit.accent, "rgba(0,0,0,.3)")}</g>
+      <g class="char-leg-right"><path d="M136 240 L160 240 L158 298 L138 298 Z" fill="${outfit.suitDark}"/>${boot(148, outfit.accent, "rgba(0,0,0,.3)")}</g>`;
+    torso = `<path d="M90 170 Q130 158 170 170 L160 240 L100 240 Z" fill="${outfit.suit}"/>
+      <path d="M100 186 Q114 196 126 190 M160 186 Q146 196 134 190" stroke="rgba(0,0,0,.2)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <rect x="99" y="230" width="62" height="13" rx="5" fill="${outfit.belt}" stroke="rgba(0,0,0,.18)" stroke-width="1.5"/>
+      <rect x="121" y="232" width="18" height="9" rx="2" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="2.5"/>
+      <circle cx="130" cy="200" r="20" fill="rgba(255,255,255,.18)" stroke="${outfit.emblemColour}" stroke-width="2.5"/>
+      ${emblemSVG(outfit.emblem, 130, 200, 1.05, outfit.emblemColour)}
+      <circle cx="92" cy="176" r="14" fill="${outfit.accent}"/><circle cx="168" cy="176" r="14" fill="${outfit.accent}"/>`;
+    sleeve = outfit.suit; handFill = outfit.accent;
+  } else if (isDress) {
+    legs = `<g class="char-leg-left">${legSkin(112, "#ffffff", outfit.dressDark, "rgba(0,0,0,.25)")}</g>
+      <g class="char-leg-right">${legSkin(148, "#ffffff", outfit.dressDark, "rgba(0,0,0,.25)")}</g>`;
+    torso = `<path d="M104 220 C80 238 62 262 56 286 C92 298 168 298 204 286 C198 262 180 238 156 220 Q130 232 104 220 Z" fill="url(#dress${uid})"/>
+      <path d="M104 230 C88 250 78 268 76 284 M156 230 C172 250 182 268 184 284" stroke="rgba(255,255,255,.45)" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M96 170 Q130 186 164 170 L156 224 L104 224 Z" fill="${outfit.dressDark}"/>
+      <path d="M114 172 Q130 184 146 172" stroke="#facc15" stroke-width="3.5" fill="none"/><circle cx="130" cy="182" r="6" fill="${outfit.accent}" stroke="#facc15" stroke-width="2"/>
+      <rect x="102" y="212" width="56" height="13" rx="6" fill="${outfit.accent}"/>
+      <path d="M130 218 L112 206 L114 230 Z M130 218 L148 206 L146 230 Z" fill="${outfit.accent}" opacity=".92"/><circle cx="130" cy="218" r="7" fill="${outfit.dressDark}"/>
+      <circle cx="90" cy="180" r="17" fill="${outfit.dressLight}"/><circle cx="170" cy="180" r="17" fill="${outfit.dressLight}"/>
+      <g class="char-sparkles">${emblemSVG("star", 84, 262, 0.5, "#ffffff")}${emblemSVG("star", 176, 254, 0.5, "#ffffff")}${emblemSVG("star", 130, 276, 0.55, "#ffffff")}</g>`;
+    sleeve = skin;
+  } else if (gender === "boy") {
+    // Reference outfit: blue-green hooded jacket, pale tee, shorts, boots.
+    legs = `<g class="char-leg-left">${legSkin(112, "#7d97a8", "#5b4232", "#3d2c20")}</g>
+      <g class="char-leg-right">${legSkin(148, "#7d97a8", "#5b4232", "#3d2c20")}</g>`;
+    torso = `<path d="M96 168 Q130 146 164 168 L156 188 Q130 170 104 188 Z" fill="#0b7285"/>
+      <path d="M104 170 Q130 184 156 170 L152 240 L108 240 Z" fill="#dff3f2"/>
+      <circle cx="142" cy="204" r="12" fill="#bfeef5" stroke="#57c7d4" stroke-width="2.5"/>
+      <path d="M146 195 A10 10 0 1 0 146 213 A8 8 0 1 1 146 195 Z" fill="#ffffff"/>
+      <path d="M88 174 Q104 162 114 172 L107 244 Q88 242 82 230 C80 206 82 186 88 174 Z" fill="#1299a8"/>
+      <path d="M172 174 Q156 162 146 172 L153 244 Q172 242 178 230 C180 206 178 186 172 174 Z" fill="#1299a8"/>
+      <path d="M107 178 L103 240 M153 178 L157 240" stroke="#0b5f6e" stroke-width="4" stroke-linecap="round"/>
+      <path d="M88 214 L102 210 L103 228 L89 230 Z" fill="#0e8296"/>
+      <path d="M96 170 L112 186 L104 196 L90 182 Z M164 170 L148 186 L156 196 L170 182 Z" fill="#17b3c4"/>
+      <rect x="103" y="236" width="54" height="11" rx="4" fill="#5b4632"/>
+      <rect x="122" y="238" width="16" height="8" rx="2" fill="none" stroke="#c9a86a" stroke-width="2.5"/>
+      <path d="M99 247 L161 247 L165 274 L136 274 L130 258 L124 274 L95 274 Z" fill="#403a35"/>
+      <path d="M96 266 L123 266 M137 266 L164 266" stroke="rgba(255,255,255,.22)" stroke-width="3.5" stroke-linecap="round"/>`;
+    sleeve = "#1299a8";
+  } else {
+    // Reference outfit: pale dress, green bow + sash, brown boots.
+    legs = `<g class="char-leg-left">${legSkin(112, "#ffffff", "#7a5230", "#54371e")}</g>
+      <g class="char-leg-right">${legSkin(148, "#ffffff", "#7a5230", "#54371e")}</g>`;
+    torso = `<path d="M104 218 C82 234 66 256 60 280 C94 292 166 292 200 280 C194 256 178 234 156 218 Q130 230 104 218 Z" fill="url(#dress${uid})"/>
+      <path d="M102 228 C88 246 80 262 78 278 M158 228 C172 246 180 262 182 278" stroke="rgba(120,190,160,.5)" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M64 276 C94 286 166 286 196 276" stroke="#bfe3cf" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M96 170 Q130 186 164 170 L156 222 L104 222 Z" fill="#f2f8ec"/>
+      <path d="M130 182 L112 170 L114 194 Z M130 182 L148 170 L146 194 Z" fill="#2e8b6e"/><circle cx="130" cy="182" r="6.5" fill="#1f6b53"/>
+      <rect x="102" y="210" width="56" height="13" rx="6" fill="#2e8b6e"/>
+      <g transform="translate(104 222)"><circle cx="0" cy="-7" r="5.5" fill="#f9d976"/><circle cx="7" cy="0" r="5.5" fill="#f9d976"/>
+      <circle cx="0" cy="7" r="5.5" fill="#f9d976"/><circle cx="-7" cy="0" r="5.5" fill="#f9d976"/><circle r="4" fill="#2e8b6e"/></g>
+      <circle cx="90" cy="180" r="17" fill="#f7fbf0"/><circle cx="170" cy="180" r="17" fill="#f7fbf0"/>
+      <g class="char-sparkles">${emblemSVG("star", 130, 258, 0.55, "#a7e8d8")}${emblemSVG("star", 92, 268, 0.4, "#ffffff")}${emblemSVG("star", 168, 268, 0.4, "#ffffff")}</g>`;
+    sleeve = skin;
+  }
 
-  const armStroke = isHero ? outfit.suit : skin;
-  const handFill = isHero ? outfit.accent : skin;
   const arms = `
-    <g><path d="M80 140 C62 152 54 174 58 196" stroke="${armStroke}" stroke-width="16" fill="none" stroke-linecap="round"/>
-      <circle cx="59" cy="202" r="10" fill="${handFill}" stroke="${skinDark}" stroke-width="1.5"/></g>
-    <g class="char-arm-right"><path d="M144 140 C162 152 170 174 166 196" stroke="${armStroke}" stroke-width="16" fill="none" stroke-linecap="round"/>
-      <circle cx="165" cy="202" r="10" fill="${handFill}" stroke="${skinDark}" stroke-width="1.5"/>${toolSVG(eq.tool)}</g>`;
+    <g class="char-arm-left"><path d="M92 184 C74 198 66 218 68 238" stroke="${sleeve}" stroke-width="${sleeve === skin ? 15 : 23}" fill="none" stroke-linecap="round"/>
+      <circle cx="69" cy="244" r="11" fill="${handFill}" stroke="${skinDark}" stroke-width="1.5"/></g>
+    <g class="char-arm-right"><path d="M168 184 C186 198 194 218 192 238" stroke="${sleeve}" stroke-width="${sleeve === skin ? 15 : 23}" fill="none" stroke-linecap="round"/>
+      <circle cx="191" cy="244" r="11" fill="${handFill}" stroke="${skinDark}" stroke-width="1.5"/>${toolSVG(eq.tool)}</g>`;
 
-  const torso = isHero
-    ? `<path d="M78 136 Q112 124 146 136 L138 204 L86 204 Z" fill="url(#suit${uid})"/>
-       <path d="M86 150 Q98 160 108 154 M138 150 Q126 160 116 154" stroke="rgba(0,0,0,.2)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-       <path d="M112 176 V194 M98 186 H126" stroke="rgba(0,0,0,.16)" stroke-width="3" stroke-linecap="round"/>
-       <path d="M88 196 L136 196 L134 220 L116 220 L112 209 L108 220 L90 220 Z" fill="${outfit.accent}"/>
-       <rect x="85" y="194" width="54" height="13" rx="5" fill="${outfit.belt}" stroke="rgba(0,0,0,.18)" stroke-width="1.5"/>
-       <rect x="104" y="196" width="16" height="9" rx="2" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="2.5"/>
-       <circle cx="112" cy="162" r="19" fill="rgba(255,255,255,.18)" stroke="${outfit.emblemColour}" stroke-width="2.5"/>
-       ${emblemSVG(outfit.emblem, 112, 162, 1, outfit.emblemColour)}
-       <circle cx="79" cy="141" r="12" fill="${outfit.accent}"/><circle cx="145" cy="141" r="12" fill="${outfit.accent}"/>`
-    : `<path d="M88 134 Q112 150 136 134 L128 178 L96 178 Z" fill="${outfit.dressDark}"/>
-       <path d="M98 128 Q112 141 126 128" stroke="#facc15" stroke-width="3" fill="none"/><circle cx="112" cy="139" r="5" fill="${outfit.accent}" stroke="#facc15" stroke-width="2"/>
-       <rect x="94" y="168" width="36" height="12" rx="6" fill="${outfit.accent}"/>
-       <path d="M112 174 L96 162 L98 186 Z M112 174 L128 162 L126 186 Z" fill="${outfit.accent}" opacity=".9"/><circle cx="112" cy="174" r="6" fill="${outfit.dressDark}"/>
-       <circle cx="82" cy="143" r="15" fill="${outfit.dressLight}"/><circle cx="142" cy="143" r="15" fill="${outfit.dressLight}"/>
-       <g class="char-sparkles">${emblemSVG("star", 74, 232, 0.5, "#ffffff")}${emblemSVG("star", 150, 222, 0.5, "#ffffff")}${emblemSVG("star", 112, 252, 0.55, "#ffffff")}${emblemSVG("star", 92, 264, 0.4, "#fde68a")}</g>`;
-
-  const brows = gender === "boy"
-    ? `<path d="M86 72 Q96 67 106 71 M118 71 Q128 67 138 72" stroke="#4a2c14" stroke-width="4" fill="none" stroke-linecap="round"/>`
-    : `<path d="M87 71 Q96 66 105 70 M119 70 Q128 66 137 71" stroke="#6b3a1f" stroke-width="3" fill="none" stroke-linecap="round"/>`;
-  const lashes = gender === "girl"
-    ? `<path d="M86 78 L81 74 M138 78 L143 74" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>` : "";
+  const iris = gender === "boy" ? "#6b3f1d" : "#5b4a8a";
+  const eye = (cx) => `
+    <ellipse cx="${cx}" cy="104" rx="16" ry="20" fill="#ffffff"/>
+    <circle cx="${cx}" cy="107" r="11" fill="${iris}"/><circle cx="${cx}" cy="107" r="5.5" fill="#241812"/>
+    <circle cx="${cx - 4}" cy="100" r="3.6" fill="#ffffff"/><circle cx="${cx + 4}" cy="112" r="1.9" fill="#ffffff"/>
+    <path d="M${cx - 16} 96 Q${cx} 80 ${cx + 16} 96" stroke="#33231a" stroke-width="5.5" fill="none" stroke-linecap="round"/>`;
   const mouth = gender === "boy"
-    ? `<path d="M100 107 Q112 118 124 107 Q112 112 100 107 Z" fill="#ffffff" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/>`
-    : `<path d="M101 107 Q107 101 112 106 Q117 101 123 107 Q118 115 112 115 Q106 115 101 107 Z" fill="#e11d63" opacity=".85"/>`;
+    ? `<path d="M118 132 Q130 142 142 132" stroke="#b45309" stroke-width="4" fill="none" stroke-linecap="round"/>`
+    : `<path d="M119 131 Q125 126 130 130 Q135 126 141 131 Q136 139 130 139 Q124 139 119 131 Z" fill="#e11d63" opacity=".85"/>`;
 
   return `<div class="character-wrap${opts.waving ? " waving" : ""}${opts.small ? " small" : ""}">
-  <svg class="character" viewBox="0 0 260 304" role="img" aria-label="我的角色：${gender === "boy" ? "超人男孩" : "公主女孩"}${name ? " " + esc(name) : ""}">
+  <svg class="character" viewBox="0 0 260 322" role="img" aria-label="我的角色：${gender === "boy" ? "男仔" : "女仔"} avatar${name ? " " + esc(name) : ""}">
     <defs>
-      <linearGradient id="hair${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${gender === "boy" ? "#6b4423" : "#8a5a33"}"/><stop offset="1" stop-color="${gender === "boy" ? "#3f2510" : "#54300f"}"/></linearGradient>
-      <linearGradient id="suit${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${outfit.suit || "#3b82f6"}"/><stop offset="1" stop-color="${outfit.suitDark || "#2563eb"}"/></linearGradient>
-      <linearGradient id="cape${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${outfit.cape || "#f87171"}"/><stop offset="1" stop-color="${outfit.capeDark || "#dc2626"}"/></linearGradient>
+      <linearGradient id="hair${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${gender === "boy" ? "#5a4030" : "#7a5238"}"/><stop offset="1" stop-color="${gender === "boy" ? "#2c1c14" : "#4a2e1c"}"/></linearGradient>
+      <linearGradient id="cape${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${isHero ? outfit.cape : "#f87171"}"/><stop offset="1" stop-color="${isHero ? outfit.capeDark : "#dc2626"}"/></linearGradient>
       <linearGradient id="dress${uid}" x1="0" y1="0" x2="0" y2="1">${dressStops}</linearGradient>
     </defs>
     <g class="char-bob">
-      <ellipse cx="112" cy="290" rx="58" ry="9" fill="rgba(30,41,59,.14)"/>
-      ${capeOrSkirt}
+      <ellipse cx="130" cy="316" rx="62" ry="8" fill="rgba(138,45,0,.16)"/>
+      ${behind}
       ${hairBackSVG(gender, hairStyle, uid)}
       ${legs}
       ${arms}
-      <path d="M102 110 L122 110 L122 136 Q112 142 102 136 Z" fill="${skin}"/><path d="M102 110 L122 110 L122 122 Q112 128 102 122 Z" fill="${skinDark}" opacity=".55"/>
+      <path d="M118 144 L142 144 L142 172 Q130 180 118 172 Z" fill="${skin}"/>
+      <path d="M118 144 L142 144 L142 156 Q130 163 118 156 Z" fill="${skinDark}" opacity=".5"/>
       ${torso}
-      <ellipse cx="73" cy="87" rx="7" ry="10" fill="${skin}" stroke="${skinDark}" stroke-width="1.5"/>
-      <ellipse cx="151" cy="87" rx="7" ry="10" fill="${skin}" stroke="${skinDark}" stroke-width="1.5"/>
-      <path d="M74 78 C74 47 90 33 112 33 C134 33 150 47 150 78 C150 105 136 125 112 125 C88 125 74 105 74 78 Z" fill="${skin}" stroke="${skinDark}" stroke-width="2"/>
-      <ellipse cx="90" cy="100" rx="8" ry="5.5" fill="#fda4af" opacity=".65"/><ellipse cx="134" cy="100" rx="8" ry="5.5" fill="#fda4af" opacity=".65"/>
-      ${brows}
-      <g class="char-eyes">
-        <ellipse cx="96" cy="84" rx="8.5" ry="9.5" fill="#ffffff"/><ellipse cx="128" cy="84" rx="8.5" ry="9.5" fill="#ffffff"/>
-        <circle cx="96" cy="85" r="4.8" fill="#5b3418"/><circle cx="128" cy="85" r="4.8" fill="#5b3418"/>
-        <circle cx="96" cy="85" r="2.3" fill="#1e293b"/><circle cx="128" cy="85" r="2.3" fill="#1e293b"/>
-        <circle cx="98" cy="82" r="1.7" fill="#ffffff"/><circle cx="130" cy="82" r="1.7" fill="#ffffff"/>
-      </g>
-      ${lashes}
-      <path d="M112 88 Q117 98 111 102" stroke="${skinDark}" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="60" cy="106" rx="10" ry="14" fill="${skin}" stroke="${skinDark}" stroke-width="1.5"/>
+      <ellipse cx="200" cy="106" rx="10" ry="14" fill="${skin}" stroke="${skinDark}" stroke-width="1.5"/>
+      <path d="M62 98 C62 54 92 32 130 32 C168 32 198 54 198 98 C198 134 172 158 130 158 C88 158 62 134 62 98 Z" fill="${skin}" stroke="${skinDark}" stroke-width="2"/>
+      <ellipse cx="84" cy="128" rx="11" ry="7" fill="#fda4af" opacity=".6"/><ellipse cx="176" cy="128" rx="11" ry="7" fill="#fda4af" opacity=".6"/>
+      <path d="M86 78 Q101 71 116 77 M144 77 Q159 71 174 78" stroke="#5a3a22" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <g class="char-eyes">${eye(101)}${eye(159)}</g>
+      ${gender === "girl" ? `<path d="M84 92 L77 86 M176 92 L183 86" stroke="#33231a" stroke-width="3.5" stroke-linecap="round"/>` : ""}
+      <path d="M130 114 Q134 121 129 124" stroke="${skinDark}" stroke-width="2.5" fill="none" stroke-linecap="round"/>
       ${mouth}
       ${hairFrontSVG(gender, hairStyle, uid)}
-      ${accessorySVG(hairStyle, gender, isHero ? outfit.accent : "#1e3a8a")}
+      ${accessorySVG(hairStyle, gender, isHero ? outfit.accent : "#2563eb")}
     </g>
-    ${pet ? `<g class="char-pet"><text x="226" y="282" font-size="42" text-anchor="middle">${pet}</text></g>` : ""}
+    ${pet ? `<g class="char-pet"><text x="230" y="310" font-size="40" text-anchor="middle">${pet}</text></g>` : ""}
   </svg>
   ${name ? `<div class="char-name">${esc(name)}</div>` : ""}
   </div>`;
 }
+
+/** Boy/girl toggle buttons (landing, trial, demo, therapist). */
+function avatarGenderToggleHTML(current) {
+  return `<div class="avatar-toggle" role="group" aria-label="選擇男仔或女仔 avatar">
+    <span class="avatar-toggle-label">Avatar：</span>
+    <button class="btn ${current === "boy" ? "" : "secondary"}" type="button" data-avatar-gender="boy" aria-pressed="${current === "boy"}">👦 男仔</button>
+    <button class="btn ${current === "girl" ? "" : "secondary"}" type="button" data-avatar-gender="girl" aria-pressed="${current === "girl"}">👧 女仔</button>
+  </div>`;
+}
+
+/** Therapist picker: frameless boy/girl previews, chosen one ringed. */
+function avatarPickerHTML(current) {
+  const btn = (g, label) => `<button class="avatar-pick-btn${current === g ? " chosen" : ""}" type="button"
+      data-pick-gender="${g}" aria-pressed="${current === g}" aria-label="選擇${label} avatar">
+      ${characterSVG(avatarPreviewStudent(g), { noName: true, small: true })}
+      <span class="avatar-pick-name">${label}${current === g ? " ✓" : ""}</span></button>`;
+  return `<div class="avatar-pick">${btn("boy", "👦 男仔")}${btn("girl", "👧 女仔")}</div>`;
+}
+
+const AVATAR_LINES = [
+  "你好呀！今日一齊做訓練啦！💪",
+  "我行嚟行去等你，撳我會跳㗎！",
+  "做完訓練有金幣，去商店打扮我啦！🪙",
+  "慢慢嚟，你做得到㗎！🌟",
+  "轉個圈俾你睇！✨",
+  "揮揮手，同你打招呼！👋",
+];
+
+/**
+ * Mount a free-roaming avatar inside `el` (a .avatar-roam div).
+ * It strolls left/right across the area, pauses to wave / jump /
+ * twirl, and tapping it cycles wave -> jump -> spin -> dance with
+ * a speech bubble. Re-mounting on the same element replaces the
+ * previous avatar cleanly; leaving the page stops its timers.
+ */
+function mountRoamingAvatar(el, st, opts = {}) {
+  if (!el) return;
+  if (el._avatarStop) el._avatarStop();
+  const gender = st && st.character && st.character.gender === "girl" ? "girl" : "boy";
+  const name = ((st && st.character && st.character.name) || (st && st.name) || "").trim();
+  el.innerHTML = `<div class="avatar-ground" aria-hidden="true"></div>
+    <button class="avatar-walker" type="button" aria-label="撳一下${name ? esc(name) : "角色"}，佢會做動作同說話">
+      <span class="avatar-speech" aria-live="polite"></span>
+      <span class="avatar-flip"><span class="avatar-body" style="display:block">${characterSVG(st, opts)}</span></span>
+    </button>`;
+  const walker = el.querySelector(".avatar-walker");
+  const flip = el.querySelector(".avatar-flip");
+  const speech = el.querySelector(".avatar-speech");
+  const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let x = 0, target = 0, pauseUntil = 0, actUntil = 0, lineIdx = 0, actIdx = 0, dead = false;
+  const maxX = () => Math.max(0, el.clientWidth - walker.offsetWidth);
+  const place = () => { walker.style.transform = `translateX(${x}px)`; };
+  x = Math.min(maxX() * 0.35, maxX());
+  target = x;
+  place();
+
+  let speechTimer = null;
+  function say(text) {
+    speech.textContent = text;
+    speech.classList.add("show");
+    clearTimeout(speechTimer);
+    speechTimer = setTimeout(() => speech.classList.remove("show"), 2600);
+  }
+  function act(kind, ms) {
+    walker.classList.remove("act-wave", "act-jump", "act-spin", "act-dance", "walking");
+    // Restart the CSS animation even for the same action twice.
+    void walker.offsetWidth;
+    walker.classList.add("act-" + kind);
+    actUntil = Date.now() + ms;
+    setTimeout(() => { if (!dead) walker.classList.remove("act-" + kind); }, ms);
+  }
+  const tapActions = [["wave", 1300], ["jump", 900], ["spin", 1000], ["dance", 1600]];
+  walker.addEventListener("click", () => {
+    const [kind, ms] = tapActions[actIdx % tapActions.length];
+    actIdx += 1;
+    act(kind, ms);
+    pauseUntil = Date.now() + ms + 500;
+    say(AVATAR_LINES[lineIdx % AVATAR_LINES.length]);
+    lineIdx += 1;
+    if (typeof audio !== "undefined" && audio.correct) audio.correct();
+    if (opts.onTap) opts.onTap();
+  });
+
+  let timer = null;
+  if (!reduced) {
+    // Greet shortly after appearing.
+    if (!opts.quiet) setTimeout(() => { if (!dead && document.contains(el)) { act("wave", 1300); say(gender === "girl" ? "你好呀！我係女仔 avatar，撳我玩啦！👋" : "你好呀！我係男仔 avatar，撳我玩啦！👋"); } }, 600);
+    timer = setInterval(() => {
+      if (dead || !document.contains(el)) { stop(); return; }
+      const now = Date.now();
+      if (now < pauseUntil || now < actUntil) { walker.classList.remove("walking"); return; }
+      if (Math.abs(target - x) < 3) {
+        // Arrived: rest a bit, sometimes do a little action, then
+        // stroll somewhere new.
+        walker.classList.remove("walking");
+        const r = Math.random();
+        if (r < 0.3) { act("wave", 1300); pauseUntil = now + 1600; }
+        else if (r < 0.45) { act("jump", 900); pauseUntil = now + 1200; }
+        else if (r < 0.55) { act("spin", 1000); pauseUntil = now + 1300; }
+        else pauseUntil = now + 900 + Math.random() * 1400;
+        target = Math.random() * maxX();
+        return;
+      }
+      const dir = target > x ? 1 : -1;
+      flip.classList.toggle("facing-left", dir < 0);
+      walker.classList.add("walking");
+      x += dir * Math.min(2.2, Math.abs(target - x));
+      x = Math.max(0, Math.min(maxX(), x));
+      place();
+    }, 50);
+  } else {
+    x = maxX() / 2;
+    place();
+  }
+  function stop() {
+    dead = true;
+    if (timer) clearInterval(timer);
+    clearTimeout(speechTimer);
+  }
+  el._avatarStop = stop;
+}
+
 
 /* ===== js/games/shell.js ===== */
 // OT Play — game shell: shared context for every game.
@@ -8297,12 +8574,15 @@ function renderLanding(content, app) {
     <span class="badge">Paediatric OT Home Training</span>
     <h2>童心動 OT Play</h2>
     <p>為 K1 / K2 / K3 小朋友而設的職能治療家居訓練平台：<strong>31 款屏幕遊戲</strong> + <strong>14 款家居活動</strong>，按治療目標編排每週訓練。</p>
+    <div class="avatar-roam" id="landingAvatar" aria-label="自由走動的男仔／女仔 avatar，撳佢會做動作"></div>
+    <div id="landingAvatarToggle">${avatarGenderToggleHTML(avatarPreviewGender)}</div>
+    <p class="muted">治療師會幫每位小朋友揀男仔定女仔 avatar，佢會喺小朋友頁自由行嚟行去陪玩；撳佢一下，佢會揮手、跳、轉圈同說話。而家可以切換嚟睇吓兩個造型。</p>
     <div class="steps">
       <div class="step-card"><span class="num">1</span><strong>治療師編排</strong><br>治療師為每位小朋友選擇訓練目標，編排每週活動、難度（Level 1–5）及時間（約 1–5 分鐘）。</div>
       <div class="step-card"><span class="num">2</span><strong>小朋友在家玩</strong><br>小朋友用專屬訓練碼登入，完成每週任務，儲星星同金幣，換取「本週小明星」徽章，仲可以揀獎勵世界：去 5 層樓「夢想車庫」買車收藏，或者去「夢幻城堡」邀請原創公主同可愛朋友入住；亦可以去商店買超人裝備、公主裙同寵物。</div>
       <div class="step-card"><span class="num">3</span><strong>家長及治療師跟進</strong><br>家長可查看訓練紀錄及留言；治療師可按進度調整下週方案。</div>
     </div>
-    <p class="muted">適合對象：正在接受兒童職能治療、需要家居訓練的 K1–K3 小朋友及其家長。新加入七巧板、人海尋寶、中文字鏡像、線條控筆、數字描寫同筆畫順序等 6 款遊戲；每款遊戲每次訓練最少 3 關（家居活動 3 組），畫面會顯示第 X/3 關進度，完成全部先結算；原本多過 3 關嘅遊戲保留原有關卡數。遊戲以繁體中文為主，目標名稱附英文。整個網站都有輕快活潑嘅背景音樂（右上角 🔊 / 🔇 隨時開關），完成訓練可賺金幣，揀去「夢想車庫」儲齊 15 架車（香港的士、小巴、雙層巴士、豪華房車、紅色超跑、F1 賽車……），或者去「夢幻城堡」邀請冰雪公主、陽光公主、夢幻公主同可愛朋友入住，仲有會動的超人男孩／公主女孩陪你玩。</p>
+    <p class="muted">適合對象：正在接受兒童職能治療、需要家居訓練的 K1–K3 小朋友及其家長。新加入七巧板、人海尋寶、中文字鏡像、線條控筆、數字描寫同筆畫順序等 6 款遊戲；每款遊戲每次訓練最少 3 關（家居活動 3 組），畫面會顯示第 X/3 關進度，完成全部先結算；原本多過 3 關嘅遊戲保留原有關卡數。遊戲以繁體中文為主，目標名稱附英文。整個網站都有輕快活潑嘅背景音樂（右上角 🔊 / 🔇 隨時開關），完成訓練可賺金幣，揀去「夢想車庫」儲齊 15 架車（香港的士、小巴、雙層巴士、豪華房車、紅色超跑、F1 賽車……），或者去「夢幻城堡」邀請冰雪公主、陽光公主、夢幻公主同可愛朋友入住，仲有會自由走動、揮手跳舞嘅男仔／女仔 avatar 陪你玩（治療師幫小朋友揀邊個）。</p>
     <div class="row left"><button class="btn secondary" type="button" id="soundToggle">${audio.enabled() ? "🔊 音樂：開" : "🔇 音樂：關"}</button><span class="muted">今次開啟期間會記住音樂設定；音樂只會喺你第一次撳畫面之後先開始，唔會自動響起。</span></div>
   </section>
 
@@ -8347,6 +8627,14 @@ function renderLanding(content, app) {
     <p><strong>不適合在未有妥善安排下儲存可識別的真實客戶紀錄。</strong>如要為真實客戶使用，請先建立有帳戶、加密及備份的後端系統，並取得家長同意。示範資料與真實資料請分開使用。</p>
   </section>`;
 
+  const mountLandingAvatar = () => {
+    mountRoamingAvatar(content.querySelector("#landingAvatar"), avatarPreviewStudent(avatarPreviewGender), { noName: true });
+    const tg = content.querySelector("#landingAvatarToggle");
+    tg.innerHTML = avatarGenderToggleHTML(avatarPreviewGender);
+    tg.querySelectorAll("[data-avatar-gender]").forEach((b) =>
+      b.addEventListener("click", () => { avatarPreviewGender = b.dataset.avatarGender; audio.click(); mountLandingAvatar(); }));
+  };
+  mountLandingAvatar();
   content.querySelector("#soundToggle").addEventListener("click", (e) => {
     const on = audio.toggleSound();
     e.currentTarget.textContent = on ? "🔊 音樂：開" : "🔇 音樂：關";
@@ -8413,7 +8701,7 @@ function renderChild(content, app) {
   let h = demoBanner;
   h += `<div class="panel">
     <div class="row"><div>
-      <span class="badge">👦 ${esc(st.name)} 的本週任務 · ${esc(st.level)}</span>
+      <span class="badge">${st.character && st.character.gender === "girl" ? "👧" : "👦"} ${esc(st.name)} 的本週任務 · ${esc(st.level)}</span>
       <h2 class="h-tight">本週指派訓練活動</h2>
       <div class="muted">已完成 ${doneN} / ${ids.length} 項（${pct}%）</div>
     </div>
@@ -8431,7 +8719,9 @@ function renderChild(content, app) {
       <button class="btn secondary" type="button" id="toShop">🛍️ 商店</button>
       <button class="btn secondary" type="button" id="toChar">🧒 我的角色</button>
     </div>
-    <div class="child-char-mini" id="charMini">${characterSVG(st, { small: true })}</div>
+    <div class="avatar-roam" id="charMini" aria-label="自由走動的 avatar，撳佢會做動作同說話"></div>
+    ${(staff || S.demo) ? `<div id="childAvatarToggle">${avatarGenderToggleHTML(st.character.gender)}</div>
+    <p class="muted">${S.demo && !staff ? "示範模式可以切換男仔／女仔 avatar 嚟睇；正式使用時由治療師喺學童設定幫小朋友揀。" : "治療師可以喺度或者治療師專區學童設定幫小朋友揀男仔／女仔 avatar，家長小朋友頁會跟住顯示。"}</p>` : ""}
     ${(st.badges || []).length ? `<p>🏅 已獲得徽章：${(st.badges || []).map(esc).join("、")}</p>` : `<p class="muted">🌟 完成全部 ${ids.length} 個指派活動後，即可獲得「本週小明星」徽章！</p>`}
   `;
   if (!ids.length) {
@@ -8472,7 +8762,15 @@ function renderChild(content, app) {
   const toC = content.querySelector("#toChar");
   if (toC) toC.addEventListener("click", () => app.go("character"));
   const mini = content.querySelector("#charMini");
-  if (mini) mini.addEventListener("click", () => app.go("character"));
+  if (mini) mountRoamingAvatar(mini, st);
+  const childToggle = content.querySelector("#childAvatarToggle");
+  if (childToggle) childToggle.querySelectorAll("[data-avatar-gender]").forEach((b) =>
+    b.addEventListener("click", () => {
+      st.character.gender = b.dataset.avatarGender;
+      save(); audio.click();
+      notify(b.dataset.avatarGender === "girl" ? "👧 Avatar 換成女仔喇！" : "👦 Avatar 換成男仔喇！");
+      app.render();
+    }));
   const t = content.querySelector("#tryAll");
   if (t) t.addEventListener("click", () => (staff ? app.go("explore") : app.tryAll()));
 }
@@ -8533,6 +8831,9 @@ function renderExplore(content, app) {
     ${trial ? `<div class="banner trial"><p><strong>🎮 治療師試玩模式</strong> — 全部活動都可以試玩，唔會寫入學童紀錄、唔會派金幣。喺每張卡揀 Level，再按「試玩（不記錄）」就開始。</p>${getTrialReturnCode() ? `<button class="btn secondary" type="button" id="exitTrialBtn">← 返回小朋友訓練</button>` : ""}</div>`
       : !staff ? `<div class="banner trial"><p><strong>見到「🔒 未指派」？</strong>嗰啲係未指派俾呢位小朋友嘅活動。治療師可以一撳試玩全部，唔使逐款指派。</p><button class="btn trial" type="button" id="trialBtn">🎮 治療師試玩全部遊戲</button></div>`
       : ""}
+    ${trial ? `<div class="avatar-roam compact" id="trialAvatar" aria-label="試玩 avatar，撳佢會做動作"></div>
+    <div id="trialAvatarToggle">${avatarGenderToggleHTML(avatarPreviewGender)}</div>
+    <p class="muted">試玩都可以切換男仔／女仔 avatar 嚟睇，撳佢會揮手、跳同轉圈。</p>` : ""}
     <div class="filterbar">
       <input id="fQ" class="field" type="search" placeholder="搜尋活動名稱或目標…" aria-label="搜尋活動">
       <select id="fGoal" class="field short" aria-label="按目標篩選">
@@ -8557,6 +8858,16 @@ function renderExplore(content, app) {
   content.querySelector("#fGoal").addEventListener("change", (e) => { goal = e.target.value; draw(); });
   content.querySelector("#fAge").addEventListener("change", (e) => { age = e.target.value; draw(); });
   content.querySelector("#fType").addEventListener("change", (e) => { type = e.target.value; draw(); });
+  const mountTrialAvatar = () => {
+    const el = content.querySelector("#trialAvatar");
+    if (!el) return;
+    mountRoamingAvatar(el, avatarPreviewStudent(avatarPreviewGender), { noName: true });
+    const tg = content.querySelector("#trialAvatarToggle");
+    tg.innerHTML = avatarGenderToggleHTML(avatarPreviewGender);
+    tg.querySelectorAll("[data-avatar-gender]").forEach((b) =>
+      b.addEventListener("click", () => { avatarPreviewGender = b.dataset.avatarGender; audio.click(); mountTrialAvatar(); }));
+  };
+  mountTrialAvatar();
   const trialBtn = content.querySelector("#trialBtn");
   if (trialBtn) trialBtn.addEventListener("click", () => app.tryAll());
   const exitTrialBtn = content.querySelector("#exitTrialBtn");
@@ -8684,6 +8995,12 @@ function renderTherapist(content, app) {
         <select id="stLevel" class="field">${["K1", "K2", "K3"].map((l) => `<option${st.level === l ? " selected" : ""}>${l}</option>`).join("")}</select>
       </div>
     </div>
+    <div style="margin-top:14px">
+      <span class="field-label">治療師幫小朋友揀 Avatar（男仔／女仔）</span>
+      <p class="muted">揀咗之後即刻儲存，家長同小朋友頁會顯示呢個 avatar，佢會自由行嚟行去、揮手、跳同轉圈；商店買嘅裝備會著喺佢身上。</p>
+      <div id="avatarPicker">${avatarPickerHTML(ensureStudent(st).character.gender)}</div>
+      <div class="avatar-roam compact" id="therapistAvatar" aria-label="目前揀咗的 avatar 預覽"></div>
+    </div>
     <p class="muted">訓練碼：<b>${esc(code)}</b>（請把此碼交給家長；請勿公開張貼）</p>
     <div class="row left">
       <button class="btn secondary" type="button" id="resetDone">重設完成進度</button>
@@ -8721,6 +9038,21 @@ function renderTherapist(content, app) {
   const cd = content.querySelector("#clearDemo2");
   if (cd) cd.addEventListener("click", async () => { if (await uiConfirm("清除全部示範資料？")) app.clearDemo(); });
 
+  const mountTherapistAvatar = () =>
+    mountRoamingAvatar(content.querySelector("#therapistAvatar"), ensureStudent(st), { quiet: true });
+  mountTherapistAvatar();
+  // Update in place so unsaved goal/activity ticks are not lost.
+  const bindAvatarPicker = () =>
+    content.querySelectorAll("#avatarPicker [data-pick-gender]").forEach((b) =>
+      b.addEventListener("click", () => {
+        ensureStudent(st).character.gender = b.dataset.pickGender;
+        save(); audio.click();
+        content.querySelector("#avatarPicker").innerHTML = avatarPickerHTML(st.character.gender);
+        bindAvatarPicker();
+        mountTherapistAvatar();
+        notify(b.dataset.pickGender === "girl" ? "👧 已幫小朋友揀女仔 avatar" : "👦 已幫小朋友揀男仔 avatar");
+      }));
+  bindAvatarPicker();
   content.querySelector("#stuSel").addEventListener("change", (e) => { app.switchChild(e.target.value); });
   content.querySelector("#goalSearch").addEventListener("input", (e) => { goalQuery = e.target.value.trim().toLowerCase(); draw(); });
   content.querySelector("#filterGoals").addEventListener("change", (e) => { filterByGoals = e.target.checked; draw(); });
@@ -8802,7 +9134,7 @@ async function addChild(app) {
   const code = generateChildCode();
   S.students[code] = newStudent(name.trim() || "未命名學童", "K1");
   save();
-  await uiAlert(`已建立學童「${name.trim() || "未命名學童"}」，訓練碼是 ${code}。\n請把此碼交給家長，並請家長妥善保存。`);
+  await uiAlert(`已建立學童「${name.trim() || "未命名學童"}」，訓練碼是 ${code}。\n請把此碼交給家長，並請家長妥善保存。\n記得喺學童設定幫小朋友揀男仔定女仔 avatar。`);
   app.switchChild(code);
 }
 
@@ -8990,10 +9322,11 @@ function renderRewards(content, app) {
 }
 
 /* ===== js/views/character.js ===== */
-// OT Play — character page: one animated SVG character — superhero boy
-// or princess girl — with a name. Tap the character and it waves. The
-// character shows what the child has equipped from the shop (hero gear /
-// princess dress, hairstyle, pet and tool). Choices are saved per child.
+// OT Play — character page: the child's frameless chibi avatar (boy
+// or girl, chosen by the therapist; demo/therapist can switch to
+// preview) roaming freely — walking, waving, jumping, twirling and
+// speaking when tapped. It wears whatever is equipped from the shop
+// (hero gear / princess dress, hairstyle, pet and tool).
 function renderCharacter(content, app) {
   const st = ensureStudent(curStudent());
   if (!st) {
@@ -9003,7 +9336,7 @@ function renderCharacter(content, app) {
   const ch = st.character;
   const eq = equippedOf(st);
   const equippedList = [
-    eq.clothes ? `${eq.clothes.emoji} ${eq.clothes.name}` : (ch.gender === "boy" ? "🦸 基本超人戰衣（去商店買更勁嘅裝備）" : "👗 基本公主裙（去商店買更靚嘅公主裙）"),
+    eq.clothes ? `${eq.clothes.emoji} ${eq.clothes.name}` : (ch.gender === "boy" ? "🧥 藍綠外套＋短褲＋靴（去商店買超人裝備打扮）" : "👗 淺色連身裙＋綠色腰帶＋啡色靴（去商店買公主裙打扮）"),
     eq.hair ? `💇 ${eq.hair.name}` : "💇 未裝備髮型（去商店買）",
     eq.pet ? `${eq.pet.pet} ${eq.pet.name}` : "🐾 未有寵物（去商店買）",
     eq.tool ? `${eq.tool.tool} ${eq.tool.name}` : "🧰 未有工具（去商店買）",
@@ -9012,13 +9345,12 @@ function renderCharacter(content, app) {
   content.innerHTML = `<div class="panel character-page">
     <span class="badge">🧒 我的角色</span>
     <h2 class="h-tight">我的角色</h2>
-    <p class="muted">男孩係超人，女孩係公主！撳一下角色，佢會同你揮手。角色會著住你喺商店買咗同裝備咗嘅超人裝備／公主裙同髮型，寵物會跟住佢，工具會攞喺手。</p>
-    <div class="character-stage" id="charStage">${characterSVG(st)}</div>
-    <p class="center muted" id="charSpeech">👋 撳我一下啦！</p>
-    <div class="row center-row">
-      <button class="btn ${ch.gender === "boy" ? "" : "secondary"}" type="button" id="genderBoy">🦸 超人男孩</button>
-      <button class="btn ${ch.gender === "girl" ? "" : "secondary"}" type="button" id="genderGirl">👑 公主女孩</button>
-    </div>
+    <p class="muted">${ch.gender === "boy" ? "👦 男仔 avatar：啡色頭髮、大眼睛、藍綠色外套、短褲同靴。" : "👧 女仔 avatar：啡色短曲髮、大眼睛、淺色連身裙、綠色腰帶同啡色靴。"}佢冇框框住，會喺頁面自由行嚟行去；撳佢一下，佢會揮手、跳、轉圈、跳舞同說話。商店買咗同裝備咗嘅超人裝備／公主裙同髮型會著喺佢身上，寵物會跟住佢，工具會攞喺手。</p>
+    <div class="avatar-roam tall" id="charStage" aria-label="自由走動的 avatar，撳佢會做動作同說話"></div>
+    <p class="center muted">👋 撳我一下啦！我會做動作俾你睇。</p>
+    ${(isTherapist() || S.demo) ? `<div class="row center-row" id="charAvatarToggle">${avatarGenderToggleHTML(ch.gender)}</div>
+    <p class="center muted">${S.demo && !isTherapist() ? "示範模式可以切換男仔／女仔嚟睇；正式使用時由治療師幫小朋友揀。" : "治療師可以幫小朋友揀男仔定女仔 avatar。"}</p>`
+      : `<p class="center"><span class="pill">治療師幫你揀咗：${ch.gender === "boy" ? "👦 男仔" : "👧 女仔"} avatar</span></p>`}
     <div class="row center-row" style="margin-top:10px">
       <label class="field-label" for="charName">角色名字</label>
       <input id="charName" class="field short" value="${esc(ch.name || st.name || "")}" maxlength="20" placeholder="例如：小宇">
@@ -9026,28 +9358,19 @@ function renderCharacter(content, app) {
     </div>
     <div class="note"><b>而家裝備緊：</b><ul>${equippedList.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>
     <div class="row center-row">
-      <button class="btn" type="button" id="goShop2">🛍️ 去商店買超人裝備同公主裙</button>
+      <button class="btn" type="button" id="goShop2">🛍️ 去商店買裝備打扮 avatar</button>
       <button class="btn secondary" type="button" id="goRewards2">🏆 睇吓我的金幣</button>
     </div>
   </div>`;
 
-  const stage = content.querySelector("#charStage");
-  const speech = content.querySelector("#charSpeech");
-  stage.addEventListener("click", () => {
-    stage.innerHTML = characterSVG(st, { waving: true });
-    speech.textContent = ch.gender === "boy" ? "🦸 你好呀！我係超人，今日一齊做訓練啦！" : "👑 你好呀！我係公主，今日一齊做訓練啦！";
-    audio.correct();
-    setTimeout(() => { stage.innerHTML = characterSVG(st); }, 1300);
-  });
-  const setGender = (g) => {
-    ch.gender = g;
-    save();
-    audio.click();
-    app.render();
-    notify(g === "boy" ? "🦸 角色變成超人男孩喇！" : "👑 角色變成公主女孩喇！");
-  };
-  content.querySelector("#genderBoy").addEventListener("click", () => setGender("boy"));
-  content.querySelector("#genderGirl").addEventListener("click", () => setGender("girl"));
+  mountRoamingAvatar(content.querySelector("#charStage"), st);
+  const charToggle = content.querySelector("#charAvatarToggle");
+  if (charToggle) charToggle.querySelectorAll("[data-avatar-gender]").forEach((b) =>
+    b.addEventListener("click", () => {
+      ch.gender = b.dataset.avatarGender;
+      save(); audio.click(); app.render();
+      notify(ch.gender === "boy" ? "👦 Avatar 換成男仔喇！" : "👧 Avatar 換成女仔喇！");
+    }));
   content.querySelector("#saveName").addEventListener("click", () => {
     ch.name = content.querySelector("#charName").value.trim();
     save();
@@ -9082,9 +9405,10 @@ function renderShop(content, app) {
       <div class="row"><div>
         <span class="badge">🛍️ 商店</span>
         <h2 class="h-tight">商店</h2>
-        <p class="muted">用金幣買超人裝備、公主裙、髮型、寵物同工具，打扮你的超人／公主！完成訓練賺金幣。</p>
+        <p class="muted">用金幣買超人裝備、公主裙、髮型、寵物同工具，打扮你的 avatar！裝備咗就會即刻著上身，完成訓練賺金幣。</p>
       </div>
       <div class="coin-balance"><span class="coin-big">🪙</span><span id="shopCoins">${coins()}</span><span class="muted">金幣</span></div></div>
+      <div class="avatar-roam compact" id="shopAvatar" aria-label="著住裝備自由走動的 avatar"></div>
       <div class="row left" id="shopCats">
         <button class="chip${cat === "all" ? " active" : ""}" type="button" data-cat="all">🌈 全部</button>
         ${SHOP_CATEGORIES.map((c) => `<button class="chip${cat === c.id ? " active" : ""}" type="button" data-cat="${c.id}">${c.icon} ${c.name}</button>`).join("")}
@@ -9115,6 +9439,7 @@ function renderShop(content, app) {
     <div class="row center-row"><button class="btn secondary" type="button" id="shopToChar">🧒 睇吓我的角色</button>
     <button class="btn secondary" type="button" id="shopToRewards">🏆 睇吓我的金幣</button></div>`;
 
+    mountRoamingAvatar(content.querySelector("#shopAvatar"), st, { quiet: true });
     content.querySelectorAll("#shopCats [data-cat]").forEach((b) =>
       b.addEventListener("click", () => { cat = b.dataset.cat; audio.click(); draw(); }));
     // Buy/equip handlers are bound below with the student code.
@@ -9231,7 +9556,7 @@ function renderGarage(content, app) {
       <div class="coin-balance"><span class="coin-big">🪙</span><span>${coins}</span><span class="muted">金幣</span></div></div>
       <p class="world-progress">🚗 已收藏 ${owned.length} / ${GARAGE_CARS.length} 架車（${pct}%）
         ${next ? `· 下一架目標：「${esc(next.name)}」喺 ${next.floor} 樓，${next.price} 金幣${coins >= next.price ? "，夠金幣買喇，搭電梯去啦！" : `，再儲 ${next.price - coins} 個金幣就買到！`}` : "· 🎉 你儲齊全部車喇，係車庫之王！"}</p>
-      <div class="progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct}%;background:#ee7618"></span></div>
+      <div class="progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct}%;background:#ff6a00"></span></div>
       ${rewardWorldHeader(st, "garage")}
       <div class="world-speech" id="garageSpeech" role="status">${esc(speech)}</div>
     </div>
@@ -9564,7 +9889,7 @@ function renderCastle(content, app) {
       <div class="coin-balance"><span class="coin-big">🪙</span><span>${coins}</span><span class="muted">金幣</span></div></div>
       <p class="world-progress">👑 已有 ${owned.length} / ${CASTLE_RESIDENTS.length} 位朋友入住（${pct}%）
         ${next ? `· 下一位目標：「${esc(next.name)}」住喺${nextRoom ? esc(nextRoom.name) : "城堡"}，${next.price} 金幣${coins >= next.price ? "，夠金幣邀請喇！" : `，再儲 ${next.price - coins} 個金幣就可以邀請佢！`}` : "· 🎉 城堡住滿晒朋友喇，好熱鬧！"}</p>
-      <div class="progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct}%;background:#ee7618"></span></div>
+      <div class="progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct}%;background:#ff6a00"></span></div>
       ${rewardWorldHeader(st, "castle")}
       <div class="world-speech" id="castleSpeech" role="status">${esc(speech)}</div>
       <div class="castle-nav">
@@ -10106,6 +10431,6 @@ render();
 </script>
 <style>@media (max-width:640px){.table{min-width:0!important;font-size:.9rem}.scroll-x{overflow-x:auto}}</style>
 <script src="config.js?v=1"></script>
-<script src="sync.js?v=9"></script>
+<script src="sync.js?v=10"></script>
 </body>
 </html>

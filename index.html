@@ -643,6 +643,275 @@ button.room-window { min-height: 0; cursor: pointer; }
 .room-window.greeting .pr-bob { animation: pr-hop .55s ease-in-out 2; }
 @keyframes pr-hop { 0%,100% { transform: translateY(0); } 45% { transform: translateY(-13px); } }
 
+
+/* ---- Luxury garage showroom: dark metal, light strips, glass, lift ---- */
+/* Interior mood from the reference photo, drawn in CSS only: dark
+   metallic ceiling/walls, long light strips, glass display cabinets,
+   a model-car wall, a lounge chair, grey floor tiles, spotlit cars. */
+.garage-building {
+  background: linear-gradient(180deg, #26282c, #141518);
+  border: 3px solid #3a3d42; border-radius: 22px; padding: 0 12px 16px;
+}
+.garage-roof {
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 2px, transparent 2px 26px),
+    linear-gradient(180deg, #33363c, #17181b);
+  border-bottom: 2px solid #c9a227; color: #f3e5b8; letter-spacing: 3px;
+}
+.garage-roof small { color: #b8bcc4; }
+.garage-layout { display: grid; gap: 14px; margin-top: 14px; grid-template-columns: 1fr; }
+@media (min-width: 900px) { .garage-layout { grid-template-columns: 178px 1fr; align-items: start; } }
+
+/* The lift: shaft, moving cabin, floor display and big floor buttons */
+.elevator {
+  background: linear-gradient(180deg, #2b2e34, #191b1f);
+  border: 2px solid #4a4e56; border-radius: 18px; padding: 12px;
+  color: #f3f4f6; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06), 0 10px 24px rgba(0,0,0,.35);
+}
+.elevator-sign { text-align: center; font-weight: 900; letter-spacing: 4px; color: #f3e5b8; font-size: 1.05rem; }
+.elevator-display {
+  margin: 8px auto 10px; max-width: 150px; text-align: center;
+  background: #0b0c0e; border: 2px solid #c9a227; border-radius: 10px;
+  color: #ffd75e; font-size: 1.35rem; padding: 4px 10px;
+  box-shadow: 0 0 14px rgba(255,215,94,.35);
+}
+.elevator-display .elev-arrow { display: inline-block; min-width: 1.1em; color: #ff8a5c; }
+.elevator-shaft {
+  position: relative; height: 190px; margin: 0 auto 12px; max-width: 150px;
+  background: linear-gradient(90deg, #101114, #23262c 50%, #101114);
+  border: 2px solid #4a4e56; border-radius: 12px; overflow: hidden;
+}
+.shaft-stop {
+  height: 20%; display: flex; align-items: center; justify-content: flex-end;
+  padding-right: 10px; color: #8b9099; font-weight: 800; font-size: .85rem;
+  border-bottom: 1px dashed rgba(255,255,255,.14);
+}
+.shaft-stop.here { color: #ffd75e; }
+.elevator-cabin {
+  position: absolute; left: 12px; width: 58px; height: 34px;
+  top: calc(var(--cabin-pos, 4) * 20% + 2px);
+  background: linear-gradient(180deg, #e8c766, #b98a1e);
+  border: 2px solid #f6e2a0; border-radius: 7px;
+  box-shadow: 0 0 16px rgba(255,215,94,.55);
+  transition: top .45s ease-in-out;
+}
+.elevator-cabin::before, .elevator-cabin::after {
+  content: ""; position: absolute; top: 4px; bottom: 4px; width: 2px; background: rgba(60,42,0,.55);
+}
+.elevator-cabin::before { left: 33%; } .elevator-cabin::after { right: 33%; }
+.elevator-buttons { display: grid; gap: 8px; grid-template-columns: repeat(5, 1fr); }
+@media (min-width: 900px) { .elevator-buttons { grid-template-columns: 1fr; } }
+.elevator-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
+  background: linear-gradient(180deg, #3a3e46, #23262c); color: #e5e7eb;
+  border: 2px solid #565b64; border-radius: 12px; padding: 8px 4px; font-weight: 800;
+}
+.elevator-btn:hover { border-color: #c9a227; }
+.elevator-btn.current {
+  background: linear-gradient(180deg, #f6e2a0, #d9a92c); color: #3d2c00;
+  border-color: #fff3c4; box-shadow: 0 0 16px rgba(255,215,94,.55);
+}
+.elevator-btn-no { font-size: 1.2rem; line-height: 1.1; }
+.elevator-btn-name { font-size: .82rem; }
+.elevator-btn-count { font-size: .78rem; opacity: .9; }
+.elevator-hint { text-align: center; color: #b8bcc4; font-size: .88rem; margin: 10px 0 0; font-weight: 700; }
+@media (max-width: 899px) {
+  .elevator-shaft { display: none; }
+  .elevator-btn-name { display: none; }
+}
+
+/* One showroom floor, seen from inside */
+.showroom {
+  position: relative; overflow: hidden; border-radius: 18px;
+  border: 2px solid #4a4e56; padding: 0 14px 0;
+  background:
+    radial-gradient(ellipse 70% 34% at 50% 0%, rgba(255,240,200,.16), transparent 70%),
+    linear-gradient(180deg, #2e3138 0, #1c1e22 30%, #232529 68%, #33363c 100%);
+  box-shadow: inset 0 0 60px rgba(0,0,0,.55);
+}
+.showroom-ceiling {
+  position: relative; height: 58px; margin: 0 -14px;
+  background:
+    repeating-linear-gradient(90deg, #101114 0 12px, #3c4048 12px 15px, #1a1c20 15px 30px),
+    linear-gradient(180deg, #26282e, #141518);
+  border-bottom: 2px solid rgba(255,255,255,.16);
+}
+.light-strip {
+  position: absolute; left: 4%; right: 34%; top: 16px; height: 5px; border-radius: 99px;
+  background: #fffbe8; box-shadow: 0 0 18px 5px rgba(255,246,200,.75);
+  transform: rotate(-3.5deg);
+}
+.light-strip.second { left: 42%; right: 3%; top: 38px; transform: rotate(-2deg); }
+.showroom .garage-floor-head {
+  margin-top: 14px; background: linear-gradient(90deg, rgba(201,162,39,.28), rgba(255,255,255,.06));
+  border: 1px solid rgba(232,199,102,.65); color: #f6e2a0;
+}
+.showroom .garage-floor-head .floor-no { background: #c9a227; color: #241a00; }
+.showroom-wall {
+  display: flex; gap: 10px; align-items: stretch; margin-top: 12px;
+}
+.glass-cabinet, .model-wall, .lounge-corner {
+  border: 1.5px solid rgba(190,220,255,.45); border-radius: 12px;
+  background: linear-gradient(160deg, rgba(190,220,255,.16), rgba(255,255,255,.03) 55%, rgba(0,0,0,.25));
+  color: #dbeafe; text-align: center; padding: 8px 6px 6px;
+  box-shadow: inset 0 0 18px rgba(190,220,255,.14);
+}
+.glass-cabinet { flex: 1.1; font-size: 1.35rem; letter-spacing: 3px; }
+.model-wall { flex: 1.6; font-size: .92rem; line-height: 1.5; letter-spacing: 5px; }
+.model-wall .model-cars { filter: grayscale(.35) brightness(1.25); }
+.lounge-corner { flex: .8; font-size: 1.7rem; }
+.glass-cabinet small, .model-wall small, .lounge-corner small {
+  display: block; font-size: .78rem; font-weight: 800; letter-spacing: 1px; color: #b8bcc4; margin-top: 2px;
+}
+@media (max-width: 560px) { .lounge-corner { display: none; } .model-wall { letter-spacing: 3px; } }
+.showroom-floor {
+  height: 48px; margin: 16px -14px 0;
+  background:
+    linear-gradient(180deg, rgba(255,246,200,.20), rgba(255,255,255,0) 45%),
+    repeating-linear-gradient(90deg, transparent 0 86px, rgba(0,0,0,.5) 86px 89px),
+    repeating-linear-gradient(0deg, transparent 0 22px, rgba(0,0,0,.45) 22px 25px),
+    linear-gradient(180deg, #565b63, #33363c);
+  border-top: 2px solid rgba(255,255,255,.22);
+}
+/* Cars sit in glass display pods under a spotlight cone */
+.showroom .car-bay {
+  background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.02) 42%, rgba(0,0,0,.42));
+  border: 1.5px solid rgba(210,228,255,.4); overflow: hidden;
+  box-shadow: inset 0 0 26px rgba(190,220,255,.10);
+}
+.showroom .car-bay::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,244,196,.34), rgba(255,244,196,.05) 62%, transparent);
+  clip-path: polygon(40% 0, 60% 0, 94% 100%, 6% 100%);
+}
+.showroom .car-bay.owned {
+  border-color: #e8c766;
+  box-shadow: inset 0 0 30px rgba(255,215,94,.20), 0 0 22px rgba(255,215,94,.28);
+}
+.showroom .car-bay > * { position: relative; z-index: 1; }
+.showroom .car-bay .owned-tag, .showroom .car-bay .lock-tag { position: absolute; z-index: 2; }
+.showroom .car-bay h3 { color: #f9fafb; }
+.showroom .car-bay .muted { color: #c3c8d1; }
+/* Lift doors that close over the showroom while riding */
+.elevator-doors { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.elevator-doors .door {
+  position: absolute; top: 0; bottom: 0; width: 50.5%;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 3px, transparent 3px 34px),
+    linear-gradient(180deg, #4a4e56, #26282e 55%, #17181b);
+  transition: transform .55s ease-in-out;
+}
+.elevator-doors .door.left { left: 0; transform: translateX(-102%); border-right: 3px solid #c9a227; }
+.elevator-doors .door.right { right: 0; transform: translateX(102%); border-left: 3px solid #c9a227; }
+.elevator-doors.closed .door.left, .elevator-doors.closed .door.right { transform: translateX(0); }
+.door-sign {
+  position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%);
+  background: #0b0c0e; border: 2px solid #c9a227; border-radius: 14px;
+  color: #ffd75e; font-weight: 900; font-size: 1.25rem; padding: 10px 20px;
+  opacity: 0; transition: opacity .3s; text-align: center; white-space: nowrap;
+}
+.elevator-doors.closed .door-sign { opacity: 1; }
+
+/* ---- Castle interior: entrance, hall of doors, themed rooms ---- */
+.castle-facade { text-align: center; padding: 6px 8px 4px; }
+.castle-windows { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 10px 0 4px; }
+.castle-window {
+  width: 76px; height: 96px; overflow: hidden;
+  background: radial-gradient(ellipse 90% 70% at 50% 24%, #fef9c3, #e0f2fe 72%);
+  border: 3px solid #f9a8d4; border-radius: 999px 999px 12px 12px;
+  display: flex; align-items: flex-end; justify-content: center; font-size: 1.6rem;
+}
+.castle-window svg { width: 64px; height: auto; display: block; }
+.castle-door-btn {
+  display: block; margin: 14px auto 6px; min-width: min(320px, 88%);
+  background: linear-gradient(180deg, #a16207, #713f12); color: #fff7ed;
+  border: 4px solid #facc15; border-radius: 999px 999px 16px 16px;
+  padding: 20px 18px 16px; font-size: 1.3rem; font-weight: 900;
+  box-shadow: 0 12px 26px rgba(113,63,18,.4), inset 0 0 0 3px rgba(255,247,237,.35);
+}
+.castle-door-btn:hover { filter: brightness(1.1); }
+.castle-door-btn small { display: block; font-size: .95rem; font-weight: 700; margin-top: 4px; }
+.castle-path { font-size: 1.5rem; letter-spacing: 8px; margin: 8px 0 2px; }
+.castle-hall-head { text-align: center; padding: 14px 10px 2px; }
+.castle-hall-head .chandelier { font-size: 2rem; }
+.castle-hall-head h3 { margin: 2px 0; font-size: 1.35rem; }
+.room-doors { display: grid; gap: 14px; grid-template-columns: 1fr; margin-top: 14px; }
+@media (min-width: 640px) { .room-doors { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) { .room-doors { grid-template-columns: repeat(3, 1fr); } }
+.room-door {
+  text-align: center; border-radius: 999px 999px 18px 18px; padding: 22px 14px 14px;
+  background: linear-gradient(180deg, var(--room-a, #fce7f3), var(--room-b, #fff));
+  border: 3px solid var(--room-accent, #db2777); color: var(--ink);
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  box-shadow: 0 10px 22px rgba(131,24,67,.16);
+}
+.room-door:hover { filter: brightness(1.04); }
+.room-door .door-icon { font-size: 2.2rem; }
+.room-door h4 { margin: 0; font-size: 1.2rem; }
+.room-door .muted { font-size: .88rem; }
+.room-door .door-residents { display: flex; justify-content: center; min-height: 52px; align-items: flex-end; }
+.room-door .door-residents svg { width: 42px; height: auto; display: block; margin: 0 -6px; }
+.room-door .pill { background: #fff; color: var(--room-accent, #9d174d); border: 1.5px solid var(--room-accent, #db2777); }
+.room-door .door-enter { font-weight: 900; color: var(--room-accent, #9d174d); }
+
+/* Inside one room: wallpaper, windows, furniture, rug, residents */
+.castle-interior {
+  position: relative; overflow: hidden; border-radius: 20px; margin-top: 14px;
+  border: 3px solid var(--room-accent, #db2777); padding: 12px 14px 0;
+  background:
+    radial-gradient(ellipse 65% 30% at 50% 0%, rgba(255,249,195,.75), transparent 70%),
+    linear-gradient(180deg, var(--room-a, #fce7f3), var(--room-b, #fff) 72%);
+  box-shadow: inset 0 0 46px rgba(255,255,255,.55);
+  animation: room-enter .5s ease-out;
+}
+@keyframes room-enter { from { opacity: 0; transform: scale(.985); } to { opacity: 1; transform: scale(1); } }
+.room-ceiling { text-align: center; font-size: 1.9rem; line-height: 1.15; }
+.room-title { text-align: center; margin: 2px 0 0; font-size: 1.45rem; }
+.room-subtitle { text-align: center; margin: 2px 0 8px; font-weight: 700; color: var(--muted); }
+.room-windows { display: flex; justify-content: space-between; gap: 10px; }
+.room-arch-window {
+  width: 86px; height: 112px; flex: none; overflow: hidden; text-align: center;
+  background: linear-gradient(180deg, #bae6fd, #fef9c3);
+  border: 3px solid #fff; outline: 2px solid var(--room-accent, #db2777);
+  border-radius: 999px 999px 12px 12px; font-size: 1.9rem; padding-top: 16px;
+}
+.room-decor { flex: 1; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 1.8rem; flex-wrap: wrap; }
+.room-furniture {
+  display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 10px;
+}
+.furniture-item {
+  background: rgba(255,255,255,.82); border: 2px solid var(--room-accent, #db2777);
+  border-radius: 14px; padding: 6px 12px; font-weight: 800; font-size: .95rem;
+}
+.room-residents {
+  display: flex; justify-content: center; align-items: flex-end; flex-wrap: wrap;
+  gap: 4px 10px; margin-top: 8px; position: relative; z-index: 1;
+}
+.scene-resident {
+  background: none; border: none; padding: 0 2px; text-align: center; min-height: 0;
+  display: flex; flex-direction: column; align-items: center;
+}
+.scene-resident svg { width: clamp(104px, 24vw, 156px); height: auto; display: block; }
+.scene-resident .name-plate {
+  background: #fff; border: 2px solid var(--room-accent, #db2777); color: var(--ink);
+  border-radius: 999px; padding: 2px 12px; font-weight: 900; font-size: .92rem; margin-top: -8px;
+}
+.scene-resident.locked svg { filter: grayscale(.8) opacity(.45); }
+.scene-resident.locked .name-plate { border-style: dashed; color: var(--muted); }
+.scene-resident.greeting .pr-arm { animation: pr-wave .55s ease-in-out 3; }
+.scene-resident.greeting .pr-bob { animation: pr-hop .55s ease-in-out 2; }
+.room-rug {
+  height: 42px; margin: 6px -14px 0;
+  background:
+    radial-gradient(ellipse 62% 90% at 50% 50%, rgba(255,255,255,.5), transparent 70%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.22) 0 26px, transparent 26px 52px),
+    linear-gradient(180deg, var(--room-accent, #db2777), rgba(0,0,0,.22));
+  border-top: 3px solid rgba(255,255,255,.65); opacity: .9;
+}
+.room-empty-note { text-align: center; font-weight: 800; margin: 8px 0 0; }
+.room-cards-head { margin: 18px 0 0; font-size: 1.2rem; }
+.castle-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
 /* ---- New games: tangram, crowd search, stroke order, rotation ---- */
 .tangram-board { max-width: 560px; margin: 0 auto; background: #f8fafc; border: 2px solid var(--line); border-radius: 12px; }
 .tangram-board svg { display: block; width: 100%; height: auto; }
@@ -1565,6 +1834,45 @@ const CASTLE_RESIDENTS = [
   { id: "star-twins", group: "friends", kind: "friend", species: "twins", name: "星星雙子", en: "Star Twins", price: 60, c1: "#93c5fd", c2: "#f9a8d4", desc: "藍頭髮同粉紅頭髮嘅雙子，住喺星星上面。", line: "⭐ 星星雙子：我哋由星星嚟探你！" },
 ];
 const CASTLE_RESIDENT = (id) => CASTLE_RESIDENTS.find((r) => r.id === id) || null;
+
+/** Castle rooms: every resident lives in one themed room inside the
+ *  castle. Children enter through the castle door, cross the hall and
+ *  open a room door; bought residents stand inside their room. */
+const CASTLE_ROOMS = [
+  { id: "ice-tower", name: "冰雪塔樓房", icon: "❄️", desc: "冰雪公主同陽光公主嘅塔樓房，窗外落住雪花。",
+    a: "#dbeafe", b: "#eff6ff", accent: "#0284c7", decor: ["❄️", "⛄", "🌨️"],
+    furniture: [["🛏️", "冰雪大床"], ["🪞", "雪花鏡"], ["☃️", "小雪人"]],
+    residents: ["ice-princess", "sunshine-princess"] },
+  { id: "ballroom", name: "星光舞會廳", icon: "✨", desc: "有鋼琴同水晶燈，公主們喺度跳舞唱歌。",
+    a: "#fce7f3", b: "#fdf2f8", accent: "#db2777", decor: ["✨", "🎵", "🌹"],
+    furniture: [["🎹", "大鋼琴"], ["💃", "舞池"], ["🕯️", "燭台"]],
+    residents: ["apple-princess", "starlight-princess", "rose-princess", "story-princess"] },
+  { id: "ocean-room", name: "海洋航海房", icon: "🐚", desc: "圓窗望住大海，貝殼床同魚缸陪住佢哋。",
+    a: "#cffafe", b: "#ecfeff", accent: "#0891b2", decor: ["🐚", "🪸", "🐠"],
+    furniture: [["🛏️", "貝殼床"], ["🪑", "珊瑚椅"], ["🐠", "魚缸"]],
+    residents: ["ocean-princess", "sailing-princess"] },
+  { id: "garden-room", name: "勇氣花園房", icon: "🌿", desc: "大樹同花花入咗房，勇敢嘅公主喺度練習。",
+    a: "#dcfce7", b: "#f0fdf4", accent: "#16a34a", decor: ["🌿", "🌸", "🦋"],
+    furniture: [["🏹", "練習靶"], ["🌳", "大樹"], ["🪑", "花園椅"]],
+    residents: ["forest-princess", "courage-princess", "archery-princess", "guardian-princess"] },
+  { id: "dream-room", name: "夢想臥室", icon: "🌙", desc: "月亮燈同天燈，瞓喺雲朵床上面發夢。",
+    a: "#ede9fe", b: "#f5f3ff", accent: "#7c3aed", decor: ["🌙", "⭐", "🏮"],
+    furniture: [["🛏️", "雲朵床"], ["📚", "故事書櫃"], ["🪞", "梳妝鏡"]],
+    residents: ["desert-princess", "lotus-princess", "lantern-princess"] },
+  { id: "bunny-room", name: "貓咪兔兔房", icon: "🎀", desc: "粉紅梳化同蛋糕枱，可愛朋友嘅茶會房。",
+    a: "#fdf2f8", b: "#fff1f2", accent: "#ec4899", decor: ["🎀", "🌸", "🍰"],
+    furniture: [["🛋️", "粉紅梳化"], ["🍰", "蛋糕枱"], ["🧸", "毛公仔"]],
+    residents: ["cat-friend", "pink-bunny", "starry-bunny", "cloud-puppy"] },
+  { id: "star-room", name: "星星遊戲房", icon: "⭐", desc: "玩具箱、畫畫枱同小滑梯，玩到唔捨得走。",
+    a: "#fef9c3", b: "#fffbeb", accent: "#d97706", decor: ["⭐", "🌈", "🎈"],
+    furniture: [["🧸", "玩具箱"], ["🎨", "畫畫枱"], ["🛝", "小滑梯"]],
+    residents: ["caramel-puppy", "frog-friend", "penguin-friend", "star-twins"] },
+];
+const CASTLE_ROOM = (id) => CASTLE_ROOMS.find((r) => r.id === id) || null;
+/** Which room a resident lives in (for speech and buy messages). */
+const CASTLE_ROOM_OF = (residentId) =>
+  CASTLE_ROOMS.find((r) => r.residents.includes(residentId)) || null;
+
 
 function bowSVG(x, y, s, colour) {
   return `<g transform="translate(${x} ${y}) scale(${s})">
@@ -6312,7 +6620,7 @@ function renderRewards(content, app) {
         ${st.rewardWorld === "garage" ? `<span class="world-chosen">⭐ 我揀咗呢個</span>` : ""}
         <div class="world-preview">${carSVG(GARAGE_CAR("car-red-supercar"))}</div>
         <h3>🏎️ 夢想車庫</h3>
-        <p>5 層樓高級展示車庫：香港的士、小巴、單/雙層巴士、豪華房車、黃色超跑、紅色超跑，仲有 F1 賽車！</p>
+        <p>5 層樓高級展示車庫，搭電梯逐層去睇車：香港的士、小巴、單/雙層巴士、豪華房車、黃色超跑、紅色超跑，仲有 F1 賽車！</p>
         <div class="world-progress">🚗 已收藏 ${garageOwned} / ${GARAGE_CARS.length} 架車
           <div class="progress" role="progressbar" aria-valuenow="${garagePct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${garagePct}%"></span></div>
         </div>
@@ -6322,7 +6630,7 @@ function renderRewards(content, app) {
         ${st.rewardWorld === "castle" ? `<span class="world-chosen">⭐ 我揀咗呢個</span>` : ""}
         <div class="world-preview">${princessSVG(CASTLE_RESIDENT("ice-princess"))}</div>
         <h3>🏰 夢幻城堡</h3>
-        <p>邀請冰雪公主、陽光公主、全部夢幻公主同可愛朋友入住城堡，每一位都會郁、會揮手同你打招呼！</p>
+        <p>推開城堡大門，行入唔同房間探公主同可愛朋友！邀請佢哋入住，佢哋就會住喺房間入面同你揮手打招呼！</p>
         <div class="world-progress">👑 已有 ${castleOwned} / ${CASTLE_RESIDENTS.length} 位朋友入住
           <div class="progress" role="progressbar" aria-valuenow="${castlePct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${castlePct}%"></span></div>
         </div>
@@ -6525,10 +6833,14 @@ function renderShop(content, app) {
 // OT Play — the two reward worlds. Children earn coins by completing
 // daily trainings (10 first time, 5 repeat, +20 weekly bonus) and
 // spend them here: cars for the 5-storey dream garage, or residents
-// for the dream castle. Tapping an owned car honks / rings / sirens
-// and it drives a little; tapping a castle resident makes her hop,
-// wave faster and say her line. Buying asks first (no refunds), and
-// never deducts when coins are short.
+// for the dream castle. The garage is a dark, spotlit luxury showroom
+// (metallic walls, light strips, glass cabinets, model-car wall, grey
+// tiles) with a working lift between its 5 floors. The castle can be
+// entered: door -> hall -> 7 themed rooms, and bought residents live
+// inside their room. Tapping an owned car honks / rings / sirens and
+// it drives a little; tapping a castle resident makes her hop, wave
+// faster and say her line. Buying asks first (no refunds), and never
+// deducts when coins are short.
 function rewardWorldHeader(st, world) {
   const garageOwned = (st.garage || []).length;
   const castleOwned = (st.castle || []).length;
@@ -6553,53 +6865,94 @@ function renderGarage(content, app) {
     return;
   }
   chooseRewardWorld(curCode(), "garage");
-  let speech = "🏎️ 歡迎嚟到夢想車庫！完成訓練賺金幣，買你鍾意嘅車，儲齊 5 層樓 15 架車！撳吓你買咗嘅車，佢會響咹俾你聽！";
+  let speech = "🏎️ 歡迎嚟到夢想車庫！呢度係 1 樓。撳電梯掣搭電梯去每一層睇車，完成訓練賺金幣買車，儲齊 5 層樓 15 架車！";
   let justBought = "";
+  let currentFloor = 1;
+  let riding = false;
+  let arriving = false; // render with lift doors closed, then open them
+  const reducedMotion = () =>
+    typeof window !== "undefined" && window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const floorInfo = (f) => GARAGE_FLOORS.find((x) => x.floor === f);
+  const ownedOnFloor = (f) =>
+    (st.garage || []).filter((id) => { const c = GARAGE_CAR(id); return c && c.floor === f; }).length;
 
   function draw() {
     const coins = st.coins || 0;
     const owned = st.garage || [];
     const pct = Math.round((owned.length / GARAGE_CARS.length) * 100);
     const next = GARAGE_CARS.filter((c) => !owned.includes(c.id)).sort((a, b) => a.price - b.price)[0];
+    const info = floorInfo(currentFloor);
+    const floorCars = GARAGE_CARS.filter((c) => c.floor === currentFloor)
+      .slice().sort((a, b) => a.price - b.price);
     content.innerHTML = `<div class="panel garage-hero">
       <div class="row"><div>
         <span class="badge">🏎️ 獎勵世界 · 車庫</span>
         <h2 class="h-tight">夢想車庫</h2>
-        <p class="muted">5 層樓高級展示車庫！完成每日訓練得金幣（第一次 10 個、再玩 5 個、完成本週全部任務加 20 個），用金幣買車收藏。</p>
+        <p class="muted">5 層樓高級展示車庫，深色金屬牆、長條燈帶、玻璃展示櫃，架架車都喺聚光燈下面！搭電梯去每一層，完成每日訓練得金幣（第一次 10 個、再玩 5 個、完成本週全部任務加 20 個），用金幣買車收藏。</p>
       </div>
       <div class="coin-balance"><span class="coin-big">🪙</span><span>${coins}</span><span class="muted">金幣</span></div></div>
       <p class="world-progress">🚗 已收藏 ${owned.length} / ${GARAGE_CARS.length} 架車（${pct}%）
-        ${next ? `· 下一架目標：「${esc(next.name)}」${next.price} 金幣${coins >= next.price ? "，夠金幣買喇！" : `，再儲 ${next.price - coins} 個金幣就買到！`}` : "· 🎉 你儲齊全部車喇，係車庫之王！"}</p>
+        ${next ? `· 下一架目標：「${esc(next.name)}」喺 ${next.floor} 樓，${next.price} 金幣${coins >= next.price ? "，夠金幣買喇，搭電梯去啦！" : `，再儲 ${next.price - coins} 個金幣就買到！`}` : "· 🎉 你儲齊全部車喇，係車庫之王！"}</p>
       <div class="progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct}%;background:linear-gradient(90deg,#f59e0b,#facc15)"></span></div>
       ${rewardWorldHeader(st, "garage")}
       <div class="world-speech" id="garageSpeech" role="status">${esc(speech)}</div>
-      <div class="row left" style="margin-top:10px">
-        ${GARAGE_FLOORS.map((f) => `<button class="chip" type="button" data-floor-jump="${f.floor}">${f.icon} ${f.floor}F ${esc(f.name)}</button>`).join("")}
-      </div>
     </div>
     <div class="garage-building">
-      <div class="garage-roof">🏎️ 夢想車庫 DREAM GARAGE 🏎️<small>5 STOREYS · 15 CARS</small></div>
-      ${GARAGE_FLOORS.map((f) => `
-      <section class="garage-floor" id="garageFloor${f.floor}">
-        <div class="garage-floor-head"><span class="floor-no">${f.floor}F</span> ${f.icon} ${esc(f.name)} <small>${esc(f.desc)}</small></div>
-        <div class="garage-bays">
-        ${GARAGE_CARS.filter((c) => c.floor === f.floor).map((car) => {
-          const isOwned = owned.includes(car.id);
-          const afford = coins >= car.price;
-          return `<div class="car-bay${isOwned ? " owned" : ""}${justBought === car.id ? " just-bought" : ""}" data-bay="${car.id}">
-            ${isOwned ? `<span class="owned-tag">⭐ 我的車</span>` : `<span class="lock-tag">🔒 🪙 ${car.price}</span>`}
-            <button class="car-stage" type="button" data-car="${car.id}" aria-label="${esc(car.name)}${isOwned ? "，撳吓響咹" : `，未買，要 ${car.price} 金幣`}">${carSVG(car)}</button>
-            <h3>${esc(car.name)} <small>${esc(car.en)}</small></h3>
-            <div class="muted">${esc(car.desc)}</div>
-            ${isOwned
-              ? `<span class="pill">✅ 已收藏喺 ${car.floor} 樓</span>
-                 <button class="btn secondary block" type="button" data-play-car="${car.id}">🔊 撳吓響咹</button>`
-              : `<span class="pill">🪙 ${car.price} 金幣</span>
-                 <button class="btn block" type="button" data-buy-car="${car.id}">${afford ? `買呢架車（🪙 ${car.price}）` : `金幣唔夠（要 🪙 ${car.price}）`}</button>`}
-          </div>`;
-        }).join("")}
-        </div>
-      </section>`).join("")}
+      <div class="garage-roof">夢想車庫 DREAM GARAGE<small>5 STOREYS · 15 CARS · 搭電梯逐層睇</small></div>
+      <div class="garage-layout">
+        <aside class="elevator" aria-label="車庫電梯">
+          <div class="elevator-sign">🛗 電 梯</div>
+          <div class="elevator-display" aria-live="polite"><span class="elev-arrow" id="elevArrow">●</span> <strong id="elevFloor">${currentFloor}F</strong></div>
+          <div class="elevator-shaft" aria-hidden="true">
+            ${[5, 4, 3, 2, 1].map((f) => `<div class="shaft-stop${f === currentFloor ? " here" : ""}" data-shaft="${f}">${f}F</div>`).join("")}
+            <div class="elevator-cabin" id="elevCabin" style="--cabin-pos:${5 - currentFloor}"></div>
+          </div>
+          <div class="elevator-buttons" role="group" aria-label="揀樓層">
+            ${[5, 4, 3, 2, 1].map((f) => {
+              const fi = floorInfo(f);
+              return `<button class="elevator-btn${f === currentFloor ? " current" : ""}" type="button" data-elevator="${f}"
+                aria-label="搭電梯去 ${f} 樓 ${esc(fi.name)}，已經買咗 ${ownedOnFloor(f)} 架車"${f === currentFloor ? ' aria-current="true"' : ""}>
+                <span class="elevator-btn-no">${f}F</span>
+                <span class="elevator-btn-name">${fi.icon} ${esc(fi.name)}</span>
+                <span class="elevator-btn-count">🚗 ${ownedOnFloor(f)}/3</span>
+              </button>`;
+            }).join("")}
+          </div>
+          <p class="elevator-hint">撳樓層掣，搭電梯去睇車啦！</p>
+        </aside>
+        <section class="showroom" id="showroom" aria-label="${currentFloor} 樓 ${esc(info.name)} 展示廳">
+          <div class="showroom-ceiling" aria-hidden="true"><span class="light-strip"></span><span class="light-strip second"></span></div>
+          <div class="garage-floor-head"><span class="floor-no">${currentFloor}F</span> ${info.icon} ${esc(info.name)} <small>${esc(info.desc)}</small></div>
+          <div class="showroom-wall" aria-hidden="true">
+            <div class="glass-cabinet">🏆🚗🏎️<small>玻璃展示櫃</small></div>
+            <div class="model-wall"><span class="model-cars">🚗🚙🏎️🚕🚐🚗<br>🏎️🚗🚙🚕🏎️🚗</span><small>模型車展示牆</small></div>
+            <div class="lounge-corner">🛋️<small>休閒椅</small></div>
+          </div>
+          <div class="garage-bays">
+          ${floorCars.map((car) => {
+            const isOwned = owned.includes(car.id);
+            const afford = coins >= car.price;
+            return `<div class="car-bay${isOwned ? " owned" : ""}${justBought === car.id ? " just-bought" : ""}" data-bay="${car.id}">
+              ${isOwned ? `<span class="owned-tag">⭐ 我的車</span>` : `<span class="lock-tag">🔒 🪙 ${car.price}</span>`}
+              <button class="car-stage" type="button" data-car="${car.id}" aria-label="${esc(car.name)}${isOwned ? "，撳吓響咹" : `，未買，要 ${car.price} 金幣`}">${carSVG(car)}</button>
+              <h3>${esc(car.name)} <small>${esc(car.en)}</small></h3>
+              <div class="muted">${esc(car.desc)}</div>
+              ${isOwned
+                ? `<span class="pill">✅ 已收藏喺 ${car.floor} 樓展示廳</span>
+                   <button class="btn secondary block" type="button" data-play-car="${car.id}">🔊 撳吓響咹</button>`
+                : `<span class="pill">🪙 ${car.price} 金幣</span>
+                   <button class="btn block" type="button" data-buy-car="${car.id}">${afford ? `買呢架車（🪙 ${car.price}）` : `金幣唔夠（要 🪙 ${car.price}）`}</button>`}
+            </div>`;
+          }).join("")}
+          </div>
+          <div class="showroom-floor" aria-hidden="true"></div>
+          <div class="elevator-doors${arriving ? " closed" : ""}" id="elevDoors" aria-hidden="true">
+            <div class="door left"></div><div class="door right"></div>
+            <div class="door-sign" id="doorSign">🛗 ${currentFloor}F ${esc(info.name)}</div>
+          </div>
+        </section>
+      </div>
     </div>
     <div class="row center-row" style="margin-top:14px">
       <button class="btn" type="button" data-world="child">🎮 去做訓練賺金幣</button>
@@ -6610,6 +6963,62 @@ function renderGarage(content, app) {
     bindWorldHeader(content, app);
     const speechEl = content.querySelector("#garageSpeech");
     const say = (text) => { speech = text; if (speechEl) speechEl.textContent = text; };
+
+    // Ride the lift: doors close, the cabin passes each floor on the
+    // display, then the doors open on the new showroom floor.
+    const rideTo = (target) => {
+      if (riding) return;
+      if (target === currentFloor) {
+        audio.bell();
+        say(`🛗 叮！你已經喺 ${target} 樓「${floorInfo(target).name}」喇。撳其他樓層掣去第二層睇車啦！`);
+        return;
+      }
+      const step = target > currentFloor ? 1 : -1;
+      const stops = [];
+      for (let f = currentFloor + step; step > 0 ? f <= target : f >= target; f += step) stops.push(f);
+      const arrive = () => {
+        currentFloor = target;
+        arriving = !reducedMotion();
+        const fi = floorInfo(target);
+        speech = `🛗 叮！到咗 ${target} 樓「${fi.name}」喇！${fi.desc} 呢層你已經買咗 ${ownedOnFloor(target)} 架車。`;
+        draw();
+        const doors = content.querySelector("#elevDoors");
+        const showroom = content.querySelector("#showroom");
+        if (showroom) showroom.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "nearest" });
+        audio.bell();
+        if (doors && arriving) {
+          setTimeout(() => { doors.classList.remove("closed"); arriving = false; }, 180);
+        } else {
+          arriving = false;
+        }
+        riding = false;
+      };
+      if (reducedMotion()) { arrive(); return; }
+      riding = true;
+      audio.click();
+      say(`🛗 電梯門閂埋喇，我哋${step > 0 ? "上" : "落"}去 ${target} 樓「${floorInfo(target).name}」……`);
+      const doors = content.querySelector("#elevDoors");
+      const sign = content.querySelector("#doorSign");
+      const arrow = content.querySelector("#elevArrow");
+      const floorEl = content.querySelector("#elevFloor");
+      const cabin = content.querySelector("#elevCabin");
+      if (sign) sign.textContent = `🛗 ${step > 0 ? "⬆️ 上" : "⬇️ 落"}去 ${target}F`;
+      if (arrow) arrow.textContent = step > 0 ? "▲" : "▼";
+      if (doors) doors.classList.add("closed");
+      stops.forEach((f, i) => {
+        setTimeout(() => {
+          if (floorEl) floorEl.textContent = `${f}F`;
+          if (cabin) cabin.style.setProperty("--cabin-pos", String(5 - f));
+          content.querySelectorAll("[data-shaft]").forEach((el) =>
+            el.classList.toggle("here", Number(el.dataset.shaft) === f));
+          audio.click();
+        }, 620 + i * 480);
+      });
+      setTimeout(arrive, 620 + stops.length * 480 + 260);
+    };
+    content.querySelectorAll("[data-elevator]").forEach((b) =>
+      b.addEventListener("click", () => rideTo(Number(b.dataset.elevator))));
+
     const playCar = (car, stage) => {
       if (["bus1", "bus2", "tram"].includes(car.kind)) audio.bell();
       else if (["police", "fire", "ambulance"].includes(car.kind)) audio.siren();
@@ -6622,12 +7031,6 @@ function renderGarage(content, app) {
         setTimeout(() => stage.classList.remove("driving"), 1200);
       }
     };
-    content.querySelectorAll("[data-floor-jump]").forEach((b) =>
-      b.addEventListener("click", () => {
-        audio.click();
-        const el = content.querySelector(`#garageFloor${b.dataset.floorJump}`);
-        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-      }));
     content.querySelectorAll("[data-car]").forEach((b) =>
       b.addEventListener("click", () => {
         const car = GARAGE_CAR(b.dataset.car);
@@ -6658,7 +7061,7 @@ function renderGarage(content, app) {
         const res = buyReward(curCode(), "garage", car.id);
         if (res.ok) {
           justBought = car.id;
-          speech = `🎉 買到「${car.name}」喇！佢已經泊咗喺車庫 ${car.floor} 樓。${car.line}`;
+          speech = `🎉 買到「${car.name}」喇！佢已經泊咗喺車庫 ${car.floor} 樓展示廳嘅聚光燈下面。${car.line}`;
           audio.coin();
           setTimeout(() => audio.honk(), 350);
           notify(`🎉 買到「${car.name}」喇！`);
@@ -6674,6 +7077,7 @@ function renderGarage(content, app) {
   draw();
 }
 
+
 function renderCastle(content, app) {
   const st = ensureStudent(curStudent());
   if (!st) {
@@ -6681,59 +7085,156 @@ function renderCastle(content, app) {
     return;
   }
   chooseRewardWorld(curCode(), "castle");
-  let speech = "🏰 歡迎嚟到夢幻城堡！完成訓練賺金幣，邀請原創公主同可愛朋友入住。撳吓已經入住嘅朋友，佢會同你打招呼！";
+  let speech = "🏰 歡迎嚟到夢幻城堡！撳城堡大門行入去，城堡入面有唔同房間，你邀請咗嘅公主同朋友會住喺房間入面等你探佢哋！";
   let justBought = "";
+  let place = "outside"; // "outside" | "hall" | a CASTLE_ROOMS id
+
+  function roomStyle(room) {
+    return `--room-a:${room.a};--room-b:${room.b};--room-accent:${room.accent}`;
+  }
+  function roomResidents(room) {
+    return room.residents.map((id) => CASTLE_RESIDENT(id)).filter(Boolean);
+  }
+  function ownedInRoom(room, owned) {
+    return roomResidents(room).filter((r) => owned.includes(r.id));
+  }
+
+  function exteriorHTML(owned) {
+    const peek = CASTLE_RESIDENTS.filter((r) => owned.includes(r.id)).slice(0, 6);
+    return `<div class="castle-building">
+      <div class="castle-towers" aria-hidden="true">
+        <div class="castle-tower"><div class="castle-flag">🚩</div><div class="roof"></div><div class="tower-body">❄️</div></div>
+        <div class="castle-tower main"><div class="castle-flag">👑</div><div class="roof"></div><div class="tower-body">🏰</div></div>
+        <div class="castle-tower"><div class="castle-flag">🎀</div><div class="roof"></div><div class="tower-body">🌸</div></div>
+      </div>
+      <div class="castle-facade">
+        <div class="castle-windows" aria-hidden="true">
+          ${peek.length
+            ? peek.map((r) => `<div class="castle-window">${residentSVG(r)}</div>`).join("")
+            : `<div class="castle-window">✨</div><div class="castle-window">🪟</div><div class="castle-window">✨</div>`}
+        </div>
+        <p class="world-progress">${owned.length
+          ? `👑 已經有 ${owned.length} 位朋友住喺城堡入面，喺窗口望住你呀！入去探佢哋啦！`
+          : "👑 城堡入面有 7 間房等緊公主同朋友入住，入去揀房邀請佢哋啦！"}</p>
+        <button class="castle-door-btn" type="button" data-enter-castle="hall">🚪 入城堡大門
+          <small>行入大堂，揀一間房入去睇吓</small></button>
+        <div class="castle-path" aria-hidden="true">🌷🌸🌻🌸🌷</div>
+      </div>
+    </div>`;
+  }
+
+  function hallHTML(owned) {
+    return `<div class="castle-building">
+      <div class="castle-hall-head">
+        <div class="chandelier" aria-hidden="true">✨🕯️✨</div>
+        <h3>🏰 城堡大堂</h3>
+        <p class="muted">大堂有 7 道房門，撳一道門就可以入房。買咗嘅公主同朋友會住喺自己間房入面！</p>
+      </div>
+      <div class="room-doors">
+      ${CASTLE_ROOMS.map((room) => {
+        const here = ownedInRoom(room, owned);
+        const total = room.residents.length;
+        return `<button class="room-door" type="button" data-enter-room="${room.id}" style="${roomStyle(room)}"
+          aria-label="入${esc(room.name)}，已經有 ${here.length} 位朋友入住，呢間房可以住 ${total} 位">
+          <span class="door-icon" aria-hidden="true">${room.icon}</span>
+          <h4>${esc(room.name)}</h4>
+          <span class="muted">${esc(room.desc)}</span>
+          <span class="door-residents" aria-hidden="true">${here.length
+            ? here.map((r) => residentSVG(r)).join("")
+            : `<span class="muted">🚪 等你邀請朋友入嚟住</span>`}</span>
+          <span class="pill">👑 已入住 ${here.length} / ${total} 位</span>
+          <span class="door-enter">入房睇吓 ▶</span>
+        </button>`;
+      }).join("")}
+      </div>
+      <div class="castle-nav">
+        <button class="chip" type="button" data-enter-castle="outside">🏰 返去城堡門口</button>
+      </div>
+    </div>`;
+  }
+
+  function roomHTML(room, owned, coins) {
+    const residents = roomResidents(room);
+    const here = ownedInRoom(room, owned);
+    return `<div class="castle-interior" style="${roomStyle(room)}" id="castleRoomScene">
+        <div class="room-ceiling" aria-hidden="true">✨🕯️✨</div>
+        <h3 class="room-title">${room.icon} ${esc(room.name)}</h3>
+        <p class="room-subtitle">${esc(room.desc)}</p>
+        <div class="room-windows" aria-hidden="true">
+          <div class="room-arch-window">${room.decor[0]}</div>
+          <div class="room-decor">${room.decor.map((d) => `<span>${d}</span>`).join("")}</div>
+          <div class="room-arch-window">${room.decor[room.decor.length - 1]}</div>
+        </div>
+        <div class="room-furniture" aria-hidden="true">
+          ${room.furniture.map(([emoji, label]) => `<span class="furniture-item">${emoji} ${esc(label)}</span>`).join("")}
+        </div>
+        ${here.length
+          ? `<p class="room-empty-note">👑 ${here.map((r) => esc(r.name)).join("、")} 住喺呢間房，撳吓佢哋打招呼啦！</p>`
+          : `<p class="room-empty-note">呢間房仲未有朋友住，邀請下面嘅公主入嚟，佢就會住喺呢度！</p>`}
+        <div class="room-residents">
+        ${residents.map((r) => {
+          const isOwned = owned.includes(r.id);
+          return `<button class="scene-resident${isOwned ? "" : " locked"}" type="button" data-scene-resident="${r.id}"
+            aria-label="${esc(r.name)}${isOwned ? `，住喺${esc(room.name)}，撳吓打招呼` : `，未入住，要 ${r.price} 金幣邀請佢住入${esc(room.name)}`}">
+            ${residentSVG(r)}
+            <span class="name-plate">${isOwned ? `⭐ ${esc(r.name)}` : `🔒 ${esc(r.name)} · 🪙 ${r.price}`}</span>
+          </button>`;
+        }).join("")}
+        </div>
+        <div class="room-rug" aria-hidden="true"></div>
+      </div>
+      <div class="castle-nav">
+        <button class="chip" type="button" data-enter-castle="hall">🚪 返去城堡大堂</button>
+        ${CASTLE_ROOMS.filter((r) => r.id !== room.id).map((r) =>
+          `<button class="chip" type="button" data-enter-room="${r.id}">${r.icon} ${esc(r.name)}</button>`).join("")}
+      </div>
+      <h3 class="room-cards-head">${room.icon} ${esc(room.name)}嘅朋友</h3>
+      <div class="castle-rooms">
+      ${residents.map((r) => {
+        const isOwned = owned.includes(r.id);
+        const afford = coins >= r.price;
+        return `<div class="castle-room${isOwned ? " owned" : " locked"}${justBought === r.id ? " just-bought" : ""}" data-room-card="${r.id}">
+          ${isOwned ? `<span class="owned-tag">⭐ 已入住</span>` : `<span class="lock-tag">🔒 🪙 ${r.price}</span>`}
+          <button class="room-window" type="button" data-resident="${r.id}" aria-label="${esc(r.name)}${isOwned ? "，撳吓打招呼" : `，未入住，要 ${r.price} 金幣邀請`}">${residentSVG(r)}</button>
+          <div class="room-balcony" aria-hidden="true"></div>
+          <h3>${esc(r.name)}<small>${esc(r.en)}</small></h3>
+          <div class="muted">${esc(r.desc)}</div>
+          ${isOwned
+            ? `<span class="pill">🏰 住喺${esc(room.name)}</span>
+               <button class="btn secondary block" type="button" data-greet="${r.id}">👋 同佢打招呼</button>`
+            : `<span class="pill">🪙 ${r.price} 金幣</span>
+               <button class="btn block" type="button" data-buy-resident="${r.id}">${afford ? `邀請入住${esc(room.name)}（🪙 ${r.price}）` : `金幣唔夠（要 🪙 ${r.price}）`}</button>`}
+        </div>`;
+      }).join("")}
+      </div>`;
+  }
 
   function draw() {
     const coins = st.coins || 0;
     const owned = st.castle || [];
     const pct = Math.round((owned.length / CASTLE_RESIDENTS.length) * 100);
     const next = CASTLE_RESIDENTS.filter((r) => !owned.includes(r.id)).sort((a, b) => a.price - b.price)[0];
+    const nextRoom = next ? CASTLE_ROOM_OF(next.id) : null;
+    const room = place !== "outside" && place !== "hall" ? CASTLE_ROOM(place) : null;
     content.innerHTML = `<div class="panel castle-hero">
       <div class="row"><div>
         <span class="badge">🏰 獎勵世界 · 城堡</span>
         <h2 class="h-tight">夢幻城堡</h2>
-        <p class="muted">完成每日訓練得金幣（第一次 10 個、再玩 5 個、完成本週全部任務加 20 個），用金幣邀請冰雪公主、陽光公主、夢幻公主同可愛朋友入住城堡，每一位都會郁、會揮手！</p>
+        <p class="muted">推開城堡大門，行入大堂再入唔同房間！完成每日訓練得金幣（第一次 10 個、再玩 5 個、完成本週全部任務加 20 個），邀請冰雪公主、陽光公主、夢幻公主同可愛朋友入住，佢哋會住喺房間入面同你揮手！</p>
       </div>
       <div class="coin-balance"><span class="coin-big">🪙</span><span>${coins}</span><span class="muted">金幣</span></div></div>
       <p class="world-progress">👑 已有 ${owned.length} / ${CASTLE_RESIDENTS.length} 位朋友入住（${pct}%）
-        ${next ? `· 下一位目標：「${esc(next.name)}」${next.price} 金幣${coins >= next.price ? "，夠金幣邀請喇！" : `，再儲 ${next.price - coins} 個金幣就可以邀請佢！`}` : "· 🎉 城堡住滿晒朋友喇，好熱鬧！"}</p>
+        ${next ? `· 下一位目標：「${esc(next.name)}」住喺${nextRoom ? esc(nextRoom.name) : "城堡"}，${next.price} 金幣${coins >= next.price ? "，夠金幣邀請喇！" : `，再儲 ${next.price - coins} 個金幣就可以邀請佢！`}` : "· 🎉 城堡住滿晒朋友喇，好熱鬧！"}</p>
       <div class="progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct}%;background:linear-gradient(90deg,#f9a8d4,#facc15)"></span></div>
       ${rewardWorldHeader(st, "castle")}
       <div class="world-speech" id="castleSpeech" role="status">${esc(speech)}</div>
-      <div class="row left" style="margin-top:10px">
-        ${CASTLE_WINGS.map((w) => `<button class="chip" type="button" data-wing-jump="${w.id}">${w.icon} ${esc(w.name)}</button>`).join("")}
+      <div class="castle-nav">
+        <button class="chip${place === "outside" ? " active" : ""}" type="button" data-enter-castle="outside">🏰 城堡門口</button>
+        <button class="chip${place === "hall" ? " active" : ""}" type="button" data-enter-castle="hall">🚪 城堡大堂（7 間房）</button>
+        ${room ? `<button class="chip active" type="button" data-enter-room="${room.id}">${room.icon} ${esc(room.name)}</button>` : ""}
       </div>
     </div>
-    <div class="castle-building">
-      <div class="castle-towers" aria-hidden="true">
-        <div class="castle-tower"><div class="castle-flag">🚩</div><div class="roof"></div><div class="tower-body">❄️</div></div>
-        <div class="castle-tower main"><div class="castle-flag">👑</div><div class="roof"></div><div class="tower-body">🏰</div></div>
-        <div class="castle-tower"><div class="castle-flag">🎀</div><div class="roof"></div><div class="tower-body">🌸</div></div>
-      </div>
-      ${CASTLE_WINGS.map((w) => `
-      <section class="castle-wing" id="castleWing-${w.id}">
-        <div class="castle-wing-head">${w.icon} ${esc(w.name)} <small>${esc(w.desc)}</small></div>
-        <div class="castle-rooms">
-        ${CASTLE_RESIDENTS.filter((r) => r.group === w.id).map((r) => {
-          const isOwned = owned.includes(r.id);
-          const afford = coins >= r.price;
-          return `<div class="castle-room${isOwned ? " owned" : " locked"}${justBought === r.id ? " just-bought" : ""}" data-room="${r.id}">
-            ${isOwned ? `<span class="owned-tag">⭐ 已入住</span>` : `<span class="lock-tag">🔒 🪙 ${r.price}</span>`}
-            <button class="room-window" type="button" data-resident="${r.id}" aria-label="${esc(r.name)}${isOwned ? "，撳吓打招呼" : `，未入住，要 ${r.price} 金幣邀請`}">${residentSVG(r)}</button>
-            <div class="room-balcony" aria-hidden="true"></div>
-            <h3>${esc(r.name)}<small>${esc(r.en)}</small></h3>
-            <div class="muted">${esc(r.desc)}</div>
-            ${isOwned
-              ? `<span class="pill">🏰 住喺城堡入面</span>
-                 <button class="btn secondary block" type="button" data-greet="${r.id}">👋 同佢打招呼</button>`
-              : `<span class="pill">🪙 ${r.price} 金幣</span>
-                 <button class="btn block" type="button" data-buy-resident="${r.id}">${afford ? `邀請入住（🪙 ${r.price}）` : `金幣唔夠（要 🪙 ${r.price}）`}</button>`}
-          </div>`;
-        }).join("")}
-        </div>
-      </section>`).join("")}
-    </div>
+    ${place === "outside" ? exteriorHTML(owned) : place === "hall" ? hallHTML(owned) : roomHTML(room, owned, coins)}
     <div class="row center-row" style="margin-top:14px">
       <button class="btn" type="button" data-world="child">🎮 去做訓練賺金幣</button>
       <button class="btn secondary" type="button" data-world="garage">🏎️ 去夢想車庫睇吓</button>
@@ -6743,42 +7244,68 @@ function renderCastle(content, app) {
     bindWorldHeader(content, app);
     const speechEl = content.querySelector("#castleSpeech");
     const say = (text) => { speech = text; if (speechEl) speechEl.textContent = text; };
-    const greet = (r, win) => {
+
+    const goPlace = (nextPlace) => {
+      place = nextPlace;
+      const ownedNow = st.castle || [];
+      if (place === "outside") {
+        speech = "🏰 你返到城堡門口喇。撳大門就可以入返去探公主同朋友！";
+      } else if (place === "hall") {
+        speech = "🚪 入到城堡大堂喇！呢度有 7 道房門：冰雪塔樓房、星光舞會廳、海洋航海房、勇氣花園房、夢想臥室、貓咪兔兔房同星星遊戲房。撳一道門入房啦！";
+      } else {
+        const rm = CASTLE_ROOM(place);
+        const here = rm ? ownedInRoom(rm, ownedNow) : [];
+        speech = rm
+          ? `${rm.icon} 入到「${rm.name}」喇！${here.length
+              ? `${here.map((r) => r.name).join("、")} 住喺呢間房，撳吓佢哋打招呼啦！`
+              : "呢間房仲未有朋友住，邀請下面嘅公主入嚟，佢就會住喺呢度等你！"}`
+          : speech;
+      }
+      audio.click();
+      draw();
+      const scene = content.querySelector("#castleRoomScene") || content.querySelector(".castle-building");
+      if (scene) scene.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    };
+    content.querySelectorAll("[data-enter-castle]").forEach((b) =>
+      b.addEventListener("click", () => goPlace(b.dataset.enterCastle)));
+    content.querySelectorAll("[data-enter-room]").forEach((b) =>
+      b.addEventListener("click", () => goPlace(b.dataset.enterRoom)));
+
+    const greet = (r) => {
       audio.magic();
       say(r.line);
-      if (win) {
-        win.classList.remove("greeting");
-        void win.offsetWidth;
-        win.classList.add("greeting");
-        setTimeout(() => win.classList.remove("greeting"), 1800);
-      }
+      [`[data-scene-resident="${r.id}"]`, `[data-resident="${r.id}"]`].forEach((sel) => {
+        const el = content.querySelector(sel);
+        if (!el) return;
+        el.classList.remove("greeting");
+        void el.offsetWidth;
+        el.classList.add("greeting");
+        setTimeout(() => el.classList.remove("greeting"), 1800);
+      });
     };
-    content.querySelectorAll("[data-wing-jump]").forEach((b) =>
-      b.addEventListener("click", () => {
-        audio.click();
-        const el = content.querySelector(`#castleWing-${b.dataset.wingJump}`);
-        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-      }));
+    const tapResident = (r) => {
+      if (!r) return;
+      if ((st.castle || []).includes(r.id)) { greet(r); return; }
+      const rm = CASTLE_ROOM_OF(r.id);
+      audio.hint();
+      say(`🔒 「${r.name}」要 ${r.price} 金幣先可以邀請入住${rm ? `「${rm.name}」` : "城堡"}。你而家有 ${st.coins || 0} 金幣${(st.coins || 0) >= r.price ? "，夠喇！撳下面個掣邀請佢啦！" : `，再儲 ${r.price - (st.coins || 0)} 個就可以。去做訓練啦！`}`);
+      const card = content.querySelector(`[data-room-card="${r.id}"]`);
+      if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+    content.querySelectorAll("[data-scene-resident]").forEach((b) =>
+      b.addEventListener("click", () => tapResident(CASTLE_RESIDENT(b.dataset.sceneResident))));
     content.querySelectorAll("[data-resident]").forEach((b) =>
-      b.addEventListener("click", () => {
-        const r = CASTLE_RESIDENT(b.dataset.resident);
-        if (!r) return;
-        if ((st.castle || []).includes(r.id)) greet(r, b);
-        else {
-          audio.hint();
-          say(`🔒 「${r.name}」要 ${r.price} 金幣先可以邀請入住。你而家有 ${st.coins || 0} 金幣${(st.coins || 0) >= r.price ? "，夠喇！撳下面個掣邀請佢啦！" : `，再儲 ${r.price - (st.coins || 0)} 個就可以。去做訓練啦！`}`);
-        }
-      }));
+      b.addEventListener("click", () => tapResident(CASTLE_RESIDENT(b.dataset.resident))));
     content.querySelectorAll("[data-greet]").forEach((b) =>
       b.addEventListener("click", () => {
         const r = CASTLE_RESIDENT(b.dataset.greet);
-        const win = content.querySelector(`[data-resident="${b.dataset.greet}"]`);
-        if (r) greet(r, win);
+        if (r) greet(r);
       }));
     content.querySelectorAll("[data-buy-resident]").forEach((b) =>
       b.addEventListener("click", async () => {
         const r = CASTLE_RESIDENT(b.dataset.buyResident);
         if (!r) return;
+        const rm = CASTLE_ROOM_OF(r.id);
         if ((st.coins || 0) < r.price) {
           audio.wrong();
           say(`🪙 金幣唔夠邀請「${r.name}」呀，要 ${r.price} 個，你有 ${st.coins || 0} 個。再做多啲訓練賺金幣啦！`);
@@ -6789,13 +7316,14 @@ function renderCastle(content, app) {
         const res = buyReward(curCode(), "castle", r.id);
         if (res.ok) {
           justBought = r.id;
-          speech = `🎉 「${r.name}」搬入城堡喇！${r.line}`;
+          if (rm) place = rm.id;
+          speech = `🎉 「${r.name}」搬入城堡「${rm ? rm.name : ""}」喇，佢而家住喺房間入面等你！${r.line}`;
           audio.coin();
           setTimeout(() => audio.magic(), 350);
           notify(`🎉 「${r.name}」入住城堡喇！`);
           draw();
-          const room = content.querySelector(`[data-room="${r.id}"]`);
-          if (room) room.scrollIntoView({ behavior: "smooth", block: "center" });
+          const sceneResident = content.querySelector(`[data-scene-resident="${r.id}"]`);
+          if (sceneResident) sceneResident.scrollIntoView({ behavior: "smooth", block: "center" });
         } else {
           audio.wrong();
           notify(`❌ ${res.reason || "邀請唔到"}`);
@@ -7118,6 +7646,6 @@ render();
 </script>
 <style>@media (max-width:640px){.table{min-width:0!important;font-size:.9rem}.scroll-x{overflow-x:auto}}</style>
 <script src="config.js?v=1"></script>
-<script src="sync.js?v=3"></script>
+<script src="sync.js?v=4"></script>
 </body>
 </html>

@@ -2226,6 +2226,63 @@ h1,h2,h3{color:var(--org-heading)}
   .rig-part,.rig-lid,.avatar-scene *{animation:none !important}
 }
 
+/* ===== Princess avatar style + free-roaming room residents =====
+   Big-head princess avatars (large eyes, winged lashes, earrings,
+   puff sleeves, layered skirt, visible legs) that roam their room
+   like the main avatar: arms swing opposite, legs step alternately,
+   they turn around, wave and dance. */
+.pr-arm-l,.pr-arm-r,.pr-leg-l,.pr-leg-r,.pr-earring{transform-box:view-box}
+.pr-arm-l{animation:pr-idle-l 3s ease-in-out infinite}
+.pr-arm-r{animation:pr-idle-r 3s ease-in-out infinite}
+@keyframes pr-idle-l{0%,100%{transform:rotate(2.5deg)}50%{transform:rotate(-3.5deg)}}
+@keyframes pr-idle-r{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(3.5deg)}}
+.pr-earring{animation:pr-earring-sway 2.6s ease-in-out infinite}
+@keyframes pr-earring-sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.walking .pr-arm-l{animation:pr-swing .8s ease-in-out infinite}
+.walking .pr-arm-r{animation:pr-swing .8s ease-in-out -.4s infinite}
+.walking .pr-leg-l{animation:pr-step .8s ease-in-out infinite}
+.walking .pr-leg-r{animation:pr-step .8s ease-in-out -.4s infinite}
+@keyframes pr-swing{0%,100%{transform:rotate(18deg)}50%{transform:rotate(-18deg)}}
+@keyframes pr-step{0%,100%{transform:rotate(16deg)}25%{transform:rotate(0deg) translateY(-3px)}50%{transform:rotate(-16deg)}75%{transform:rotate(0deg) translateY(-3px)}}
+.walking .pr-bob{animation:pr-walk-bob .4s ease-in-out infinite}
+@keyframes pr-walk-bob{0%,100%{transform:translateY(0) rotate(-1.4deg)}50%{transform:translateY(-4px) rotate(1.4deg)}}
+.walking .pr-dress{animation:pr-sway .8s ease-in-out infinite}
+.roam-resident.greeting .pr-arm-r,.scene-resident.greeting .pr-arm-r,.room-window.greeting .pr-arm-r{animation:pr-wave-big .5s ease-in-out 4}
+@keyframes pr-wave-big{0%,100%{transform:rotate(-128deg)}50%{transform:rotate(-96deg)}}
+.roam-resident.greeting .pr-arm-l{animation:pr-wave-big-l .5s ease-in-out 4}
+@keyframes pr-wave-big-l{0%,100%{transform:rotate(24deg)}50%{transform:rotate(-14deg)}}
+.roam-resident.greeting .pr-bob{animation:pr-dance .55s ease-in-out 3}
+@keyframes pr-dance{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-13px) rotate(-5deg)}65%{transform:translateY(-4px) rotate(5deg)}}
+.roam-resident.greeting .pr-leg-l{animation:pr-step .55s ease-in-out 3}
+.roam-resident.greeting .pr-leg-r{animation:pr-step .55s ease-in-out -.27s 3}
+.room-roam{position:relative;height:348px;margin-top:2px;overflow:hidden;border-radius:0 0 14px 14px}
+.room-roam::before{content:"";position:absolute;left:2%;right:2%;bottom:26px;height:54px;border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(255,255,255,.55),rgba(255,255,255,0) 70%)}
+.roam-resident{position:absolute;left:0;bottom:16px;width:clamp(96px,23vw,140px);padding:0;border:none;
+  background:transparent;cursor:pointer;text-align:center;will-change:transform;
+  display:flex;flex-direction:column;align-items:center;-webkit-tap-highlight-color:transparent}
+.roam-resident svg{width:100%;height:auto;display:block;filter:drop-shadow(0 8px 7px rgba(120,40,80,.28))}
+.roam-flip{display:block;width:100%;transition:transform .3s ease}
+.roam-flip.facing-left{transform:scaleX(-1)}
+.roam-resident .name-plate{background:#fff;border:2px solid var(--room-accent,#db2777);color:var(--ink);
+  border-radius:999px;padding:2px 10px;font-weight:900;font-size:.88rem;margin-top:-6px;white-space:nowrap;position:relative;z-index:2}
+.roam-resident.locked{bottom:168px;width:clamp(76px,18vw,102px);z-index:0}
+.roam-resident.locked svg{filter:grayscale(1) brightness(.72) opacity(.5)}
+.roam-resident.locked .name-plate{border-style:dashed;color:var(--muted);font-size:.74rem;padding:2px 6px;white-space:normal;text-align:center;line-height:1.3;max-width:96px}
+.roam-resident.owned{z-index:2}
+.roam-resident:focus-visible{outline:3px solid var(--org);outline-offset:2px;border-radius:16px}
+@media (max-width:560px){.room-roam{height:318px}.roam-resident.locked{bottom:158px}}
+.hall-walker svg{width:56px;height:auto;display:block}
+.car-led{animation:car-led-pulse 1.8s ease-in-out infinite}
+@keyframes car-led-pulse{0%,100%{opacity:.75}50%{opacity:1}}
+.car-beam{opacity:0;transition:opacity .25s}
+.car-stage.driving .car-beam{opacity:.55}
+.car-stage.driving .car-led{animation-duration:.4s}
+@media (prefers-reduced-motion: reduce){
+  .pr-arm-l,.pr-arm-r,.pr-leg-l,.pr-leg-r,.pr-earring,.walking .pr-bob,
+  .roam-resident.greeting .pr-bob,.car-led{animation:none !important}
+}
+
 </style>
 </head>
 <body>
@@ -2825,8 +2882,8 @@ const GARAGE_FLOORS = [
 const GARAGE_CARS = [
   // 5F 冠軍殿堂
   { id: "car-f1", floor: 5, kind: "f1", name: "F1 賽車", en: "F1 Race Car", price: 250, body: "#2563eb", body2: "#dc2626", accent: "#facc15", desc: "全世界最快嘅賽車，係車庫嘅冠軍！", line: "🏎️ F1 賽車衝呀！你係冠軍車手！" },
-  { id: "car-red-supercar", floor: 5, kind: "supercar-red", name: "紅色超跑", en: "Red Supercar", price: 220, body: "#dc2626", body2: "#991b1b", accent: "#facc15", desc: "紅色超跑，跑起上嚟好似火焰咁快！", line: "🔥 紅色超跑出動！紅色閃電嚟喇！" },
-  { id: "car-yellow-supercar", floor: 5, kind: "supercar-yellow", name: "黃色超跑", en: "Yellow Supercar", price: 180, body: "#facc15", body2: "#eab308", accent: "#111827", desc: "黃色超跑，車門好似翅膀咁型！", line: "💛 黃色超跑展翅高飛！" },
+  { id: "car-red-supercar", floor: 5, kind: "supercar-red", name: "黑紅超跑", en: "Black & Red Supercar", price: 220, body: "#23242a", body2: "#b91c1c", accent: "#ef4444", desc: "黑紅超跑有大尾翼同 LED 車頭燈，型到爆！", line: "🔥 黑紅超跑出動！紅色閃電嚟喇！" },
+  { id: "car-yellow-supercar", floor: 5, kind: "supercar-yellow", name: "黃色超跑", en: "Yellow Supercar", price: 180, body: "#f5b301", body2: "#b45309", accent: "#111827", desc: "金黃色超跑閃閃發光，喺賽道上面飛馳！", line: "💛 黃色超跑展翅高飛！" },
   // 4F 豪華車款
   { id: "car-blue-sports", floor: 4, kind: "sports-blue", name: "天藍色跑車", en: "Sky-Blue Sports Car", price: 150, body: "#38bdf8", body2: "#0369a1", accent: "#f8fafc", desc: "天藍色跑車，圓圓車頭燈好可愛又好快。", line: "🩵 天藍色跑車出發，去兜風啦！" },
   { id: "car-luxury-sedan", floor: 4, kind: "sedan-luxury", name: "豪華房車", en: "Luxury Sedan", price: 120, body: "#1f2937", body2: "#030712", accent: "#e5e7eb", desc: "黑色豪華房車，坐上去好舒服。", line: "✨ 豪華房車開車喇，舒服又型！" },
@@ -2836,13 +2893,13 @@ const GARAGE_CARS = [
   { id: "car-police", floor: 3, kind: "police", name: "警車", en: "Police Car", price: 80, body: "#f8fafc", body2: "#2563eb", accent: "#dc2626", desc: "警車有紅藍閃燈，保護大家安全。", line: "🚓 警車巡邏，香港好安全！" },
   { id: "car-ambulance", floor: 3, kind: "ambulance", name: "救護車", en: "Ambulance", price: 80, body: "#ffffff", body2: "#fee2e2", accent: "#dc2626", desc: "救護車送唔舒服嘅人去醫院，好重要。", line: "🚑 救護車嚟喇，讓一讓路啦！" },
   // 2F 香港大車
-  { id: "car-bus2", floor: 2, kind: "bus2", name: "香港雙層巴士", en: "Double-Decker Bus", price: 70, body: "#f59e0b", body2: "#dc2626", accent: "#fff7ed", desc: "雙層巴士坐上層，睇到好遠嘅風景！", line: "🚌 雙層巴士開車，坐上層睇風景！" },
-  { id: "car-tram", floor: 2, kind: "tram", name: "叮叮電車", en: "Hong Kong Tram", price: 60, body: "#16a34a", body2: "#14532d", accent: "#fef9c3", desc: "綠色叮叮電車，慢慢行過港島街道。", line: "🚋 叮叮！電車開車喇！" },
+  { id: "car-bus2", floor: 2, kind: "bus2", name: "香港雙層巴士", en: "Double-Decker Bus", price: 70, body: "#c9a86a", body2: "#7c5a24", accent: "#3f3a30", desc: "金色雙層巴士模型，坐上層睇到好遠嘅風景！", line: "🚌 雙層巴士開車，坐上層睇風景！" },
+  { id: "car-tram", floor: 2, kind: "tram", name: "叮叮電車", en: "Hong Kong Tram", price: 60, body: "#16a34a", body2: "#14532d", accent: "#fef9c3", desc: "綠色車身、米白色上層，叮叮電車慢慢行過港島街道。", line: "🚋 叮叮！電車開車喇！" },
   { id: "car-bus1", floor: 2, kind: "bus1", name: "香港單層巴士", en: "Single-Decker Bus", price: 50, body: "#0d9488", body2: "#134e4a", accent: "#fef9c3", desc: "單層巴士載大家返學返工。", line: "🚍 單層巴士到站，上車啦！" },
   // 1F 香港街道
-  { id: "car-icecream", floor: 1, kind: "icecream", name: "雪糕車", en: "Ice Cream Van", price: 40, body: "#ffffff", body2: "#fce7f3", accent: "#db2777", desc: "雪糕車有大大個雪糕筒，聽到音樂就知佢嚟！", line: "🍦 雪糕車嚟喇，想食咩味？" },
-  { id: "car-minibus", floor: 1, kind: "minibus", name: "香港小巴", en: "Public Light Bus", price: 30, body: "#fef3c7", body2: "#16a34a", accent: "#dc2626", desc: "綠色小巴好靈活，穿梭香港大街小巷。", line: "🚐 小巴開車，有落唔該！" },
-  { id: "car-taxi", floor: 1, kind: "taxi", name: "香港紅色的士", en: "Hong Kong Taxi", price: 20, body: "#dc2626", body2: "#991b1b", accent: "#e5e7eb", desc: "紅色的士係香港嘅標誌，第一架車就買佢！", line: "🚕 的士到喇，去邊度呀？" },
+  { id: "car-icecream", floor: 1, kind: "icecream", name: "雪糕車", en: "Ice Cream Van", price: 40, body: "#ffffff", body2: "#fce7f3", accent: "#db2777", desc: "紅白藍雪糕車有大大個雪糕筒，聽到音樂就知佢嚟！", line: "🍦 雪糕車嚟喇，想食咩味？" },
+  { id: "car-minibus", floor: 1, kind: "minibus", name: "香港綠色小巴", en: "Green Public Light Bus", price: 30, body: "#fef3c7", body2: "#16a34a", accent: "#dc2626", desc: "綠色小巴好靈活，穿梭香港大街小巷。", line: "🚐 小巴開車，有落唔該！" },
+  { id: "car-taxi", floor: 1, kind: "taxi", name: "香港紅色的士", en: "Hong Kong Taxi", price: 20, body: "#dc2626", body2: "#991b1b", accent: "#e5e7eb", desc: "紅色車身、銀色車頂，係香港嘅標誌，第一架車就買佢！", line: "🚕 的士到喇，去邊度呀？" },
 ];
 const GARAGE_CAR = (id) => GARAGE_CARS.find((c) => c.id === id) || null;
 
@@ -2850,9 +2907,11 @@ const GARAGE_CAR = (id) => GARAGE_CARS.find((c) => c.id === id) || null;
 function wheelSVG(cx, cy, r, hub = "#e5e7eb") {
   const spokes = [0, 60, 120].map((a) =>
     `<line x1="${cx - r * 0.62}" y1="${cy}" x2="${cx + r * 0.62}" y2="${cy}" stroke="${hub}" stroke-width="${Math.max(3, r * 0.16)}" stroke-linecap="round" transform="rotate(${a} ${cx} ${cy})"/>`).join("");
-  return `<g class="wheel"><circle cx="${cx}" cy="${cy}" r="${r}" fill="#111827"/>
-    <circle cx="${cx}" cy="${cy}" r="${r * 0.72}" fill="none" stroke="#374151" stroke-width="${r * 0.14}"/>
-    ${spokes}<circle cx="${cx}" cy="${cy}" r="${r * 0.24}" fill="${hub}"/></g>`;
+  return `<g class="wheel"><circle cx="${cx}" cy="${cy}" r="${r}" fill="#101216"/>
+    <circle cx="${cx}" cy="${cy}" r="${r * 0.86}" fill="none" stroke="#2b2f36" stroke-width="${r * 0.16}"/>
+    <path d="M${cx - r * 0.72} ${cy - r * 0.5} A${r * 0.88} ${r * 0.88} 0 0 1 ${cx + r * 0.4} ${cy - r * 0.8}" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="${Math.max(2, r * 0.09)}" stroke-linecap="round"/>
+    <circle cx="${cx}" cy="${cy}" r="${r * 0.66}" fill="#1c1f24" stroke="#cfd6df" stroke-width="${Math.max(2.5, r * 0.13)}"/>
+    ${spokes}<circle cx="${cx}" cy="${cy}" r="${r * 0.24}" fill="${hub}" stroke="#8b939e" stroke-width="1.5"/></g>`;
 }
 function sparkleSVG(x, y, s, colour = "#fde047", delay = 0) {
   return `<path class="car-light" style="animation-delay:${delay}s" d="M${x} ${y - s} L${x + s * 0.28} ${y - s * 0.28} L${x + s} ${y} L${x + s * 0.28} ${y + s * 0.28} L${x} ${y + s} L${x - s * 0.28} ${y + s * 0.28} L${x - s} ${y} L${x - s * 0.28} ${y - s * 0.28} Z" fill="${colour}"/>`;
@@ -2869,8 +2928,11 @@ function carSVG(car) {
   const arch = (cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r + 5}" fill="#111827"/>`;
   const sedanWheels = arch(84, 148, 21) + arch(238, 148, 21) + wheelSVG(84, 148, 21) + wheelSVG(238, 148, 21);
   const tallWheels = arch(92, 150, 20) + arch(234, 150, 20) + wheelSVG(92, 150, 20) + wheelSVG(234, 150, 20);
-  const winRow = (y, n, x0, w, gap, h) => Array.from({ length: n }, (_, i) =>
-    `<rect x="${x0 + i * (w + gap)}" y="${y}" width="${w}" height="${h}" rx="6" fill="${glass}" stroke="rgba(15,23,42,.25)" stroke-width="2"/>`).join("");
+  const winRow = (y, n, x0, w, gap, h) => Array.from({ length: n }, (_, i) => {
+    const x = x0 + i * (w + gap);
+    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${glass}" stroke="rgba(15,23,42,.35)" stroke-width="2"/>
+      <polygon points="${x + 6},${y + h - 4} ${x + w * 0.45},${y + 3} ${x + w * 0.68},${y + 3} ${x + w * 0.3},${y + h - 4}" fill="rgba(255,255,255,.38)"/>`;
+  }).join("");
 
   if (["taxi", "police", "ev-white", "sedan-luxury"].includes(car.kind)) {
     const winFill = car.kind === "ev-white" ? darkGlass : glass;
@@ -2975,13 +3037,96 @@ function carSVG(car) {
          ${carText(214, 92, "雪糕", 21, "#db2777")}${carText(140, 142, "ICE CREAM", 14, "#ffffff")}`
       + winRow(62, 1, 196, 38, 0, 30);
   }
-  return `<svg viewBox="0 0 320 190" role="img" aria-label="${esc(car.name)}">
-    <ellipse cx="160" cy="172" rx="132" ry="10" fill="rgba(0,0,0,.38)"/>
-    <g class="car-bob">${body}${extra}
+  // Glossy model-car finish: metallic paint gradient, tinted glass,
+  // clipped highlight streaks, LED headlights, a big rear wing on the
+  // supercars, Hong Kong vehicle details, and a floor reflection like
+  // a die-cast model on a polished surface.
+  const gid = "cg-" + car.id, glid = "gl-" + car.id;
+  const paint = (str) => str.split(`fill="${b}"`).join(`fill="url(#${gid})"`)
+    .split(`fill="${glass}"`).join(`fill="url(#${glid})"`)
+    .split(`fill="${darkGlass}"`).join(`fill="url(#${glid})"`);
+  body = paint(body); extra = paint(extra);
+  let behind = "", detail = "";
+  if (["supercar-red", "supercar-yellow", "sports-blue"].includes(car.kind)) {
+    behind = `<polygon points="4,74 92,60 96,78 16,92" fill="#14151a"/>
+      <polygon points="4,74 92,60 94,67 8,81" fill="${ac}"/>
+      <rect x="34" y="82" width="10" height="34" fill="#14151a" transform="rotate(9 39 99)"/>
+      <rect x="66" y="76" width="10" height="30" fill="#14151a" transform="rotate(9 71 91)"/>`;
+  }
+  const ledRow = (x, y, n, dx, dy) => Array.from({ length: n }, (_, i) =>
+    `<circle class="car-led" style="animation-delay:${i * 0.18}s" cx="${x + i * dx}" cy="${y + i * dy}" r="3.4" fill="#e8fbff"/>`).join("");
+  if (["supercar-red", "supercar-yellow", "sports-blue"].includes(car.kind)) {
+    detail += `<path d="M262 108 L306 118 L292 132 L258 122 Z" fill="#101216"/>
+      ${ledRow(268, 114, 5, 7.5, 1.8)}
+      <polygon class="car-beam" points="306,116 320,108 320,140 298,130" fill="rgba(190,240,255,.8)"/>
+      <path d="M60 138 Q170 126 300 136" stroke="rgba(255,255,255,.5)" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+    if (car.kind === "supercar-red") detail += `<path d="M96 108 L150 84 L196 82 L150 108 Z" fill="#dc2626" opacity=".9"/>
+      <path d="M40 128 L120 118 L112 134 L46 142 Z" fill="#dc2626" opacity=".85"/>`;
+  } else if (["taxi", "police", "ev-white", "sedan-luxury"].includes(car.kind)) {
+    detail += ledRow(284, 112, 3, 7, 1) +
+      `<polygon class="car-beam" points="304,110 320,104 320,132 300,124" fill="rgba(190,240,255,.8)"/>
+       <path d="M44 132 Q170 122 296 130" stroke="rgba(255,255,255,.45)" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+    if (car.kind === "taxi") detail += `<path d="M116 70 Q128 56 150 54 L190 54 Q212 54 228 72 L218 74 Q206 62 188 62 L152 62 Q134 62 126 74 Z" fill="#d7dde6"/>
+      <path d="M118 94 L118 142 M206 94 L206 142" stroke="rgba(0,0,0,.3)" stroke-width="2.5"/>
+      ${Array.from({ length: 9 }, (_, i) => `<rect x="${52 + i * 24}" y="136" width="12" height="7" fill="${i % 2 ? "#111827" : "#f8fafc"}"/>`).join("")}`;
+  } else if (car.kind === "bus2") {
+    detail += `<rect x="34" y="32" width="252" height="86" fill="rgba(20,18,14,.20)"/>
+      <rect x="34" y="118" width="252" height="7" fill="#3f3a30"/>
+      <rect x="242" y="86" width="38" height="66" rx="5" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="2.5"/>
+      <circle cx="272" cy="140" r="7" fill="#fef9c3" stroke="#8b939e" stroke-width="2"/>${ledRow(262, 140, 2, 9, 0)}`;
+  } else if (car.kind === "bus1") {
+    detail += `<rect x="34" y="96" width="252" height="8" fill="rgba(255,255,255,.75)"/>
+      <rect x="242" y="86" width="38" height="66" rx="5" fill="none" stroke="rgba(0,0,0,.3)" stroke-width="2.5"/>
+      <circle cx="272" cy="140" r="7" fill="#fef9c3" stroke="#8b939e" stroke-width="2"/>`;
+  } else if (car.kind === "tram") {
+    detail += `<rect x="34" y="30" width="252" height="44" fill="#fef3c7" opacity=".92"/>`
+      + winRow(38, 5, 48, 32, 7, 28)
+      + `<rect x="34" y="118" width="252" height="7" fill="#fef3c7"/>
+      <circle cx="272" cy="140" r="7" fill="#fef9c3" stroke="#8b939e" stroke-width="2"/>`;
+  } else if (car.kind === "minibus") {
+    detail += `<rect x="196" y="84" width="34" height="68" rx="5" fill="none" stroke="rgba(0,0,0,.3)" stroke-width="2.5"/>
+      <path d="M213 84 V152" stroke="rgba(0,0,0,.3)" stroke-width="2"/>
+      <circle cx="258" cy="126" r="7" fill="#fef9c3" stroke="#8b939e" stroke-width="2"/>`;
+  } else if (car.kind === "icecream") {
+    detail += `<rect x="34" y="104" width="252" height="8" fill="#dc2626"/>
+      <rect x="34" y="112" width="252" height="6" fill="#2563eb"/>`;
+  } else if (["fire", "ambulance"].includes(car.kind)) {
+    detail += `<circle cx="272" cy="140" r="7" fill="#fef9c3" stroke="#8b939e" stroke-width="2"/>${ledRow(262, 140, 2, 9, 0)}`;
+  }
+  const gloss = `<g clip-path="url(#clip-${car.id})">
+      <polygon points="96,0 140,0 88,176 52,176" fill="rgba(255,255,255,.20)"/>
+      <polygon points="196,0 216,0 172,176 156,176" fill="rgba(255,255,255,.12)"/>
+      <rect x="0" y="0" width="320" height="46" fill="rgba(255,255,255,.10)"/>
+    </g>`;
+  const carArt = `${behind}${body}${extra}${detail}${gloss}
       <rect class="car-shine" x="70" y="8" width="40" height="168" fill="#ffffff" opacity="0"/>
       ${wheels}
-      ${sparkleSVG(292, 92, 10, "#fef9c3", 0.2)}${sparkleSVG(52, 44, 8, "#ffffff", 0.9)}
+      ${sparkleSVG(292, 92, 10, "#fef9c3", 0.2)}${sparkleSVG(52, 44, 8, "#ffffff", 0.9)}`;
+  return `<svg viewBox="0 0 320 220" role="img" aria-label="${esc(car.name)}">
+    <defs>
+      <linearGradient id="${gid}" x1="0" y1="0" x2="0.25" y2="1">
+        <stop offset="0" stop-color="#ffffff" stop-opacity=".65"/>
+        <stop offset=".32" stop-color="${b}"/>
+        <stop offset=".78" stop-color="${b}"/>
+        <stop offset="1" stop-color="${b2}"/>
+      </linearGradient>
+      <linearGradient id="${glid}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#dff4ff"/>
+        <stop offset=".45" stop-color="#7fb6d9"/>
+        <stop offset="1" stop-color="#16283c"/>
+      </linearGradient>
+      <linearGradient id="fade-${car.id}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffffff" stop-opacity=".85"/>
+        <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+      </linearGradient>
+      <mask id="refl-${car.id}"><rect x="0" y="170" width="320" height="50" fill="url(#fade-${car.id})"/></mask>
+      <clipPath id="clip-${car.id}">${body}</clipPath>
+    </defs>
+    <ellipse cx="160" cy="173" rx="136" ry="10" fill="rgba(0,0,0,.42)"/>
+    <g mask="url(#refl-${car.id})" opacity=".46">
+      <g transform="translate(0 346) scale(1 -1)">${carArt}</g>
     </g>
+    <g class="car-bob">${carArt}</g>
     <circle class="car-puff" cx="22" cy="150" r="7" fill="#e2e8f0"/>
     <circle class="car-puff" style="animation-delay:.7s" cx="18" cy="156" r="5" fill="#e2e8f0"/>
     <circle class="car-puff" style="animation-delay:1.4s" cx="26" cy="144" r="6" fill="#e2e8f0"/>
@@ -3690,114 +3835,156 @@ const HALL_DOOR_POS = {
   "ocean-room": { x: 89.5, y: 66, w: 15.5, h: 27, upper: false },
 };
 
-/** Draw one princess as animated SVG: bobbing, waving, blinking, swaying. */
+/** Draw one princess as a big-head full-body avatar in the uploaded
+ *  reference style: large eyes with winged lashes, detailed hair,
+ *  crown / hair ornament, dangling earrings, puff sleeves and a
+ *  layered skirt with visible legs. Arms and legs are separate
+ *  groups so she can walk (arms swing opposite, legs step
+ *  alternately), wave and dance in her room like the main avatar. */
 function princessSVG(p) {
-  const hair = p.hair, skin = p.skin;
+  const hair = p.hair, skin = p.skin, eye = p.eye || "#4a2c14";
+  const strand = "rgba(255,255,255,.38)";
   let hairBack = "", hairFrontExtra = "";
   if (["long", "wavy", "verylong"].includes(p.style)) {
-    const depth = p.style === "verylong" ? 238 : 208;
-    hairBack = `<path d="M64 66 C56 30 78 22 100 22 C122 22 144 30 136 66 C146 116 144 ${depth - 30} 132 ${depth} C124 ${depth - 34} 126 150 124 116 L76 116 C74 150 76 ${depth - 34} 68 ${depth} C56 ${depth - 30} 54 116 64 66 Z" fill="${hair}"/>
-      <path d="M70 84 C66 130 68 168 74 ${depth - 18} M130 84 C134 130 132 168 126 ${depth - 18}" stroke="rgba(255,255,255,.35)" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+    const depth = p.style === "verylong" ? 252 : 236;
+    hairBack = `<path d="M54 86 C45 34 70 13 100 13 C130 13 155 34 146 86 C157 142 155 ${depth - 26} 140 ${depth} C132 ${depth - 42} 134 152 132 120 L68 120 C66 152 68 ${depth - 42} 60 ${depth} C45 ${depth - 26} 43 142 54 86 Z" fill="${hair}"/>
+      <path d="M62 92 C58 146 60 190 68 ${depth - 16} M138 92 C142 146 140 190 132 ${depth - 16} M76 60 C70 120 72 180 78 ${depth - 34} M124 60 C130 120 128 180 122 ${depth - 34}" stroke="${strand}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
   } else if (p.style === "braid" || p.style === "twinbraid") {
-    hairBack = `<path d="M64 66 C56 30 78 22 100 22 C122 22 144 30 136 66 C142 104 140 140 132 168 L124 116 L76 116 L68 168 C60 140 58 104 64 66 Z" fill="${hair}"/>`;
-    const braid = (x0, dir) => [0, 1, 2, 3, 4].map((i) =>
-      `<circle cx="${x0 + dir * (i % 2 ? 5 : -2)}" cy="${104 + i * 17}" r="${11 - i}" fill="${hair}" stroke="rgba(0,0,0,.12)" stroke-width="1.5"/>`).join("")
-      + bowSVG(x0 + dir * 2, 196, 0.8, p.accent);
-    hairFrontExtra = p.style === "braid" ? braid(128, 1) : braid(70, -1) + braid(130, 1);
+    hairBack = `<path d="M54 86 C45 34 70 13 100 13 C130 13 155 34 146 86 C152 124 150 156 140 182 L132 120 L68 120 L60 182 C50 156 48 124 54 86 Z" fill="${hair}"/>
+      <path d="M64 84 C60 122 62 150 68 172 M136 84 C140 122 138 150 132 172" stroke="${strand}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+    const braid = (x0, dir) => [0, 1, 2, 3, 4, 5].map((i) =>
+      `<circle cx="${x0 + dir * (i % 2 ? 6 : -3)}" cy="${116 + i * 16}" r="${12.5 - i}" fill="${hair}" stroke="rgba(0,0,0,.14)" stroke-width="1.5"/>`).join("")
+      + bowSVG(x0 + dir * 2, 214, 0.85, p.accent);
+    hairFrontExtra = p.style === "braid" ? braid(140, 1) : braid(60, -1) + braid(140, 1);
   } else if (p.style === "bob") {
-    hairBack = `<path d="M62 78 C56 34 78 22 100 22 C122 22 144 34 138 78 C140 100 134 112 126 116 L74 116 C66 112 60 100 62 78 Z" fill="${hair}"/>`;
+    hairBack = `<path d="M52 88 C44 36 70 13 100 13 C130 13 156 36 148 88 C151 116 144 134 132 140 L68 140 C56 134 49 116 52 88 Z" fill="${hair}"/>
+      <path d="M62 80 C58 106 62 124 70 134 M138 80 C142 106 138 124 130 134" stroke="${strand}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
   } else if (p.style === "curly") {
-    hairBack = [[66, 52, 20], [82, 34, 21], [104, 30, 21], [126, 38, 20], [138, 58, 19], [60, 80, 17], [142, 82, 17], [64, 108, 15], [138, 110, 15]]
-      .map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${hair}"/>`).join("");
+    hairBack = [[58, 62, 24], [74, 36, 25], [100, 28, 26], [126, 36, 25], [142, 62, 24], [52, 96, 20], [148, 96, 20], [56, 128, 17], [144, 128, 17], [64, 154, 14], [136, 154, 14]]
+      .map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${hair}"/>`).join("")
+      + `<path d="M70 44 Q82 34 94 42 M112 36 Q126 38 134 52 M58 92 Q66 84 74 90" stroke="${strand}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
   } else if (p.style === "ponytail") {
-    hairBack = `<path d="M132 40 C162 52 168 104 154 150 C146 164 130 156 132 140 C140 104 136 72 124 54 Z" fill="${hair}"/>
-      <circle cx="130" cy="44" r="8" fill="${p.accent}"/>`;
+    hairBack = `<path d="M138 38 C172 52 180 116 164 172 C154 190 134 180 137 158 C146 112 142 70 128 50 Z" fill="${hair}"/>
+      <path d="M148 62 C162 96 162 132 154 162" stroke="${strand}" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <circle cx="136" cy="42" r="9" fill="${p.accent}"/>`;
   } else if (p.style === "bun") {
-    hairBack = `<circle cx="100" cy="24" r="17" fill="${hair}"/>
-      <path d="M88 18 Q100 8 112 18" stroke="rgba(255,255,255,.4)" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+    hairBack = `<circle cx="100" cy="22" r="25" fill="${hair}"/>
+      <path d="M84 12 Q100 2 116 12 M80 26 Q100 14 120 26" stroke="${strand}" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M56 84 C52 44 72 22 100 22 C128 22 148 44 144 84 L132 96 C136 58 122 40 100 40 C78 40 64 58 68 96 Z" fill="${hair}"/>`;
   }
 
-  let outfit = "";
+  // Legs with little shoes, so the walking steps are visible.
+  const leg = (side) => {
+    const hipX = side === "l" ? 88 : 112, footX = side === "l" ? 85 : 115;
+    const pants = ["pants", "warrior"].includes(p.outfit);
+    return `<g class="pr-leg-${side}" style="transform-origin:${hipX}px 206px">
+      <path d="M${hipX} 202 L${footX} 246" stroke="${pants ? p.dress : skin}" stroke-width="${pants ? 17 : 13}" stroke-linecap="round"/>
+      ${pants ? `<rect x="${footX - 10}" y="232" width="20" height="10" rx="4" fill="${p.dress2}"/>` : ""}
+      <ellipse cx="${footX + (side === "l" ? -3 : 3)}" cy="253" rx="14" ry="7.5" fill="${p.dress2}"/>
+      <path d="M${footX - 8} 248 Q${footX} 243 ${footX + 8} 248" stroke="${p.accent}" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    </g>`;
+  };
+  let legs = leg("l") + leg("r");
+
+  const bodice = `<path d="M72 122 Q100 142 128 122 L124 158 Q100 167 76 158 Z" fill="${p.dress2}"/>
+    <path d="M72 122 Q100 142 128 122 L126 133 Q100 151 74 133 Z" fill="${p.dress}" opacity=".85"/>
+    <circle cx="100" cy="146" r="6.5" fill="${p.accent}" stroke="#fff" stroke-width="2"/>`;
   const gown = `<g class="pr-dress">
-      <path d="M100 112 C74 146 56 194 46 230 Q100 244 154 230 C144 194 126 146 100 112 Z" fill="${p.dress}"/>
-      <path d="M100 122 C86 152 76 192 70 228 Q100 236 130 228 C124 192 114 152 100 122 Z" fill="${p.dress2}" opacity=".45"/>
-      <path d="M52 222 Q64 210 76 222 Q88 210 100 222 Q112 210 124 222 Q136 210 148 222" fill="none" stroke="${p.accent}" stroke-width="5" stroke-linecap="round"/>
+      <path d="M100 152 C68 164 46 198 40 228 Q100 242 160 228 C154 198 132 164 100 152 Z" fill="${p.dress}"/>
+      <path d="M100 158 C84 182 76 206 72 230 Q100 238 128 230 C124 206 116 182 100 158 Z" fill="${p.dress2}" opacity=".5"/>
+      <path d="M58 188 Q72 176 84 190 M116 190 Q128 176 142 188" stroke="rgba(255,255,255,.55)" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M46 222 Q58 210 70 222 Q82 210 94 222 Q106 210 118 222 Q130 210 142 222 Q150 214 156 222" fill="none" stroke="${p.accent}" stroke-width="5" stroke-linecap="round"/>
+      ${sparkleSVG(70, 200, 7, "#ffffff", 0.4)}${sparkleSVG(130, 206, 6, "#ffffff", 1.0)}
     </g>
-    <path d="M82 90 L118 90 L112 122 L88 122 Z" fill="${p.dress2}"/>
-    <rect x="86" y="114" width="28" height="9" rx="4" fill="${p.accent}"/>
-    <circle cx="100" cy="102" r="6" fill="${p.accent}" stroke="#fff" stroke-width="2"/>`;
+    <rect x="74" y="150" width="52" height="11" rx="5.5" fill="${p.accent}"/>
+    ${bowSVG(100, 156, 0.8, p.accent)}${bodice}`;
+  let outfit = "";
   if (p.outfit === "mermaid") {
-    outfit = `<g class="pr-dress"><path d="M86 116 Q78 160 88 196 Q94 218 76 230 Q100 240 118 226 Q104 214 112 192 Q122 156 114 116 Z" fill="${p.dress}"/>
-      <path d="M76 230 Q60 216 58 200 Q76 204 86 216 Q94 202 112 198 Q110 216 118 226 Q100 240 76 230 Z" fill="${p.accent}" opacity=".85"/>
-      <path d="M84 150 Q100 160 116 150 M86 178 Q100 188 114 178" stroke="rgba(255,255,255,.5)" stroke-width="4" fill="none"/></g>
-      <path d="M82 90 L118 90 L114 120 L86 120 Z" fill="${p.dress2}"/>
-      <circle cx="91" cy="102" r="9" fill="${p.dress2}"/><circle cx="109" cy="102" r="9" fill="${p.dress2}"/>`;
+    legs = "";
+    outfit = `<g class="pr-dress"><path d="M82 152 Q72 196 86 226 Q92 242 72 252 Q100 262 124 248 Q104 238 112 218 Q124 188 118 152 Z" fill="${p.dress}"/>
+      <path d="M72 252 Q52 238 50 218 Q70 222 82 238 Q92 222 112 216 Q110 236 124 248 Q100 262 72 252 Z" fill="${p.accent}" opacity=".9"/>
+      <path d="M80 182 Q100 194 120 182 M82 210 Q100 220 116 210" stroke="rgba(255,255,255,.55)" stroke-width="4" fill="none"/></g>
+      <path d="M74 122 Q100 140 126 122 L122 156 Q100 164 78 156 Z" fill="${p.dress2}"/>
+      <circle cx="89" cy="136" r="10" fill="${p.dress}"/><circle cx="111" cy="136" r="10" fill="${p.dress}"/>`;
   } else if (p.outfit === "pants") {
-    outfit = `<g class="pr-dress"><path d="M84 124 L70 196 Q68 224 84 228 L96 228 L100 160 L104 228 L118 228 Q134 224 131 196 L117 124 Z" fill="${p.dress}"/>
-      <rect x="68" y="218" width="30" height="11" rx="5" fill="${p.dress2}"/><rect x="103" y="218" width="30" height="11" rx="5" fill="${p.dress2}"/></g>
-      <path d="M82 90 L118 90 L114 116 L86 116 Z" fill="${p.dress2}"/>
-      <rect x="84" y="114" width="32" height="11" rx="5" fill="${p.accent}"/><circle cx="100" cy="119" r="6" fill="#38bdf8"/>`;
+    outfit = `<path d="M74 120 Q100 138 126 120 L122 158 Q100 166 78 158 Z" fill="${p.dress2}"/>
+      <rect x="74" y="150" width="52" height="12" rx="6" fill="${p.accent}"/>
+      <polygon points="100,150 108,156 100,164 92,156" fill="#38bdf8" stroke="#facc15" stroke-width="2"/>`;
   } else if (p.outfit === "island") {
-    outfit = `<g class="pr-dress"><path d="M82 122 L62 222 Q100 236 138 222 L118 122 Z" fill="${p.dress}"/>
-      <path d="M70 200 L66 224 M86 206 L84 230 M100 208 L100 233 M114 206 L116 230 M130 200 L134 224" stroke="#b45309" stroke-width="4" stroke-linecap="round"/>
-      <path d="M74 150 Q100 162 126 150" stroke="${p.accent}" stroke-width="6" fill="none"/></g>
-      <path d="M82 90 L118 90 L114 124 L86 124 Z" fill="${p.dress2}"/>
-      <path d="M84 98 Q100 108 116 98" stroke="#fef3c7" stroke-width="5" fill="none"/>`;
+    outfit = `<g class="pr-dress"><path d="M100 152 C72 162 56 190 52 218 Q100 232 148 218 C144 190 128 162 100 152 Z" fill="${p.dress}"/>
+      <path d="M64 196 L60 220 M84 202 L82 228 M100 204 L100 230 M116 202 L118 228 M136 196 L140 220" stroke="#b45309" stroke-width="4" stroke-linecap="round"/>
+      <path d="M66 178 Q100 192 134 178" stroke="${p.accent}" stroke-width="6" fill="none"/></g>${bodice}`;
   } else if (p.outfit === "warrior") {
-    outfit = `<g class="pr-dress"><path d="M84 124 L76 222 L96 222 L100 164 L105 222 L126 222 L117 124 Z" fill="${p.dress}"/>
-      <rect x="72" y="216" width="27" height="12" rx="5" fill="#451a03"/><rect x="102" y="216" width="27" height="12" rx="5" fill="#451a03"/></g>
-      <path d="M80 88 L120 88 L116 126 L84 126 Z" fill="${p.dress2}"/>
-      <path d="M84 92 L116 122 M116 92 L84 122" stroke="${p.accent}" stroke-width="5"/>
-      <rect x="83" y="118" width="34" height="10" rx="4" fill="#451a03"/>`;
+    outfit = `<path d="M72 120 Q100 138 128 120 L124 160 Q100 168 76 160 Z" fill="${p.dress2}"/>
+      <path d="M78 126 L122 154 M122 126 L78 154" stroke="${p.accent}" stroke-width="5"/>
+      <rect x="74" y="152" width="52" height="11" rx="5" fill="#451a03"/>`;
   } else if (p.outfit === "hanfu") {
-    outfit = gown + `<path d="M86 92 L104 116 M114 92 L96 116" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>`;
+    outfit = gown + `<path d="M82 124 L104 150 M118 124 L96 150" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>`;
   } else {
     outfit = gown;
   }
 
-  let acc = "";
-  if (p.acc === "tiara") acc = `<path d="M80 40 Q100 22 120 40" fill="none" stroke="#facc15" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="28" r="6" fill="#38bdf8" stroke="#facc15" stroke-width="2.5"/>`;
-  else if (p.acc === "crown") acc = `<polygon points="80,42 86,18 96,34 100,14 104,34 114,18 120,42" fill="#facc15" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/><circle cx="100" cy="34" r="4.5" fill="#dc2626"/>`;
-  else if (p.acc === "bow") acc = bowSVG(122, 34, 1.05, p.accent === "#f9a8d4" ? "#db2777" : p.accent);
-  else if (p.acc === "flower") acc = flowerSVG(124, 38, 1.05, "#f9a8d4") + flowerSVG(112, 28, 0.75, "#ffffff");
-  else if (p.acc === "lily") acc = flowerSVG(124, 36, 1.15, "#ffffff", "#a7f3d0");
-  else if (p.acc === "headband") acc = `<path d="M68 58 Q72 28 100 26 Q128 28 132 58" fill="none" stroke="${p.accent}" stroke-width="7" stroke-linecap="round"/>`;
-  else if (p.acc === "snow") acc = `<g stroke="#e0f2fe" stroke-width="3.5" stroke-linecap="round"><path d="M124 24 V46 M113 35 H135 M116 27 L132 43 M132 27 L116 43"/></g><circle cx="124" cy="35" r="4" fill="#ffffff"/>`;
-  else if (p.acc === "starfish") acc = `<path d="M124 22 L128 32 L139 32 L130 39 L133 50 L124 43 L115 50 L118 39 L109 32 L120 32 Z" fill="#f97316"/>`;
-  else if (p.acc === "gem") acc = `<path d="M74 44 Q100 28 126 44" fill="none" stroke="#facc15" stroke-width="4"/><polygon points="100,34 108,44 100,56 92,44" fill="#38bdf8" stroke="#facc15" stroke-width="2.5"/>`;
-  else if (p.acc === "necklace" || p.acc === "shell") acc = `<path d="M84 92 Q100 106 116 92" fill="none" stroke="${p.accent}" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="102" r="6" fill="${p.accent}" stroke="#fff" stroke-width="2"/>`;
-  else if (p.acc === "hat") acc = `<polygon points="100,2 142,44 58,44" fill="#e7c496" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="100" cy="45" rx="46" ry="8" fill="#d6a35c"/>`;
+  // Arms with big puff sleeves (reference style), swinging from the shoulder.
+  const arm = (side) => {
+    const shX = side === "l" ? 72 : 128, handX = side === "l" ? 50 : 150, dir = side === "l" ? -1 : 1;
+    return `<g class="pr-arm pr-arm-${side}" style="transform-origin:${shX}px 134px">
+      <path d="M${shX} 136 Q${shX + dir * 20} 160 ${handX} 188" fill="none" stroke="${skin}" stroke-width="13" stroke-linecap="round"/>
+      <circle cx="${handX}" cy="192" r="8.5" fill="${skin}"/>
+      <ellipse cx="${shX + dir * 4}" cy="134" rx="22" ry="19" fill="${p.dress}" transform="rotate(${dir * 18} ${shX + dir * 4} 134)"/>
+      <path d="M${shX - 12} 122 Q${shX + dir * 4} 114 ${shX + 14} 124" stroke="rgba(255,255,255,.6)" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M${shX + dir * 16} 148 Q${shX + dir * 4} 156 ${shX - dir * 8} 150" stroke="${p.dress2}" stroke-width="5" fill="none" stroke-linecap="round"/>
+    </g>`;
+  };
 
-  const eye = p.eye || "#4a2c14";
-  return `<svg viewBox="0 0 200 250" role="img" aria-label="${esc(p.name)}">
-    ${sparkleSVG(28, 52, 10, "#f9a8d4")}${sparkleSVG(172, 40, 12, "#fde047", 0.6)}${sparkleSVG(178, 150, 9, "#93c5fd", 1.1)}${sparkleSVG(22, 168, 8, "#fde047", 0.3)}
-    <ellipse cx="100" cy="240" rx="52" ry="8" fill="rgba(219,39,119,.18)"/>
+  let acc = "";
+  if (p.acc === "tiara") acc = `<path d="M76 42 Q100 20 124 42" fill="none" stroke="#facc15" stroke-width="6" stroke-linecap="round"/><circle cx="100" cy="26" r="7" fill="#38bdf8" stroke="#facc15" stroke-width="3"/>`;
+  else if (p.acc === "crown") acc = `<polygon points="74,44 82,14 94,34 100,10 106,34 118,14 126,44" fill="#facc15" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/><circle cx="100" cy="36" r="5" fill="#dc2626"/><circle cx="84" cy="38" r="3.5" fill="#38bdf8"/><circle cx="116" cy="38" r="3.5" fill="#38bdf8"/>`;
+  else if (p.acc === "bow") acc = bowSVG(134, 34, 1.15, p.accent === "#f9a8d4" ? "#db2777" : p.accent);
+  else if (p.acc === "flower") acc = flowerSVG(136, 40, 1.15, "#f9a8d4") + flowerSVG(122, 28, 0.8, "#ffffff");
+  else if (p.acc === "lily") acc = flowerSVG(136, 38, 1.25, "#ffffff", "#a7f3d0");
+  else if (p.acc === "headband") acc = `<path d="M58 62 Q64 24 100 22 Q136 24 142 62" fill="none" stroke="${p.accent}" stroke-width="8" stroke-linecap="round"/>${sparkleSVG(100, 20, 9, "#ffffff")}`;
+  else if (p.acc === "snow") acc = `<g stroke="#bae6fd" stroke-width="4" stroke-linecap="round"><path d="M136 20 V46 M123 33 H149 M127 24 L145 42 M145 24 L127 42"/></g><circle cx="136" cy="33" r="4.5" fill="#ffffff"/>`;
+  else if (p.acc === "starfish") acc = `<path d="M136 16 L141 29 L155 29 L144 37 L148 51 L136 43 L124 51 L128 37 L117 29 L131 29 Z" fill="#f97316"/>`;
+  else if (p.acc === "gem") acc = `<path d="M64 48 Q100 28 136 48" fill="none" stroke="#facc15" stroke-width="4.5"/><polygon points="100,36 110,48 100,62 90,48" fill="#38bdf8" stroke="#facc15" stroke-width="2.5"/>`;
+  else if (p.acc === "necklace" || p.acc === "shell") acc = `<path d="M80 124 Q100 142 120 124" fill="none" stroke="${p.accent}" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="138" r="7" fill="${p.accent}" stroke="#fff" stroke-width="2"/>`;
+  else if (p.acc === "hat") acc = `<polygon points="100,0 148,46 52,46" fill="#e7c496" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="100" cy="47" rx="52" ry="9" fill="#d6a35c"/>`;
+  if (p.style === "bun" && !acc) acc = `<path d="M74 44 Q100 24 126 44" fill="none" stroke="#facc15" stroke-width="6" stroke-linecap="round"/><circle cx="100" cy="30" r="6.5" fill="${p.accent}" stroke="#facc15" stroke-width="2.5"/>`;
+
+  const earring = (x, side) => `<g class="pr-earring" style="transform-origin:${x}px 92px">
+      <circle cx="${x}" cy="94" r="3.6" fill="${p.accent}"/>
+      <path d="M${x} 98 Q${x + (side === "l" ? -5 : 5)} 108 ${x} 118 Q${x + (side === "l" ? 5 : -5)} 108 ${x} 98 Z" fill="${p.accent}" stroke="rgba(0,0,0,.15)" stroke-width="1.2"/>
+    </g>`;
+  const eyeSVG = (cx, dir) => `<g>
+      <ellipse cx="${cx}" cy="82" rx="11.5" ry="13.5" fill="#ffffff"/>
+      <circle cx="${cx}" cy="84" r="7.6" fill="${eye}"/>
+      <circle cx="${cx}" cy="85" r="3.7" fill="#1c1210"/>
+      <circle cx="${cx + 2.6}" cy="80" r="2.2" fill="#ffffff"/>
+      <circle cx="${cx - 2.4}" cy="88" r="1.3" fill="#ffffff" opacity=".9"/>
+      <path d="M${cx - 12} 80 Q${cx} 65 ${cx + 12} 80 Q${cx + dir * 16} 72 ${cx + dir * 19} 65" fill="none" stroke="#241612" stroke-width="4.2" stroke-linecap="round"/>
+      <path d="M${cx - 10} 72 L${cx - 15} 65 M${cx + 10} 72 L${cx + 15} 65" stroke="#241612" stroke-width="3.4" stroke-linecap="round"/>
+    </g>`;
+
+  return `<svg viewBox="0 0 200 272" role="img" aria-label="${esc(p.name)}">
+    ${sparkleSVG(24, 56, 10, "#f9a8d4")}${sparkleSVG(178, 44, 12, "#fde047", 0.6)}${sparkleSVG(184, 162, 9, "#93c5fd", 1.1)}${sparkleSVG(18, 180, 8, "#fde047", 0.3)}
+    <ellipse cx="100" cy="262" rx="54" ry="8" fill="rgba(219,39,119,.18)"/>
     <g class="pr-bob">
       ${hairBack}
-      <path d="M84 98 Q64 116 58 142" fill="none" stroke="${skin}" stroke-width="14" stroke-linecap="round"/>
-      <circle cx="57" cy="146" r="8" fill="${skin}"/>
+      ${legs}
       ${outfit}
-      <g class="pr-arm">
-        <path d="M116 98 Q138 84 146 60" fill="none" stroke="${skin}" stroke-width="14" stroke-linecap="round"/>
-        <circle cx="148" cy="55" r="9" fill="${skin}"/>
-        <path d="M148 46 L144 36 M154 48 L154 37 M141 49 L134 41" stroke="${skin}" stroke-width="5" stroke-linecap="round"/>
-      </g>
-      <circle cx="82" cy="96" r="13" fill="${p.dress2}"/><circle cx="118" cy="96" r="13" fill="${p.dress2}"/>
-      <rect x="91" y="84" width="18" height="18" rx="7" fill="${skin}"/>
-      <circle cx="66" cy="66" r="8" fill="${skin}"/><circle cx="134" cy="66" r="8" fill="${skin}"/>
-      <circle cx="100" cy="64" r="35" fill="${skin}"/>
-      <g class="pr-eyes">
-        <ellipse cx="87" cy="66" rx="6.5" ry="8" fill="#ffffff"/><ellipse cx="113" cy="66" rx="6.5" ry="8" fill="#ffffff"/>
-        <circle cx="87" cy="67" r="4.2" fill="${eye}"/><circle cx="113" cy="67" r="4.2" fill="${eye}"/>
-        <circle cx="88.5" cy="65" r="1.5" fill="#ffffff"/><circle cx="114.5" cy="65" r="1.5" fill="#ffffff"/>
-        <path d="M80 60 Q87 55 94 60 M106 60 Q113 55 120 60" stroke="#1f2937" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-      </g>
-      <path d="M79 52 Q87 48 95 52 M105 52 Q113 48 121 52" stroke="rgba(60,35,15,.65)" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <path d="M100 70 Q103 76 99 79" stroke="rgba(160,90,50,.7)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-      <path d="M88 84 Q100 94 112 84" stroke="#be123c" stroke-width="4" fill="none" stroke-linecap="round"/>
-      <circle cx="76" cy="80" r="7" fill="#f9a8d4" opacity=".65"/><circle cx="124" cy="80" r="7" fill="#f9a8d4" opacity=".65"/>
-      <path d="M65 64 C62 34 80 24 100 24 C120 24 138 34 135 64 C128 44 116 37 100 37 C84 37 72 44 65 64 Z" fill="${hair}"/>
-      <path d="M100 27 C88 33 78 42 72 54 M100 27 C112 33 122 42 128 54" stroke="rgba(255,255,255,.4)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <rect x="90" y="112" width="20" height="24" rx="8" fill="${skin}"/>
+      <path d="M90 124 Q100 131 110 124 L110 116 L90 116 Z" fill="rgba(190,110,70,.28)"/>
+      ${arm("l")}${arm("r")}
+      <circle cx="55" cy="82" r="9" fill="${skin}"/><circle cx="145" cy="82" r="9" fill="${skin}"/>
+      ${earring(55, "l")}${earring(145, "r")}
+      <path d="M56 74 C56 40 75 26 100 26 C125 26 144 40 144 74 C144 104 126 128 100 128 C74 128 56 104 56 74 Z" fill="${skin}"/>
+      <ellipse cx="72" cy="102" rx="10" ry="6.5" fill="#f9a8d4" opacity=".7"/>
+      <ellipse cx="128" cy="102" rx="10" ry="6.5" fill="#f9a8d4" opacity=".7"/>
+      <g class="pr-eyes">${eyeSVG(81, -1)}${eyeSVG(119, 1)}</g>
+      <path d="M68 61 Q81 53 94 60 M106 60 Q119 53 132 61" stroke="rgba(70,40,18,.75)" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M100 90 Q104 97 99 101" stroke="rgba(170,95,55,.75)" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+      <path d="M87 110 Q94 103 100 108 Q106 103 113 110 Q107 120 100 120 Q93 120 87 110 Z" fill="#e56b8c"/>
+      <path d="M54 78 C52 36 74 18 100 18 C126 18 148 36 146 78 C140 50 124 38 104 40 C82 42 62 54 54 78 Z" fill="${hair}"/>
+      <path d="M100 21 C86 27 74 38 66 52 M100 21 C114 27 126 38 134 52 M88 24 C78 32 70 42 65 54" stroke="${strand}" stroke-width="3.6" fill="none" stroke-linecap="round"/>
       ${hairFrontExtra}${acc}
     </g>
   </svg>`;
@@ -3810,9 +3997,9 @@ function friendSVG(p) {
       <ellipse cx="82" cy="${eyesY}" rx="5" ry="7.5" fill="#1f2937"/><ellipse cx="118" cy="${eyesY}" rx="5" ry="7.5" fill="#1f2937"/>
       <circle cx="83.5" cy="${eyesY - 2.5}" r="1.7" fill="#ffffff"/><circle cx="119.5" cy="${eyesY - 2.5}" r="1.7" fill="#ffffff"/></g>
     <circle cx="68" cy="${eyesY + 13}" r="8" fill="#f9a8d4" opacity=".7"/><circle cx="132" cy="${eyesY + 13}" r="8" fill="#f9a8d4" opacity=".7"/>`;
-  const armWave = (colour) => `<g class="pr-arm"><path d="M132 168 Q154 156 160 134" fill="none" stroke="${colour}" stroke-width="15" stroke-linecap="round"/><circle cx="161" cy="130" r="10" fill="${colour}"/></g>
-    <path d="M68 168 Q50 180 46 198" fill="none" stroke="${colour}" stroke-width="15" stroke-linecap="round"/><circle cx="45" cy="202" r="10" fill="${colour}"/>`;
-  const feet = (colour) => `<ellipse cx="78" cy="234" rx="17" ry="9" fill="${colour}"/><ellipse cx="122" cy="234" rx="17" ry="9" fill="${colour}"/>`;
+  const armWave = (colour) => `<g class="pr-arm pr-arm-r" style="transform-origin:132px 168px"><path d="M132 168 Q154 156 160 134" fill="none" stroke="${colour}" stroke-width="15" stroke-linecap="round"/><circle cx="161" cy="130" r="10" fill="${colour}"/></g>
+    <g class="pr-arm-l" style="transform-origin:68px 168px"><path d="M68 168 Q50 180 46 198" fill="none" stroke="${colour}" stroke-width="15" stroke-linecap="round"/><circle cx="45" cy="202" r="10" fill="${colour}"/></g>`;
+  const feet = (colour) => `<g class="pr-leg-l" style="transform-origin:78px 224px"><ellipse cx="78" cy="234" rx="17" ry="9" fill="${colour}"/></g><g class="pr-leg-r" style="transform-origin:122px 224px"><ellipse cx="122" cy="234" rx="17" ry="9" fill="${colour}"/></g>`;
   let inner = "";
 
   if (p.species === "cat") {
@@ -8955,7 +9142,7 @@ function renderLanding(content, app) {
       <div class="step-card"><span class="num">2</span><strong>小朋友在家玩</strong><br>小朋友用專屬訓練碼登入，完成每週任務，儲星星同金幣，換取「本週小明星」徽章，仲可以揀獎勵世界：去 5 層樓「夢想車庫」買車收藏，或者去「夢幻城堡」邀請原創公主同可愛朋友入住；亦可以去商店買超人裝備、公主裙同寵物。</div>
       <div class="step-card"><span class="num">3</span><strong>家長及治療師跟進</strong><br>家長可查看訓練紀錄及留言；治療師可按進度調整下週方案。</div>
     </div>
-    <p class="muted">適合對象：正在接受兒童職能治療、需要家居訓練的 K1–K3 小朋友及其家長。新加入七巧板、人海尋寶、中文字鏡像、線條控筆、數字描寫同筆畫順序等 6 款遊戲；每款遊戲每次訓練最少 3 關（家居活動 3 組），畫面會顯示第 X/3 關進度，完成全部先結算；原本多過 3 關嘅遊戲保留原有關卡數。遊戲以繁體中文為主，目標名稱附英文。整個網站都有輕快活潑嘅背景音樂（右上角 🔊 / 🔇 隨時開關），完成訓練可賺金幣，揀去「夢想車庫」儲齊 15 架車（香港的士、小巴、雙層巴士、豪華房車、紅色超跑、F1 賽車……），或者去「夢幻城堡」邀請冰雪公主、陽光公主、夢幻公主同可愛朋友入住，仲有會自由走動、揮手跳舞嘅男仔／女仔 avatar 陪你玩（治療師幫小朋友揀邊個）。</p>
+    <p class="muted">適合對象：正在接受兒童職能治療、需要家居訓練的 K1–K3 小朋友及其家長。新加入七巧板、人海尋寶、中文字鏡像、線條控筆、數字描寫同筆畫順序等 6 款遊戲；每款遊戲每次訓練最少 3 關（家居活動 3 組），畫面會顯示第 X/3 關進度，完成全部先結算；原本多過 3 關嘅遊戲保留原有關卡數。遊戲以繁體中文為主，目標名稱附英文。整個網站都有輕快活潑嘅背景音樂（右上角 🔊 / 🔇 隨時開關），完成訓練可賺金幣，揀去「夢想車庫」儲齊 15 架車（香港紅色的士、綠色小巴、雙層巴士、叮叮電車、雪糕車、黑紅超跑、F1 賽車……），或者去「夢幻城堡」邀請冰雪公主、陽光公主、夢幻公主同可愛朋友入住，仲有會自由走動、揮手跳舞嘅男仔／女仔 avatar 陪你玩（治療師幫小朋友揀邊個）。</p>
     <div class="row left"><button class="btn secondary" type="button" id="soundToggle">${audio.enabled() ? "🔊 音樂：開" : "🔇 音樂：關"}</button><span class="muted">今次開啟期間會記住音樂設定；音樂只會喺你第一次撳畫面之後先開始，唔會自動響起。</span></div>
   </section>
 
@@ -9662,7 +9849,7 @@ function renderRewards(content, app) {
         ${st.rewardWorld === "garage" ? `<span class="world-chosen">⭐ 我揀咗呢個</span>` : ""}
         <div class="world-preview">${carSVG(GARAGE_CAR("car-red-supercar"))}</div>
         <h3>🏎️ 夢想車庫</h3>
-        <p>5 層樓高級展示車庫，搭電梯逐層去睇車：香港的士、小巴、單/雙層巴士、豪華房車、黃色超跑、紅色超跑，仲有 F1 賽車！</p>
+        <p>5 層樓高級展示車庫，搭電梯逐層去睇車：香港紅色的士、綠色小巴、單/雙層巴士、叮叮電車、雪糕車、黃色超跑、黑紅超跑，仲有 F1 賽車！架架車都閃閃發光，地下仲有倒影！</p>
         <div class="world-progress">🚗 已收藏 ${garageOwned} / ${GARAGE_CARS.length} 架車
           <div class="progress" role="progressbar" aria-valuenow="${garagePct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${garagePct}%"></span></div>
         </div>
@@ -9672,7 +9859,7 @@ function renderRewards(content, app) {
         ${st.rewardWorld === "castle" ? `<span class="world-chosen">⭐ 我揀咗呢個</span>` : ""}
         <div class="world-preview">${princessSVG(CASTLE_RESIDENT("ice-princess"))}</div>
         <h3>🏰 夢幻城堡</h3>
-        <p>推開城堡大門，行入唔同房間探公主同可愛朋友！邀請佢哋入住，佢哋就會住喺房間入面同你揮手打招呼！</p>
+        <p>推開城堡大門，行入唔同房間探公主同可愛朋友！邀請佢哋入住，佢哋就會喺房間入面自由走動、揮手跳舞同你打招呼！</p>
         <div class="world-progress">👑 已有 ${castleOwned} / ${CASTLE_RESIDENTS.length} 位朋友入住
           <div class="progress" role="progressbar" aria-valuenow="${castlePct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${castlePct}%"></span></div>
         </div>
@@ -10182,7 +10369,7 @@ function renderCastle(content, app) {
             <span class="door-faces" aria-hidden="true">${here.slice(0, 3).map((r) => residentSVG(r)).join("")}</span>
           </button>`;
         }).join("")}
-        <div class="hall-walker" id="hallWalker" aria-hidden="true" style="left:50%;top:99%"><span class="walker-bob">👸</span></div>
+        <div class="hall-walker" id="hallWalker" aria-hidden="true" style="left:50%;top:99%">${princessSVG(CASTLE_RESIDENT("rose-princess"))}</div>
       </div>
       <div class="castle-nav">
         <button class="chip" type="button" data-enter-castle="outside">🏰 返去城堡門口</button>
@@ -10206,14 +10393,16 @@ function renderCastle(content, app) {
           ${room.furniture.map((key) => `<div class="furn">${furnitureSVG(key, room.accent)}</div>`).join("")}
         </div>
         ${here.length
-          ? `<p class="room-empty-note">👑 ${here.map((r) => esc(r.name)).join("、")} 住喺呢間房，撳吓佢哋打招呼啦！</p>`
-          : `<p class="room-empty-note">呢間房仲未有朋友住，邀請下面嘅公主入嚟，佢就會住喺呢度！</p>`}
-        <div class="room-residents">
-        ${residents.map((r) => {
+          ? `<p class="room-empty-note">👑 ${here.map((r) => esc(r.name)).join("、")} 住喺呢間房，會自由行嚟行去，撳吓佢哋打招呼啦！</p>`
+          : `<p class="room-empty-note">呢間房仲未有朋友住，邀請下面嘅公主入嚟，佢就會住喺呢度自由走動！</p>`}
+        <div class="room-roam" aria-label="${esc(room.name)}入面自由走動嘅住客">
+        ${residents.map((r, i) => {
           const isOwned = owned.includes(r.id);
-          return `<button class="scene-resident${isOwned ? "" : " locked"}" type="button" data-scene-resident="${r.id}"
+          const lockedLeft = residents.length === 1 ? 40 : 1 + i * (68 / Math.max(1, residents.length - 1));
+          return `<button class="roam-resident scene-resident${isOwned ? " owned" : " locked"}" type="button" data-scene-resident="${r.id}"
+            ${isOwned ? "" : `style="left:${lockedLeft}%"`}
             aria-label="${esc(r.name)}${isOwned ? `，住喺${esc(room.name)}，撳吓打招呼` : `，未入住，要 ${r.price} 金幣邀請佢住入${esc(room.name)}`}">
-            ${residentSVG(r)}
+            <span class="roam-flip">${residentSVG(r)}</span>
             <span class="name-plate">${isOwned ? `⭐ ${esc(r.name)}` : `🔒 ${esc(r.name)} · 🪙 ${r.price}`}</span>
           </button>`;
         }).join("")}
@@ -10257,7 +10446,7 @@ function renderCastle(content, app) {
       <div class="row"><div>
         <span class="badge">🏰 獎勵世界 · 城堡</span>
         <h2 class="h-tight">夢幻城堡</h2>
-        <p class="muted">推開城堡大門，行入大堂再入唔同房間！完成每日訓練得金幣（第一次 10 個、再玩 5 個、完成本週全部任務加 20 個），邀請冰雪公主、陽光公主、夢幻公主同可愛朋友入住，佢哋會住喺房間入面同你揮手！</p>
+        <p class="muted">推開城堡大門，行入大堂再入唔同房間！完成每日訓練得金幣（第一次 10 個、再玩 5 個、完成本週全部任務加 20 個），邀請冰雪公主、陽光公主、夢幻公主同可愛朋友入住，佢哋會喺房間入面自由走動、揮手跳舞同你打招呼！</p>
       </div>
       <div class="coin-balance"><span class="coin-big">🪙</span><span>${coins}</span><span class="muted">金幣</span></div></div>
       <p class="world-progress">👑 已有 ${owned.length} / ${CASTLE_RESIDENTS.length} 位朋友入住（${pct}%）
@@ -10320,6 +10509,7 @@ function renderCastle(content, app) {
           window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         if (!walker || !pos || reduced) { goPlace(roomId); return; }
         walking = true;
+        walker.classList.add("walking");
         audio.click();
         const room = CASTLE_ROOM(roomId);
         say(pos.upper
@@ -10404,6 +10594,57 @@ function renderCastle(content, app) {
           notify(`❌ ${res.reason || "邀請唔到"}`);
         }
       }));
+
+    // Owned residents roam their room like the main avatar: walk to a
+    // random spot (arms swing, legs step), turn around, pause, and
+    // sometimes wave / dance on their own. Stops when the room leaves
+    // the page; stands still for reduced-motion users.
+    const roamStage = content.querySelector(".room-roam");
+    if (roamStage) {
+      const reduced = window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const movers = Array.from(roamStage.querySelectorAll(".roam-resident.owned")).map((el) => ({
+        el, flip: el.querySelector(".roam-flip"),
+        x: 0, target: 0, pauseUntil: performance.now() + Math.random() * 500,
+        speed: 50 + Math.random() * 28,
+      }));
+      const maxX = () => Math.max(0, roamStage.clientWidth -
+        (movers[0] ? movers[0].el.offsetWidth : 110));
+      movers.forEach((m, i) => {
+        m.x = maxX() * (movers.length === 1 ? 0.42 : 0.06 + 0.8 * (i / Math.max(1, movers.length - 1)));
+        m.target = Math.random() * maxX();
+        m.el.style.transform = `translateX(${m.x}px)`;
+      });
+      let last = performance.now();
+      const tick = (now) => {
+        if (!document.contains(roamStage)) return;
+        const dt = Math.min(50, now - last) / 1000;
+        last = now;
+        movers.forEach((m) => {
+          if (reduced || m.el.classList.contains("greeting") || now < m.pauseUntil) {
+            m.el.classList.remove("walking");
+          } else {
+            const dx = m.target - m.x;
+            if (Math.abs(dx) < 4) {
+              m.el.classList.remove("walking");
+              m.pauseUntil = now + 600 + Math.random() * 1900;
+              m.target = Math.random() * maxX();
+              if (Math.random() < 0.3) {
+                m.el.classList.add("greeting");
+                setTimeout(() => m.el.classList.remove("greeting"), 1750);
+              }
+            } else {
+              m.el.classList.add("walking");
+              if (m.flip) m.flip.classList.toggle("facing-left", dx < 0);
+              m.x += Math.sign(dx) * Math.min(Math.abs(dx), m.speed * dt);
+            }
+          }
+          m.el.style.transform = `translateX(${m.x}px)`;
+        });
+        requestAnimationFrame(tick);
+      };
+      if (movers.length) requestAnimationFrame(tick);
+    }
   }
   draw();
 }
@@ -10804,6 +11045,6 @@ render();
 </script>
 <style>@media (max-width:640px){.table{min-width:0!important;font-size:.9rem}.scroll-x{overflow-x:auto}}</style>
 <script src="config.js?v=1"></script>
-<script src="sync.js?v=12"></script>
+<script src="sync.js?v=13"></script>
 </body>
 </html>

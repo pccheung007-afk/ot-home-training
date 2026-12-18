@@ -400,6 +400,170 @@ button.step-card.done-step .step-num { background: var(--green); }
   .demo-cap span:first-child { opacity: 1; }
   .demo-steps span { background: #fff; border-color: var(--line); color: var(--ink); }
 }
+/* OT Play — 「家長點陪玩」: an in-game animated co-play guide for parents.
+   Available from the game header and a floating button throughout play.
+   Opening it pauses the game timers (see shell.js) and closing it resumes
+   from the same progress, so records and rounds are never disturbed.
+   One 12-second loop = six co-play steps: sit beside, demonstrate once,
+   wait, cue with words/pointing, light support then fade, specific praise. */
+.game-panel { padding-bottom: 88px; }
+.game-head-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.parent-guide-btn {
+  background: linear-gradient(135deg, #0d9488, #2563eb); border-color: #0f766e;
+  color: #fff; white-space: nowrap;
+}
+.parent-guide-btn:hover { background: linear-gradient(135deg, #0f766e, #1d4ed8); border-color: #115e59; }
+.parent-guide-fab {
+  position: fixed; right: 14px; z-index: 60;
+  bottom: calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  min-height: 54px; padding: 10px 18px; border-radius: 999px;
+  border: 2px solid #0f766e; color: #fff; font-weight: 800; font-size: 1rem;
+  background: linear-gradient(135deg, #0d9488, #2563eb);
+  box-shadow: 0 10px 26px rgba(15, 118, 110, 0.38);
+}
+.parent-guide-fab:active { transform: scale(0.97); }
+body.pg-open { overflow: hidden; }
+body.pg-open #gameArea *, body.pg-open .panel > .home-demo * { animation-play-state: paused !important; }
+.pg-overlay {
+  position: fixed; inset: 0; z-index: 110; display: flex; align-items: center;
+  justify-content: center; padding: 12px;
+  padding-bottom: calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  background: rgba(15, 23, 42, 0.62);
+}
+.pg-box {
+  width: min(660px, 100%); max-height: calc(100dvh - 24px - max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  overflow-y: auto; background: #fff; border-radius: 20px; padding: 14px;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
+}
+.pg-head { display: flex; gap: 10px; align-items: flex-start; justify-content: space-between; }
+.pg-head h2 { margin-bottom: 2px; }
+.pg-head .muted { margin-bottom: 8px; line-height: 1.45; }
+.pg-close {
+  flex: none; width: 48px; height: 48px; min-height: 48px; border-radius: 50%;
+  border: 2px solid var(--line); background: #fff; font-size: 1.25rem; font-weight: 800;
+}
+.pg-stage { border: 2px solid var(--line); border-bottom: none; border-radius: 14px 14px 0 0; overflow: hidden; background: #e0f2fe; }
+.pg-stage svg { display: block; width: 100%; height: auto; }
+.pg-stage svg [class] { transform-box: fill-box; }
+.pg-cap {
+  position: relative; height: 48px; background: #134e4a; color: #fff;
+  border: 2px solid var(--line); border-top: none; border-radius: 0 0 14px 14px;
+  font-weight: 800; font-size: clamp(0.98rem, 4vw, 1.12rem);
+}
+.pg-cap span {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  text-align: center; padding: 4px 14px; opacity: 0;
+  animation: pg-cap 12s ease-in-out infinite;
+}
+.pg-cap span:nth-child(2) { animation-delay: 2s; }
+.pg-cap span:nth-child(3) { animation-delay: 4s; }
+.pg-cap span:nth-child(4) { animation-delay: 6s; }
+.pg-cap span:nth-child(5) { animation-delay: 8s; }
+.pg-cap span:nth-child(6) { animation-delay: 10s; }
+@keyframes pg-cap {
+  0% { opacity: 0; transform: translateY(6px); }
+  2%, 14.5% { opacity: 1; transform: translateY(0); }
+  16.6%, 100% { opacity: 0; transform: translateY(-4px); }
+}
+.pg-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+@media (min-width: 620px) { .pg-steps { grid-template-columns: repeat(3, 1fr); } }
+.pg-steps span {
+  background: #fff; border: 2px solid var(--line); border-radius: 12px;
+  padding: 5px 9px; font-size: 0.84rem; line-height: 1.4; font-weight: 600; color: var(--muted);
+  animation: pg-chip 12s ease-in-out infinite;
+}
+.pg-steps span b { color: #0f766e; margin-right: 4px; }
+.pg-steps span:nth-child(2) { animation-delay: 2s; }
+.pg-steps span:nth-child(3) { animation-delay: 4s; }
+.pg-steps span:nth-child(4) { animation-delay: 6s; }
+.pg-steps span:nth-child(5) { animation-delay: 8s; }
+.pg-steps span:nth-child(6) { animation-delay: 10s; }
+@keyframes pg-chip {
+  0%, 14.5% { background: #0d9488; border-color: #0d9488; color: #fff; }
+  16.6%, 100% { background: #fff; border-color: var(--line); color: var(--muted); }
+}
+.pg-steps span:first-child { background: #0d9488; border-color: #0d9488; color: #fff; }
+.pg-steps span:first-child b { color: #fff; }
+.pg-tip {
+  margin-top: 8px; padding: 8px 11px; border-radius: 12px; line-height: 1.45;
+  background: var(--teal-soft); border: 1px solid #5eead4; font-weight: 600;
+}
+.pg-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.pg-actions .btn { flex: 1 1 160px; min-height: 52px; }
+.pg-resume-note { margin: 8px 0 0; text-align: center; }
+/* Scene phases, all on the same 12-second clock as the captions. */
+.pg-parent { animation: pg-parent-in 12s ease-in-out infinite; }
+@keyframes pg-parent-in {
+  0% { transform: translateX(-34px); }
+  12%, 100% { transform: translateX(0); }
+}
+.pg-child { animation: hd-bob 2s ease-in-out infinite; }
+.pg-balance-child { transform-origin: 50% 96%; animation: pg-balance 3s ease-in-out infinite; }
+@keyframes pg-balance { 0%, 100% { transform: rotate(-2.4deg); } 50% { transform: rotate(2.4deg); } }
+.pg-demo { opacity: 0; animation: pg-demo-phase 12s ease-in-out infinite; }
+@keyframes pg-demo-phase {
+  0%, 16% { opacity: 0; transform: translate(-8px, 8px); }
+  20%, 29% { opacity: 1; transform: translate(10px, -4px); }
+  33%, 100% { opacity: 0; transform: translate(16px, 4px); }
+}
+.pg-wait { opacity: 0; animation: pg-wait-phase 12s ease-in-out infinite; }
+@keyframes pg-wait-phase {
+  0%, 33% { opacity: 0; transform: translateY(6px); }
+  37%, 47% { opacity: 1; transform: translateY(0); }
+  50%, 100% { opacity: 0; transform: translateY(-5px); }
+}
+.pg-cue { opacity: 0; animation: pg-cue-phase 12s ease-in-out infinite; }
+@keyframes pg-cue-phase {
+  0%, 50% { opacity: 0; transform: translate(-10px, 6px); }
+  54%, 63% { opacity: 1; transform: translate(6px, -2px); }
+  66%, 100% { opacity: 0; transform: translate(12px, 2px); }
+}
+.pg-support { opacity: 0; animation: pg-support-phase 12s ease-in-out infinite; }
+@keyframes pg-support-phase {
+  0%, 66% { opacity: 0; transform: translate(-22px, 10px); }
+  71%, 77% { opacity: 1; transform: translate(0, 0); }
+  82%, 100% { opacity: 0; transform: translate(-20px, 12px); }
+}
+.pg-praise { opacity: 0; transform-origin: 50% 50%; animation: pg-praise-phase 12s ease-in-out infinite; }
+@keyframes pg-praise-phase {
+  0%, 83% { opacity: 0; transform: scale(0.55) translateY(8px); }
+  88%, 97% { opacity: 1; transform: scale(1) translateY(0); }
+  100% { opacity: 0; transform: scale(0.8) translateY(-4px); }
+}
+.pg-target-ring { transform-origin: 50% 50%; animation: pg-ring 2s ease-in-out infinite; }
+@keyframes pg-ring { 0%, 100% { transform: scale(0.82); opacity: 0.45; } 50% { transform: scale(1.12); opacity: 1; } }
+.pg-drag-piece { animation: pg-drag 12s ease-in-out infinite; }
+@keyframes pg-drag {
+  0%, 34% { transform: translate(0, 0); }
+  52% { transform: translate(34px, -16px); }
+  68%, 82% { transform: translate(72px, 0); }
+  92%, 100% { transform: translate(0, 0); }
+}
+.pg-draw-line { stroke-dasharray: 120; stroke-dashoffset: 120; animation: pg-draw 12s ease-in-out infinite; }
+@keyframes pg-draw {
+  0%, 34% { stroke-dashoffset: 120; }
+  72%, 86% { stroke-dashoffset: 0; }
+  96%, 100% { stroke-dashoffset: 120; }
+}
+.pg-child-hand { animation: pg-tap-hand 1.2s ease-in-out infinite; }
+@keyframes pg-tap-hand { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+.pg-stack-top { animation: pg-stack 12s ease-in-out infinite; }
+@keyframes pg-stack {
+  0%, 34% { transform: translate(38px, -30px); opacity: 0.35; }
+  58%, 84% { transform: translate(0, 0); opacity: 1; }
+  94%, 100% { transform: translate(38px, -30px); opacity: 0.35; }
+}
+.pg-note { animation: pg-note-float 2.4s ease-in-out infinite; }
+@keyframes pg-note-float { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-10px) rotate(5deg); } }
+.pg-beat-dot { animation: pg-beat 1.2s ease-in-out infinite; }
+@keyframes pg-beat { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .pg-cap span:first-child { opacity: 1; }
+  .pg-steps span { background: #fff; border-color: var(--line); color: var(--ink); }
+  .pg-steps span b { color: #0f766e; }
+  .pg-demo, .pg-wait, .pg-cue, .pg-support, .pg-praise { opacity: 0; }
+  .pg-draw-line { stroke-dashoffset: 0; }
+}
 /* Shared scene motion */
 .kid-bob { animation: hd-bob 2s ease-in-out infinite; }
 @keyframes hd-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
@@ -3786,8 +3950,8 @@ function stopRun() {
   const r = run;
   run = null;
   r.dead = true;
-  r.timers.forEach(clearTimeout);
-  r.intervals.forEach(clearInterval);
+  r.timers.forEach((t) => { if (t && t.id) clearTimeout(t.id); });
+  r.intervals.forEach((t) => { if (t && t.id) clearTimeout(t.id); });
   r.cleanups.forEach((f) => { try { f(); } catch (e) { /* ignore */ } });
   // Whole-site music keeps playing when a game stops — it only stops
   // on mute or logout (see audio.js / main.js).
@@ -3833,7 +3997,7 @@ function makeCtx(area, act, lv, onFinish, opts = {}) {
     },
   };
   const c = {
-    area, act, lv, adapt, dead: false, fin: false,
+    area, act, lv, adapt, dead: false, fin: false, paused: false,
     timers: [], intervals: [], cleanups: [],
     /** Level value: pass up to 5 values (Level 1–5). Old 3-value calls
         still work — levels past the list reuse the hardest value.
@@ -3852,8 +4016,58 @@ function makeCtx(area, act, lv, onFinish, opts = {}) {
     q: (sel) => area.querySelector(sel),
     qa: (sel) => [...area.querySelectorAll(sel)],
     html: (h) => { area.innerHTML = h; },
-    later(fn, ms) { const t = setTimeout(() => { if (!c.dead) fn(); }, ms); c.timers.push(t); return t; },
-    every(fn, ms) { const t = setInterval(() => { if (!c.dead) fn(); }, ms); c.intervals.push(t); return t; },
+    /* Pausable timers: the 「家長點陪玩」 guide freezes every game timer
+       while it is open and resumes with the remaining time on close, so
+       opening the guide never costs the child progress or time. */
+    later(fn, ms) {
+      const rec = { fn, ms, remaining: ms, due: 0, id: null, done: false };
+      const arm = () => {
+        rec.due = Date.now() + rec.remaining;
+        rec.id = setTimeout(() => {
+          rec.id = null; rec.done = true;
+          if (!c.dead && !c.paused) fn();
+        }, rec.remaining);
+      };
+      rec.arm = arm;
+      if (!c.paused) arm();
+      c.timers.push(rec);
+      return rec;
+    },
+    every(fn, ms) {
+      const rec = { fn, ms, remaining: ms, due: 0, id: null };
+      const arm = () => {
+        rec.due = Date.now() + rec.remaining;
+        rec.id = setTimeout(() => {
+          rec.id = null;
+          if (c.dead || c.paused) return;
+          fn();
+          rec.remaining = ms;
+          if (!c.dead && !c.paused) arm();
+        }, rec.remaining);
+      };
+      rec.arm = arm;
+      if (!c.paused) arm();
+      c.intervals.push(rec);
+      return rec;
+    },
+    pause() {
+      if (c.paused || c.dead) return;
+      c.paused = true;
+      [...c.timers, ...c.intervals].forEach((rec) => {
+        if (rec.id) {
+          clearTimeout(rec.id);
+          rec.id = null;
+          rec.remaining = Math.max(0, rec.due - Date.now());
+        }
+      });
+    },
+    resume() {
+      if (!c.paused || c.dead) return;
+      c.paused = false;
+      [...c.timers, ...c.intervals].forEach((rec) => {
+        if (!rec.id && !rec.done && rec.arm) rec.arm();
+      });
+    },
     onStop(f) { c.cleanups.push(f); },
     fb(id, text) { const e = area.querySelector("#" + id); if (e) e.textContent = text; },
     finish(detail) {
@@ -4340,6 +4554,7 @@ function rhythm(c) {
   let prev = performance.now(), raf = 0;
   function loop(t) {
     if (c.dead) return;
+    if (c.paused) { prev = t; raf = requestAnimationFrame(loop); return; }
     const dt = Math.min(0.05, (t - prev) / 1000);
     prev = t;
     x.clearRect(0, 0, W, H);
@@ -6061,6 +6276,352 @@ function bindHomeDemo(root) {
       if (typeof audio !== "undefined" && audio.click) audio.click();
     });
   });
+}
+
+/* ===== js/games/parent-guide.js ===== */
+// OT Play — 「家長點陪玩」 animated co-play guide, available inside every
+// game / home activity (header button + floating button). An original
+// parent character sits beside the child and models the co-play sequence:
+// sit beside -> demonstrate once -> wait -> cue with words / pointing ->
+// light hand support, then fade -> immediate specific praise. The scene,
+// captions and assistance change by activity type (tap-choice, drag,
+// pencil control, rhythm / body, home table-top, balance / safety).
+// Opening the guide pauses the game timers and the session clock;
+// closing it resumes from the same progress — nothing is restarted and
+// no record is written or lost.
+const PARENT_GUIDES = {
+  tap: {
+    label: "睇清楚先揀嘅遊戲",
+    cue: "邊個一樣？",
+    praise: "你睇清楚先揀！",
+    caps: [
+      "坐喺小朋友旁邊，唔好遮住螢幕",
+      "家長先指一指，示範睇清楚先揀",
+      "等一等，俾小朋友自己諗、自己撳",
+      "卡住先提示：「睇吓邊個一樣？」",
+      "需要時輕扶手腕帶方向，唔好代撳，慢慢放手",
+      "即刻具體讚：「你自己睇清楚先撳，好專心！」",
+    ],
+  },
+  drag: {
+    label: "拖放遊戲",
+    cue: "拖去邊個位？",
+    praise: "你自己拖到啱位！",
+    caps: [
+      "坐喺小朋友旁邊，目標位置要睇得清楚",
+      "家長慢慢示範拖一次，或者指住路線",
+      "等一等，俾小朋友自己拖，唔好搶住做",
+      "用手指目標提示：「拖去邊個位？」",
+      "需要時輕扶手腕幫起步，之後慢慢放手，唔好代做",
+      "即刻具體讚：「你堅持拖到啱位，好叻！」",
+    ],
+  },
+  pencil: {
+    label: "控筆／書寫遊戲",
+    cue: "由呢度慢慢去",
+    praise: "你慢慢畫，好穩定！",
+    caps: [
+      "坐喺旁邊，紙／螢幕放正，另一隻手扶住紙",
+      "家長示範握筆同起點，慢慢畫一小段",
+      "等一等，俾小朋友自己握、自己畫",
+      "指住起點提示：「由呢度慢慢去」",
+      "家長扶穩張紙；需要時輕扶手，之後慢慢放手",
+      "即刻具體讚：「你慢慢控制支筆，好穩定！」",
+    ],
+  },
+  rhythm: {
+    label: "節奏／身體動作遊戲",
+    cue: "跟住數 1、2、3",
+    praise: "你跟到節奏喇！",
+    caps: [
+      "坐／企喺小朋友旁邊，留返足夠活動空間",
+      "家長拍手數拍子，示範一個動作",
+      "等一等，俾小朋友自己跟，唔好拉住佢隻手",
+      "用說話提示：「跟住數 1、2、3」",
+      "需要時輕拍手背提示，之後收返隻手",
+      "即刻具體讚：「你聽住節奏跟到，好專心！」",
+    ],
+  },
+  home: {
+    label: "家居活動",
+    cue: "下一步做邊樣？",
+    praise: "你自己完成呢一步！",
+    caps: [
+      "坐／企喺小朋友旁邊，物料放喺伸手拎到嘅位置",
+      "家長慢慢示範一小步，唔好一次做晒",
+      "等一等，俾小朋友自己試，唔好急住接手",
+      "指住物料提示：「下一步做邊樣？」",
+      "家長扶穩盒／底座；需要時輕扶手，再慢慢放手",
+      "即刻具體讚：「你自己完成呢一步，好努力！」",
+    ],
+  },
+  balance: {
+    label: "平衡／大肌肉活動",
+    cue: "望前面，慢慢嚟",
+    praise: "你企得好穩！",
+    caps: [
+      "企喺小朋友旁邊偏後，清走障礙，椅／牆喺附近",
+      "家長先示範姿勢，同點樣扶住支撐",
+      "等一等，俾小朋友自己企穩，唔好即刻扶實",
+      "用說話提示：「望前面，慢慢嚟」",
+      "雙手喺旁邊準備保護；搖晃先輕扶，穩定就慢慢減少扶持",
+      "即刻具體讚：「你望住前面企得好穩！」",
+    ],
+  },
+};
+
+function parentGuideKind(a) {
+  if (a.type === "home") {
+    if (["h01", "h02", "h10", "h11"].includes(a.id)) return "balance";
+    if (["h12", "h13"].includes(a.id)) return "pencil";
+    return "home";
+  }
+  if (["trace", "chinese", "english", "lineTrace", "numbers", "strokeOrder"].includes(a.mode)) return "pencil";
+  if (["dexterity", "tangram", "maze"].includes(a.mode)) return "drag";
+  if (["rhythm", "bilateral", "planning", "finger"].includes(a.mode)) return "rhythm";
+  return "tap";
+}
+
+/** One activity-specific assistance tip under the animation. */
+function parentGuideTip(a, kind) {
+  const byId = {
+    h03: "用軟球，家長指住桶口俾小朋友瞄準；投完一齊數、一齊執波，唔好代投。",
+    h04: "家長只扶穩最底嗰層，唔好幫手重疊；杯塔倒咗都唔緊要，鼓勵再試。",
+    h05: "家長控制電筒，慢慢移動光點，唔好照眼睛；小朋友拍唔中就停低光點等佢。",
+    h06: "米／豆同小物件要成人全程看顧；先俾小朋友睇目標，再俾佢自己摸。",
+    h07: "提醒用拇指同食指捏；家長扶穩紙盒，唔好幫手夾開衣夾。",
+    h08: "家長一手扶穩張紙，小朋友沿粗線慢慢撕；撕歪咗都繼續，唔好代撕。",
+    h09: "家長先做一個手指動作，再等小朋友跟；做唔到就放慢節奏，逐隻手指練。",
+    h14: "只揀一個小步驟；家長扶穩拉鍊底／衫腳，小朋友自己拉／扣，唔好一次做晒成件衫。",
+    g15: "家長指住下一個路口問「行邊邊？」，俾小朋友自己拖，唔好代行。",
+    g28: "家長指住筆畫編號，逐畫提示次序，俾小朋友自己點。",
+    g29: "家長指住輪廓空位提示形狀；需要旋轉先講「轉一轉」，唔好代放。",
+    g31: "家長指住字嘅左右邊，問「邊邊有呢一畫？」，幫小朋友分辨鏡像。",
+  };
+  if (byId[a.id]) return byId[a.id];
+  const byKind = {
+    tap: "家長嘅手指只做提示，唔好撳答案；答錯都唔扣分，俾小朋友再睇清楚。",
+    drag: "家長指目標、講方向就夠，隻手唔好拖埋最後嗰段，成功要留俾小朋友。",
+    pencil: "留意三指握筆：拇指、食指捏住，中指托住；攰就停一停，唔好捉實隻手畫。",
+    rhythm: "跟唔上就放慢拍子、減少動作，唔好捉住小朋友隻手跟節奏。",
+    home: "一次只做一小步；做唔到就將步驟拆細啲，唔好成個活動代做。",
+    balance: "安全行先：地面防滑、周圍清空；家長企喺容易扶到嘅位置，但唔好全程扶實。",
+  };
+  return byKind[kind];
+}
+
+function pgArm(x, y, cls, len) {
+  return `<g transform="translate(${x} ${y})"><g class="${cls}">
+    <path d="M${-len} 26 Q${-len / 2} 10 -6 2" fill="none" stroke="#0d9488" stroke-width="15" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="10" fill="#ffd9b3"/>
+    <path d="M6 -2 L22 -6" stroke="#ffd9b3" stroke-width="8" stroke-linecap="round"/>
+  </g></g>`;
+}
+function pgBubble(x, y, w, text, cls, fill) {
+  return `<g transform="translate(${x} ${y})"><g class="${cls}">
+    <rect x="${-w / 2}" y="-17" width="${w}" height="34" rx="17" fill="${fill}" stroke="#ffffff" stroke-width="3"/>
+    <path d="M-34 14 L-46 30 L-16 16 Z" fill="${fill}"/>
+    <text x="0" y="6" text-anchor="middle" font-size="15" font-weight="800" fill="#ffffff">${esc(text)}</text>
+  </g></g>`;
+}
+function pgStarPath(x, y, s) {
+  return `<path transform="translate(${x} ${y}) scale(${s})" d="M0 -16 L4.5 -5 L16 -5 L7 3 L10.5 14 L0 7.5 L-10.5 14 L-7 3 L-16 -5 L-4.5 -5 Z" fill="#facc15" stroke="#d97706" stroke-width="1.6" stroke-linejoin="round"/>`;
+}
+
+function parentGuideSVG(a, kind, guide) {
+  const balance = kind === "balance";
+  const parent = hdKid(balance ? 88 : 82, 198, 1.08, {
+    shirt: "#0d9488", pants: "#334155", hair: "#1e293b", bun: true,
+    wrapCls: "pg-parent", armL: [-26, 30], armR: [30, 28],
+  });
+  const child = balance
+    ? hdKid(232, 198, 0.96, {
+        shirt: "#f97316", pants: "#2563eb", wrapCls: "pg-balance-child",
+        armL: [-42, -24], armR: [42, -24], legL: [-12, 52], legR: [38, -6],
+      })
+    : hdKid(268, 198, 0.92, {
+        shirt: "#f97316", pants: "#2563eb", wrapCls: "pg-child",
+        armL: [-42, 14], armR: [24, 30],
+      });
+
+  let prop = "";
+  if (kind === "tap") {
+    prop = `<g><rect x="146" y="72" width="112" height="84" rx="13" fill="#1e293b"/>
+      <rect x="154" y="80" width="96" height="68" rx="8" fill="#eff6ff"/>
+      <circle cx="178" cy="104" r="15" fill="#bfdbfe"/><circle cx="178" cy="104" r="8" fill="#3b82f6"/>
+      <circle cx="226" cy="104" r="15" fill="#fee2e2"/><circle cx="226" cy="104" r="8" fill="#ef4444"/>
+      <circle class="pg-target-ring" cx="202" cy="132" r="17" fill="none" stroke="#f59e0b" stroke-width="4"/>
+      ${pgStarPath(202, 132, 0.95)}
+      <g transform="translate(238 140)"><g class="pg-child-hand">
+        <circle r="10" fill="#ffd9b3"/><path d="M-4 -6 L-13 -17" stroke="#ffd9b3" stroke-width="8" stroke-linecap="round"/>
+      </g></g></g>`;
+  } else if (kind === "drag") {
+    prop = `<g><rect x="142" y="72" width="120" height="84" rx="13" fill="#1e293b"/>
+      <rect x="150" y="80" width="104" height="68" rx="8" fill="#f5f3ff"/>
+      <path d="M166 132 L184 100 L202 132 Z" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="5 5"/>
+      <path d="M222 132 L240 100 L258 132 Z" fill="none" stroke="#8b5cf6" stroke-width="4" stroke-dasharray="6 5"/>
+      <circle class="pg-target-ring" cx="240" cy="118" r="24" fill="none" stroke="#f59e0b" stroke-width="4"/>
+      <g class="pg-drag-piece"><path d="M166 132 L184 100 L202 132 Z" fill="#f97316" stroke="#c2410c" stroke-width="3" stroke-linejoin="round"/></g>
+      <path d="M190 92 Q214 78 236 92" fill="none" stroke="#f59e0b" stroke-width="4" stroke-dasharray="3 8" stroke-linecap="round"/></g>`;
+  } else if (kind === "pencil") {
+    prop = `<g><rect x="148" y="66" width="112" height="92" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="3"/>
+      <path d="M164 132 Q188 84 210 112 T246 88" fill="none" stroke="#94a3b8" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round"/>
+      <path class="pg-draw-line" pathLength="120" d="M164 132 Q188 84 210 112 T246 88" fill="none" stroke="#f97316" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="164" cy="132" r="7" fill="#22c55e"/>
+      <g transform="translate(238 104)"><g class="pg-child-hand"><g transform="rotate(28)">
+        <rect x="-6" y="-44" width="12" height="36" rx="4" fill="#facc15"/>
+        <path d="M-6 -8 L0 6 L6 -8 Z" fill="#fde68a"/><path d="M-2.4 -1 L0 6 L2.4 -1 Z" fill="#334155"/>
+        <rect x="-6" y="-52" width="12" height="9" rx="3" fill="#fda4af"/>
+      </g><circle cx="10" cy="-26" r="9" fill="#ffd9b3"/></g></g></g>`;
+  } else if (kind === "rhythm") {
+    const cols = ["#ef4444", "#3b82f6", "#22c55e", "#eab308"];
+    prop = `<g><rect x="140" y="84" width="128" height="72" rx="14" fill="#1e293b"/>
+      ${cols.map((c, i) => `<circle class="pg-beat-dot" style="animation-delay:${i * 0.3}s" cx="${164 + i * 27}" cy="120" r="12" fill="${c}" stroke="#ffffff" stroke-width="3"/>`).join("")}
+      <text class="pg-note" x="158" y="72" font-size="34" font-weight="800" fill="#a855f7">♪</text>
+      <text class="pg-note" style="animation-delay:-1.2s" x="232" y="66" font-size="30" font-weight="800" fill="#ec4899">♪</text>
+      <g transform="translate(246 142)"><g class="pg-child-hand">
+        <circle r="10" fill="#ffd9b3"/><path d="M-4 -6 L-12 -16" stroke="#ffd9b3" stroke-width="8" stroke-linecap="round"/>
+      </g></g></g>`;
+  } else if (kind === "home") {
+    prop = `<g>
+      <path d="M162 156 L168 118 L198 118 L204 156 Z" fill="#ef4444"/>
+      <path d="M206 156 L212 118 L242 118 L248 156 Z" fill="#3b82f6"/>
+      <g class="pg-stack-top"><path d="M184 118 L190 82 L220 82 L226 118 Z" fill="#22c55e"/>
+        <ellipse cx="205" cy="82" rx="15" ry="5" fill="#ffffff" opacity="0.8"/></g>
+      <circle cx="252" cy="140" r="15" fill="#f97316"/>
+      <path d="M237 140 H267 M252 125 V155" stroke="#7c2d12" stroke-width="2.4"/>
+      <circle class="pg-target-ring" cx="205" cy="100" r="27" fill="none" stroke="#f59e0b" stroke-width="4"/>
+    </g>`;
+  } else {
+    prop = `<g>
+      <ellipse cx="232" cy="200" rx="76" ry="11" fill="#5eead4"/>
+      <rect x="292" y="82" width="13" height="104" rx="6" fill="#92400e"/>
+      <rect x="292" y="82" width="46" height="12" rx="6" fill="#b45309"/>
+      <rect x="292" y="128" width="50" height="11" rx="5" fill="#b45309"/>
+      <rect x="330" y="139" width="11" height="50" fill="#92400e"/>
+      <path d="M150 196 H314" stroke="#0f766e" stroke-width="4" stroke-dasharray="8 8" stroke-linecap="round"/>
+    </g>`;
+  }
+
+  const table = balance ? "" : `<g><rect x="128" y="156" width="156" height="13" rx="6" fill="#b45309"/>
+    <rect x="142" y="169" width="11" height="30" fill="#92400e"/>
+    <rect x="258" y="169" width="11" height="30" fill="#92400e"/></g>`;
+  const wait = `<g transform="translate(86 34)"><g class="pg-wait">
+    <rect x="-42" y="-17" width="84" height="34" rx="17" fill="#ffffff" stroke="#5eead4" stroke-width="3"/>
+    <circle cx="-24" cy="0" r="10" fill="none" stroke="#0f766e" stroke-width="3"/>
+    <path d="M-24 -7 V0 L-18 4" fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+    <text x="12" y="6" text-anchor="middle" font-size="15" font-weight="800" fill="#0f766e">等一等</text>
+  </g></g>`;
+  const demoArm = pgArm(balance ? 176 : 164, balance ? 104 : 102, "pg-demo", 62);
+  const cueArm = pgArm(balance ? 188 : 176, balance ? 132 : 128, "pg-cue", 74);
+  const supportArm = kind === "pencil"
+    ? pgArm(158, 148, "pg-support", 58)
+    : balance
+      ? `<g transform="translate(196 132)"><g class="pg-support">
+          <path d="M-88 30 Q-44 14 -6 2" fill="none" stroke="#0d9488" stroke-width="15" stroke-linecap="round"/>
+          <circle cx="0" cy="0" r="10" fill="#ffd9b3"/>
+          <path d="M70 34 Q44 16 12 4" fill="none" stroke="#0d9488" stroke-width="13" stroke-linecap="round" opacity="0.75"/>
+          <circle cx="8" cy="2" r="9" fill="#ffd9b3"/>
+        </g></g>`
+      : pgArm(224, 140, "pg-support", 112);
+  const praise = `<g class="pg-praise">
+    ${pgStarPath(150, 58, 0.9)}${pgStarPath(196, 42, 1.1)}${pgStarPath(244, 56, 0.9)}
+    <circle cx="122" cy="112" r="11" fill="#ffd9b3"/><circle cx="142" cy="104" r="11" fill="#ffd9b3"/>
+  </g>`;
+
+  return `<svg viewBox="0 0 360 220" role="img" aria-label="家長點陪玩動畫：家長坐喺小朋友旁邊，先示範、等小朋友自己試、用說話提示、輕扶再放手，最後具體讚賞">
+    ${hdRoom(balance ? "#ccfbf1" : "#e0f2fe", balance ? "#99f6e4" : "#bae6fd")}
+    ${parent}${child}${table}${prop}
+    ${demoArm}${cueArm}${supportArm}${wait}
+    ${pgBubble(206, 30, 168, guide.cue, "pg-cue", "#2563eb")}
+    ${praise}
+    ${pgBubble(206, 30, 190, guide.praise, "pg-praise", "#16a34a")}
+  </svg>`;
+}
+
+function parentGuideBody(a) {
+  const kind = parentGuideKind(a);
+  const guide = PARENT_GUIDES[kind];
+  return `<div class="pg-stage">${parentGuideSVG(a, kind, guide)}</div>
+    <div class="pg-cap" aria-hidden="true">${guide.caps.map((t) => `<span>${esc(t)}</span>`).join("")}</div>
+    <div class="pg-steps" aria-label="家長陪玩六個步驟">
+      ${guide.caps.map((t, i) => `<span><b>${i + 1}</b>${esc(t)}</span>`).join("")}
+    </div>
+    <div class="pg-tip">💡 ${esc(a.name)}留意：${esc(parentGuideTip(a, kind))}</div>`;
+}
+
+let parentGuideState = null;
+function openParentGuide(a, trigger) {
+  if (!a || parentGuideState) return;
+  const kind = parentGuideKind(a);
+  const guide = PARENT_GUIDES[kind];
+  const openedAt = Date.now();
+  const activeRun = (typeof run !== "undefined" && run && run.act && run.act.id === a.id) ? run : null;
+  if (activeRun) activeRun.pause();
+  document.body.classList.add("pg-open");
+  const overlay = document.createElement("div");
+  overlay.className = "pg-overlay";
+  overlay.innerHTML = `<div class="pg-box" role="dialog" aria-modal="true" aria-labelledby="pgTitle">
+    <div class="pg-head">
+      <div>
+        <h2 id="pgTitle">👨‍👩‍👧 家長點陪玩</h2>
+        <p class="muted">${esc(a.icon)} ${esc(a.name)} · ${esc(guide.label)}：示範一次，等小朋友自己試，提示唔代做。</p>
+      </div>
+      <button class="pg-close" type="button" data-pg-close aria-label="關閉家長點陪玩">✕</button>
+    </div>
+    <div data-pg-body>${parentGuideBody(a)}</div>
+    <div class="pg-actions">
+      <button class="btn secondary" type="button" data-pg-replay>↻ 重播動畫</button>
+      <button class="btn parent-guide-btn" type="button" data-pg-close>繼續玩 ▶</button>
+    </div>
+    <p class="muted pg-resume-note">遊戲已暫停；關閉後由剛才進度繼續，唔會重新開始。</p>
+  </div>`;
+  document.body.appendChild(overlay);
+  const onKey = (e) => {
+    if (e.key === "Escape") { e.preventDefault(); closeParentGuide(); return; }
+    if (e.key !== "Tab") return;
+    const btns = [...overlay.querySelectorAll("button")].filter((b) => !b.disabled);
+    if (!btns.length) return;
+    const first = btns[0], last = btns[btns.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  };
+  parentGuideState = { overlay, openedAt, trigger, activeRun, onKey };
+  overlay.querySelectorAll("[data-pg-close]").forEach((b) =>
+    b.addEventListener("click", closeParentGuide));
+  overlay.querySelector("[data-pg-replay]").addEventListener("click", () => {
+    const body = overlay.querySelector("[data-pg-body]");
+    if (body) body.innerHTML = parentGuideBody(a);
+    if (typeof audio !== "undefined" && audio.click) audio.click();
+  });
+  overlay.addEventListener("pointerdown", (e) => {
+    if (e.target === overlay) closeParentGuide();
+  });
+  document.addEventListener("keydown", onKey);
+  const closeBtn = overlay.querySelector(".pg-close");
+  if (closeBtn) closeBtn.focus();
+  if (typeof audio !== "undefined" && audio.click) audio.click();
+}
+
+function closeParentGuide() {
+  if (!parentGuideState) return;
+  const { overlay, openedAt, trigger, activeRun, onKey } = parentGuideState;
+  parentGuideState = null;
+  const pausedMs = Math.max(0, Date.now() - openedAt);
+  // Shift the session clock by the time spent reading the guide, so the
+  // training-time target is not eaten up while the game is paused.
+  if (typeof session !== "undefined" && session && session.startedAt) {
+    session.startedAt += pausedMs;
+  }
+  if (activeRun && !activeRun.dead) {
+    activeRun.startedAt += pausedMs;
+    activeRun.resume();
+  }
+  document.removeEventListener("keydown", onKey);
+  overlay.remove();
+  document.body.classList.remove("pg-open");
+  if (trigger && document.contains(trigger)) trigger.focus();
+  if (typeof audio !== "undefined" && audio.click) audio.click();
 }
 
 /* ===== js/games/physical.js ===== */
@@ -8999,7 +9560,7 @@ function launch(activityId, lvOverride, opts = {}) {
 
 /** Header + empty game area, shared by the start screen and every new round. */
 function renderGameShell(a, lv, durationSec) {
-  content.innerHTML = `<div class="panel">
+  content.innerHTML = `<div class="panel game-panel">
     <div class="row"><div>
       <span class="badge">${esc(goalLabel(a.goal))}</span>
       <span class="pill">${a.type === "home" ? "家居活動" : "屏幕遊戲"}</span>
@@ -9007,10 +9568,16 @@ function renderGameShell(a, lv, durationSec) {
       <h2 class="h-tight">${esc(a.icon)} ${esc(a.name)}</h2>
       <p class="muted">${esc(a.desc)}</p>
     </div>
-    <button class="btn secondary" type="button" id="exitGame">← 返回列表</button></div>
+    <div class="game-head-actions">
+      <button class="btn parent-guide-btn" type="button" data-parent-guide aria-haspopup="dialog">👨‍👩‍👧 家長點陪玩</button>
+      <button class="btn secondary" type="button" id="exitGame">← 返回列表</button>
+    </div></div>
     <div id="gameArea" class="game"></div>
+    <button class="parent-guide-fab" type="button" data-parent-guide aria-haspopup="dialog" aria-label="家長點陪玩動畫示範">👨‍👩‍👧 家長點陪玩</button>
   </div>`;
   document.getElementById("exitGame").addEventListener("click", () => { stopRun(); audio.ensureSiteMusic(); render(); });
+  content.querySelectorAll("[data-parent-guide]").forEach((btn) =>
+    btn.addEventListener("click", () => openParentGuide(a, btn)));
 }
 
 function startGame(a, staff) {
@@ -9152,6 +9719,6 @@ render();
 </script>
 <style>@media (max-width:640px){.table{min-width:0!important;font-size:.9rem}.scroll-x{overflow-x:auto}}</style>
 <script src="config.js?v=1"></script>
-<script src="sync.js?v=6"></script>
+<script src="sync.js?v=7"></script>
 </body>
 </html>

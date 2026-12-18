@@ -333,6 +333,317 @@ button.step-card.done-step { border-color: var(--green); background: var(--green
 button.step-card.done-step .step-num { background: var(--green); }
 .step-text { flex: 1 1 200px; }
 .step-card .step-cue { font-size: 0.8rem; color: var(--muted); border: none; background: none; padding: 0; margin: 0; }
+/* OT Play — home-activity animated demos: original SVG scenes that loop
+   to show how each of the 14 home activities is played. One 8-second
+   master loop drives the scene, the subtitle caption and the step chips
+   together, so the words always match the action on screen. */
+.home-demo {
+  max-width: 600px; margin: 12px auto; padding: 12px;
+  border: 2px solid #fed7aa; background: #fff7ed; border-radius: 16px;
+}
+.home-demo-head {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  justify-content: space-between; margin-bottom: 10px;
+}
+.home-demo-head strong { font-size: 1.05rem; }
+.home-demo-head .btn { min-height: 44px; padding: 8px 16px; }
+.home-demo-stage {
+  position: relative; border-radius: 12px 12px 0 0; overflow: hidden;
+  border: 2px solid var(--line); border-bottom: none; background: #e0f2fe;
+}
+.home-demo-stage svg { display: block; width: 100%; height: auto; }
+/* Subtitle bar under the scene, so captions never cover the action. */
+.demo-cap {
+  position: relative; height: 48px;
+  background: #1e293b; border: 2px solid var(--line); border-top: none;
+  border-radius: 0 0 12px 12px; color: #fff;
+  font-weight: 700; font-size: clamp(0.95rem, 3.8vw, 1.08rem);
+}
+.demo-cap span {
+  position: absolute; inset: 0; display: flex; align-items: center;
+  justify-content: center; text-align: center; padding: 4px 16px;
+  opacity: 0; animation: hd-cap 8s ease-in-out infinite;
+}
+.demo-cap span:nth-child(2) { animation-delay: 2s; }
+.demo-cap span:nth-child(3) { animation-delay: 4s; }
+.demo-cap span:nth-child(4) { animation-delay: 6s; }
+@keyframes hd-cap {
+  0% { opacity: 0; transform: translateY(6px); }
+  3%, 22% { opacity: 1; transform: translateY(0); }
+  25%, 100% { opacity: 0; transform: translateY(-4px); }
+}
+.demo-steps { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.demo-steps span {
+  background: #fff; border: 2px solid var(--line); border-radius: 999px;
+  padding: 4px 12px; font-size: 0.88rem; font-weight: 600; color: var(--muted);
+  animation: hd-chip 8s ease-in-out infinite;
+}
+.demo-steps span b { color: var(--orange-dark); margin-right: 4px; }
+.demo-steps span:nth-child(2) { animation-delay: 2s; }
+.demo-steps span:nth-child(3) { animation-delay: 4s; }
+.demo-steps span:nth-child(4) { animation-delay: 6s; }
+@keyframes hd-chip {
+  0%, 23% { background: var(--orange); border-color: var(--orange); color: #fff; }
+  26%, 100% { background: #fff; border-color: var(--line); color: var(--muted); }
+}
+.demo-steps span:first-child { background: var(--orange); border-color: var(--orange); color: #fff; }
+/* Small looping preview on activity cards (home activities only). */
+.demo-preview {
+  height: 150px; border-radius: 12px; overflow: hidden;
+  border: 2px solid var(--line); background: #e0f2fe;
+}
+.demo-preview svg { display: block; width: 100%; height: 100%; }
+.home-demo svg [class], .demo-preview svg [class] { transform-box: fill-box; }
+@media (prefers-reduced-motion: reduce) {
+  /* Static scene + first caption; every step stays readable in the chips. */
+  .home-demo *, .demo-preview * { animation: none !important; }
+  .demo-cap span:first-child { opacity: 1; }
+  .demo-steps span { background: #fff; border-color: var(--line); color: var(--ink); }
+}
+/* Shared scene motion */
+.kid-bob { animation: hd-bob 2s ease-in-out infinite; }
+@keyframes hd-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+.kid-eyes { transform-origin: 50% 50%; animation: hd-blink 4s ease-in-out infinite; }
+@keyframes hd-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.12); } }
+.cape-flutter { transform-origin: 50% 0%; animation: hd-cape 2s ease-in-out infinite; }
+@keyframes hd-cape { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(4deg); } }
+.star-pop { transform-origin: 50% 50%; opacity: 0; animation: hd-starpop 8s ease-in-out infinite; }
+@keyframes hd-starpop {
+  0%, 52% { opacity: 0; transform: scale(0.3) rotate(-20deg); }
+  60%, 82% { opacity: 1; transform: scale(1) rotate(10deg); }
+  92%, 100% { opacity: 0; transform: scale(0.5); }
+}
+.count-dot { opacity: 0.25; animation: hd-count 8s ease-in-out infinite; }
+@keyframes hd-count { 0%, 18% { opacity: 0.25; } 26%, 88% { opacity: 1; } 96%, 100% { opacity: 0.25; } }
+/* h01 搖船冒險 */
+.boat-rock { transform-origin: 50% 92%; animation: hd-boat 4s ease-in-out infinite; }
+@keyframes hd-boat {
+  0%, 100% { transform: rotate(-4deg) translateY(0); }
+  25% { transform: rotate(0deg) translateY(-5px); }
+  50% { transform: rotate(4deg) translateY(0); }
+  75% { transform: rotate(0deg) translateY(3px); }
+}
+.wave-move { animation: hd-wave 3s ease-in-out infinite alternate; }
+@keyframes hd-wave { from { transform: translateX(-9px); } to { transform: translateX(9px); } }
+.clap-l { transform-origin: 0% 100%; animation: hd-clapl 1s ease-in-out infinite; }
+.clap-r { transform-origin: 100% 100%; animation: hd-clapr 1s ease-in-out infinite; }
+@keyframes hd-clapl { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(24deg); } }
+@keyframes hd-clapr { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-24deg); } }
+.arrow-cue { animation: hd-arrow 2s ease-in-out infinite; }
+@keyframes hd-arrow { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+/* h02 單腳英雄 */
+.balance { transform-origin: 50% 100%; animation: hd-balance 2.6s ease-in-out infinite; }
+@keyframes hd-balance { 0%, 100% { transform: rotate(-2.6deg); } 50% { transform: rotate(2.6deg); } }
+.arm-flap-l { transform-origin: 100% 100%; animation: hd-flapl 1.3s ease-in-out infinite; }
+.arm-flap-r { transform-origin: 0% 100%; animation: hd-flapr 1.3s ease-in-out infinite; }
+@keyframes hd-flapl { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-13deg); } }
+@keyframes hd-flapr { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(13deg); } }
+/* h03 投球入桶 */
+.ball-throw { animation: hd-ball 8s ease-in-out infinite; }
+@keyframes hd-ball {
+  0%, 18% { transform: translate(132px, 66px); opacity: 1; }
+  30% { transform: translate(185px, 34px); opacity: 1; }
+  42% { transform: translate(240px, 40px); opacity: 1; }
+  54% { transform: translate(286px, 96px); opacity: 1; }
+  62%, 84% { transform: translate(286px, 128px); opacity: 1; }
+  90%, 100% { transform: translate(286px, 128px); opacity: 0; }
+}
+.arm-throw { transform-origin: 0% 100%; animation: hd-throw 8s ease-in-out infinite; }
+@keyframes hd-throw {
+  0%, 14% { transform: rotate(18deg); }
+  26%, 60% { transform: rotate(-38deg); }
+  78%, 100% { transform: rotate(0deg); }
+}
+.bucket-bounce { transform-origin: 50% 100%; animation: hd-bucket 8s ease-in-out infinite; }
+@keyframes hd-bucket {
+  0%, 52% { transform: scaleY(1); }
+  58% { transform: scaleY(0.88); }
+  66% { transform: scaleY(1.05); }
+  74%, 100% { transform: scaleY(1); }
+}
+/* h04 杯塔挑戰 */
+.cup-in { opacity: 0; animation: hd-cup 8s ease-in-out infinite; }
+@keyframes hd-cup {
+  0% { opacity: 0; transform: translateY(-30px); }
+  9%, 88% { opacity: 1; transform: translateY(0); }
+  96%, 100% { opacity: 0; transform: translateY(0); }
+}
+.tower-wobble { transform-origin: 50% 100%; animation: hd-tower 8s ease-in-out infinite; }
+@keyframes hd-tower {
+  0%, 62% { transform: rotate(0deg); }
+  70% { transform: rotate(1.8deg); }
+  78% { transform: rotate(-1.4deg); }
+  86%, 100% { transform: rotate(0deg); }
+}
+.arm-place { transform-origin: 100% 0%; animation: hd-place 2s ease-in-out infinite; }
+@keyframes hd-place { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-14deg); } }
+/* h05 光影追逐 */
+.spot-move { animation: hd-spot 8s ease-in-out infinite; }
+@keyframes hd-spot {
+  0%, 12% { transform: translate(92px, 62px); }
+  30% { transform: translate(182px, 44px); }
+  50%, 62% { transform: translate(252px, 78px); }
+  80% { transform: translate(150px, 122px); }
+  100% { transform: translate(92px, 62px); }
+}
+.beam-pulse { animation: hd-beam 2s ease-in-out infinite; }
+@keyframes hd-beam { 0%, 100% { opacity: 0.14; } 50% { opacity: 0.26; } }
+.arm-pat { transform-origin: 100% 100%; animation: hd-pat 8s ease-in-out infinite; }
+@keyframes hd-pat {
+  0%, 38% { transform: rotate(0deg); }
+  50%, 62% { transform: rotate(-22deg); }
+  78%, 100% { transform: rotate(0deg); }
+}
+/* h06 尋寶遊戲 */
+.dig-l { transform-origin: 0% 0%; animation: hd-digl 1.1s ease-in-out infinite; }
+.dig-r { transform-origin: 0% 0%; animation: hd-digr 1.1s ease-in-out infinite; }
+@keyframes hd-digl { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(16deg); } }
+@keyframes hd-digr { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-16deg); } }
+.toy-pop { animation: hd-toy 8s ease-in-out infinite; }
+@keyframes hd-toy {
+  0%, 42% { transform: translateY(34px); opacity: 0; }
+  56%, 84% { transform: translateY(0); opacity: 1; }
+  94%, 100% { transform: translateY(20px); opacity: 0; }
+}
+.grain-fly { opacity: 0; animation: hd-grain 1.1s ease-out infinite; }
+@keyframes hd-grain {
+  0% { transform: translateY(0); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateY(-22px); opacity: 0; }
+}
+/* h07 衣夾挑戰 */
+.pin-move { animation: hd-pin 8s ease-in-out infinite; }
+@keyframes hd-pin {
+  0%, 14% { transform: translate(258px, 128px); opacity: 1; }
+  34% { transform: translate(226px, 84px); opacity: 1; }
+  50%, 84% { transform: translate(176px, 66px); opacity: 1; }
+  92%, 100% { transform: translate(176px, 66px); opacity: 0; }
+}
+.pin-half-l { transform-origin: 100% 0%; animation: hd-pinhalfl 8s ease-in-out infinite; }
+.pin-half-r { transform-origin: 0% 0%; animation: hd-pinhalfr 8s ease-in-out infinite; }
+@keyframes hd-pinhalfl { 0%, 30% { transform: rotate(10deg); } 46%, 100% { transform: rotate(0deg); } }
+@keyframes hd-pinhalfr { 0%, 30% { transform: rotate(-10deg); } 46%, 100% { transform: rotate(0deg); } }
+.shirt-sway { transform-origin: 50% 0%; animation: hd-shirt 3s ease-in-out infinite; }
+@keyframes hd-shirt { 0%, 100% { transform: rotate(-2.4deg); } 50% { transform: rotate(2.4deg); } }
+.pinch-l { animation: hd-pinchl 8s ease-in-out infinite; }
+.pinch-r { animation: hd-pinchr 8s ease-in-out infinite; }
+@keyframes hd-pinchl { 0%, 14% { transform: translate(240px, 104px); } 34% { transform: translate(208px, 60px); } 50%, 84% { transform: translate(158px, 42px); } 92%, 100% { transform: translate(158px, 42px); opacity: 0; } }
+@keyframes hd-pinchr { 0%, 14% { transform: translate(276px, 104px); } 34% { transform: translate(244px, 60px); } 50%, 84% { transform: translate(194px, 42px); } 92%, 100% { transform: translate(194px, 42px); opacity: 0; } }
+/* h08 撕紙螺旋 */
+.tear-line { stroke-dasharray: 420; stroke-dashoffset: 420; animation: hd-tear 8s ease-in-out infinite; }
+@keyframes hd-tear {
+  0%, 10% { stroke-dashoffset: 420; }
+  72%, 90% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 420; }
+}
+.tear-hand { animation: hd-tearhand 8s ease-in-out infinite; }
+@keyframes hd-tearhand {
+  0%, 10% { transform: translate(196px, 96px); }
+  34% { transform: translate(150px, 62px); }
+  54% { transform: translate(112px, 118px); }
+  72%, 88% { transform: translate(150px, 168px); }
+  100% { transform: translate(196px, 96px); }
+}
+.strip-sway { transform-origin: 50% 0%; animation: hd-strip 2.4s ease-in-out infinite; }
+@keyframes hd-strip { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(5deg); } }
+/* h09 手指舞蹈 */
+.finger-dance { transform-origin: 50% 100%; animation: hd-finger 2.5s ease-in-out infinite; }
+@keyframes hd-finger {
+  0%, 100% { transform: rotate(0deg) scaleY(1); }
+  18% { transform: rotate(-9deg) scaleY(0.82); }
+  36% { transform: rotate(6deg) scaleY(1.04); }
+}
+.note-float { opacity: 0; animation: hd-note 4s ease-in-out infinite; }
+@keyframes hd-note {
+  0% { transform: translateY(10px); opacity: 0; }
+  25%, 70% { opacity: 1; }
+  100% { transform: translateY(-26px); opacity: 0; }
+}
+/* h10 雙手拍氣球 */
+.balloon-bounce { animation: hd-balloon 4s ease-in-out infinite; }
+@keyframes hd-balloon {
+  0%, 100% { transform: translate(118px, 66px) scale(1, 1); }
+  8% { transform: translate(128px, 60px) scale(1.08, 0.9); }
+  25% { transform: translate(180px, 46px) scale(1, 1); }
+  50% { transform: translate(242px, 66px) scale(1, 1); }
+  58% { transform: translate(232px, 60px) scale(1.08, 0.9); }
+  75% { transform: translate(180px, 46px) scale(1, 1); }
+}
+.pat-l { transform-origin: 100% 100%; animation: hd-patl 4s ease-in-out infinite; }
+.pat-r { transform-origin: 0% 100%; animation: hd-patr 4s ease-in-out infinite; }
+@keyframes hd-patl { 0%, 12% { transform: rotate(-16deg); } 30%, 82% { transform: rotate(6deg); } 100% { transform: rotate(-16deg); } }
+@keyframes hd-patr { 0%, 38% { transform: rotate(-6deg); } 50%, 62% { transform: rotate(16deg); } 82%, 100% { transform: rotate(-6deg); } }
+/* h11 小蟹運送 */
+.crab-walk { animation: hd-crabwalk 8s ease-in-out infinite; }
+@keyframes hd-crabwalk {
+  0%, 8% { transform: translateX(0); opacity: 1; }
+  46%, 60% { transform: translateX(168px); opacity: 1; }
+  92%, 100% { transform: translateX(0); opacity: 1; }
+}
+.step-leg-l { transform-origin: 50% 0%; animation: hd-stepl 0.9s ease-in-out infinite; }
+.step-leg-r { transform-origin: 50% 0%; animation: hd-stepr 0.9s ease-in-out infinite; }
+@keyframes hd-stepl { 0%, 100% { transform: rotate(11deg); } 50% { transform: rotate(-11deg); } }
+@keyframes hd-stepr { 0%, 100% { transform: rotate(-11deg); } 50% { transform: rotate(11deg); } }
+.claw-snap { transform-origin: 50% 100%; animation: hd-claw 0.9s ease-in-out infinite; }
+@keyframes hd-claw { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-16deg); } }
+/* h12 迷宮挑戰 */
+.maze-route { stroke-dasharray: 560; stroke-dashoffset: 560; animation: hd-route 8s ease-in-out infinite; }
+@keyframes hd-route {
+  0%, 8% { stroke-dashoffset: 560; }
+  74%, 90% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 560; }
+}
+.maze-dot { animation: hd-mazedot 8s ease-in-out infinite; }
+@keyframes hd-mazedot {
+  0%, 8% { transform: translate(82px, 172px); }
+  26% { transform: translate(82px, 72px); }
+  40% { transform: translate(152px, 72px); }
+  54% { transform: translate(152px, 142px); }
+  66% { transform: translate(222px, 142px); }
+  78%, 90% { transform: translate(222px, 62px); }
+  100% { transform: translate(82px, 172px); }
+}
+/* h13 圖形拼畫 */
+.draw-line { stroke-dasharray: 300; stroke-dashoffset: 300; animation: hd-draw 8s ease-in-out infinite; }
+@keyframes hd-draw {
+  0%, 12% { stroke-dashoffset: 300; }
+  58%, 90% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 300; }
+}
+.pencil-draw { animation: hd-pencil 8s ease-in-out infinite; }
+@keyframes hd-pencil {
+  0%, 12% { transform: translate(196px, 58px) rotate(0deg); }
+  36% { transform: translate(238px, 96px) rotate(7deg); }
+  58%, 82% { transform: translate(196px, 58px) rotate(0deg); }
+  100% { transform: translate(196px, 58px) rotate(0deg); }
+}
+.shape-fill { opacity: 0.18; animation: hd-shapefill 8s ease-in-out infinite; }
+@keyframes hd-shapefill { 0%, 52% { opacity: 0.18; } 66%, 90% { opacity: 1; } 100% { opacity: 0.18; } }
+/* h14 自理小幫手 */
+.zip-pull { animation: hd-zip 8s ease-in-out infinite; }
+@keyframes hd-zip {
+  0%, 16% { transform: translateY(0); }
+  56%, 86% { transform: translateY(-78px); }
+  100% { transform: translateY(0); }
+}
+.zip-closed { stroke-dasharray: 92; stroke-dashoffset: 92; animation: hd-zipclosed 8s ease-in-out infinite; }
+@keyframes hd-zipclosed {
+  0%, 16% { stroke-dashoffset: 92; }
+  56%, 86% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 92; }
+}
+.button-pop { transform-origin: 50% 50%; animation: hd-button 8s ease-in-out infinite; }
+@keyframes hd-button {
+  0%, 58% { transform: scale(1); }
+  68% { transform: scale(1.35); }
+  78%, 100% { transform: scale(1); }
+}
+.thumb-up { transform-origin: 0% 100%; animation: hd-thumb 8s ease-in-out infinite; }
+@keyframes hd-thumb {
+  0%, 56% { transform: rotate(0deg); }
+  68%, 88% { transform: rotate(-26deg); }
+  100% { transform: rotate(0deg); }
+}
 /* OT Play — fun: rewards, character, shop, coin animations.
    Colours are bright on purpose; game play areas stay calm (see games.css)
    so children can concentrate during a game. */
@@ -1618,7 +1929,7 @@ const GAME_LIST = [
 
 const HOME = [
   { id: "h01", name: "搖船冒險", goal: "trunk-control", icon: "⛵", desc: "跟著節奏前後左右搖動，訓練軀幹控制。", mode: "physical", ages: A3,
-    steps: ["孩子坐在地墊上，家長坐在旁邊保護。", "家長用手拍出慢節奏（例如拍手數 1、2、3、4），不用播放任何動畫。", "跟著「前、後、左、右」口令慢慢搖動身體。", "每做完一組，停一停，家長讚賞孩子。"] },
+    steps: ["孩子坐在地墊上，家長坐在旁邊保護。", "家長用手拍出慢節奏（例如拍手數 1、2、3、4）。", "跟著「前、後、左、右」口令慢慢搖動身體。", "每做完一組，停一停，家長讚賞孩子。"] },
   { id: "h02", name: "單腳英雄", goal: "trunk-control", icon: "🦸", desc: "在安全位置練習單腳平衡。", mode: "physical", ages: A3,
     steps: ["家長在旁保護，孩子站在穩固平面。", "先扶著椅背，慢慢提起一隻腳。", "看倒數，維持單腳站立。", "換另一隻腳再試一次。"] },
   { id: "h03", name: "投球入桶", goal: "upper-limb", icon: "🏀", desc: "瞄準、投擲及放手。", mode: "physical", ages: A3,
@@ -5324,6 +5635,434 @@ function planning(c) {
   show();
 }
 
+/* ===== js/games/home-demo.js ===== */
+// OT Play — animated demos for the 14 home activities. Each activity gets
+// an original SVG scene (drawn character, no external images) that loops
+// on an 8-second cycle with a subtitle caption and step chips in sync, so
+// children and parents can see how to play before / while they train.
+// The demo never blocks the flow: the start button and the step-by-step
+// completion record stay exactly where they were, and 「再睇一次」 simply
+// restarts the loop. Cards show a small preview of the same scene.
+const HOME_DEMO_CAPS = {
+  h01: ["坐喺地墊，家長喺旁邊保護", "家長拍手數 1、2、3、4", "跟口令前、後、左、右慢慢搖", "停一停，讚下自己"],
+  h02: ["企穩，家長喺旁邊保護", "扶住椅背，慢慢提起一隻腳", "望住前面，維持平衡", "換另一隻腳再試一次"],
+  h03: ["桶放喺前面，揀個軟球", "雙手拎住球，對準桶口", "望住目標，投出去！", "數下投中咗幾多個"],
+  h04: ["準備膠杯，放喺枱面", "一手穩住，一手疊杯", "慢慢疊高，唔使急", "疊好啦，一齊收杯"],
+  h05: ["家長用電筒照牆，唔好照眼睛", "望住牆上面嘅光點", "用手拍中光點！", "光點慢慢移，繼續追"],
+  h06: ["先睇清楚要搵嘅玩具", "雙手喺米箱入面慢慢撥", "摸到啦，拎出嚟！", "講出玩具個名"],
+  h07: ["衣夾夾喺盒邊", "拇指同食指捏住衣夾", "夾起一個，放好", "數下夾咗幾多個，換手再試"],
+  h08: ["紙上面畫粗螺旋線", "一手㩒住張紙", "拇指食指沿線慢慢撕", "欣賞撕出嚟嘅螺旋"],
+  h09: ["家長先示範一個手指動作", "跟節奏伸出指定手指", "換另一隻手指再做", "拍拍手，讚下自己"],
+  h10: ["用輕氣球，清走障礙物", "左手拍一下氣球", "右手再拍，唔好俾佢落地", "數下連續拍咗幾多下"],
+  h11: ["雙手拎住小籃子", "好似小蟹咁橫行去終點", "放好籃入面嘅物件", "慢慢行返起點，再運一次"],
+  h12: ["由起點開始", "手指沿路慢慢行", "行錯可以退返轉頭再試", "到出口啦，畫粒星獎勵自己"],
+  h13: ["睇清楚半完成嘅圖形", "沿住線慢慢補畫", "慢慢畫，唔好畫出界", "講出圖形個名"],
+  h14: ["揀一個自理小步驟", "家長先示範拉鍊／扣鈕", "自己慢慢做一小步", "完成啦，讚下自己"],
+};
+
+/* ---- shared drawing helpers (original character, flat colours) ---- */
+function hdRoom(wall, floor, window_ = true) {
+  const bunting = ["#ef4444", "#f59e0b", "#22c55e", "#3b82f6", "#ec4899"]
+    .map((c, i) => `<path d="M${196 + i * 34} ${10 + Math.sin(i) * 3} l30 2 l-14 20 Z" fill="${c}"/>`).join("");
+  return `<rect width="360" height="220" fill="${wall}"/>
+    <rect y="186" width="360" height="34" fill="${floor}"/>
+    <rect y="182" width="360" height="5" fill="#ffffff" opacity="0.55"/>
+    <ellipse cx="180" cy="202" rx="128" ry="13" fill="#ffffff" opacity="0.4"/>
+    ${window_ ? `<g><rect x="24" y="26" width="66" height="66" rx="8" fill="#bae6fd" stroke="#ffffff" stroke-width="6"/>
+      <circle cx="44" cy="46" r="10" fill="#fde047"/>
+      <ellipse cx="68" cy="66" rx="15" ry="8" fill="#ffffff"/>
+      <path d="M57 26 V92 M24 59 H90" stroke="#ffffff" stroke-width="5"/></g>` : ""}
+    <path d="M190 8 Q275 26 356 10" fill="none" stroke="#94a3b8" stroke-width="2.5"/>${bunting}`;
+}
+function hdSky(ground) {
+  return `<rect width="360" height="220" fill="#bae6fd"/>
+    <circle cx="318" cy="38" r="21" fill="#fde047"/>
+    <g class="wave-move" fill="#ffffff"><ellipse cx="70" cy="42" rx="30" ry="13"/><ellipse cx="94" cy="34" rx="20" ry="11"/></g>
+    <g class="wave-move" style="animation-delay:-1.4s" fill="#ffffff" opacity="0.9"><ellipse cx="228" cy="30" rx="24" ry="10"/><ellipse cx="248" cy="24" rx="15" ry="8"/></g>
+    <rect y="172" width="360" height="48" fill="${ground}"/>`;
+}
+function hdStar(x, y, s, colour = "#facc15", cls = "star-pop", delay = 0) {
+  return `<g transform="translate(${x} ${y}) scale(${s})"><g class="${cls}" style="animation-delay:${delay}s">
+    <path d="M0 -16 L4.5 -5 L16 -5 L7 3 L10.5 14 L0 7.5 L-10.5 14 L-7 3 L-16 -5 L-4.5 -5 Z"
+      fill="${colour}" stroke="#d97706" stroke-width="1.6" stroke-linejoin="round"/></g></g>`;
+}
+function hdCountDots(x, y) {
+  return [0, 1, 2].map((i) =>
+    `<circle class="count-dot" style="animation-delay:${i * 1.3}s" cx="${x + i * 30}" cy="${y}" r="10" fill="#f59e0b" stroke="#ffffff" stroke-width="3"/>`).join("");
+}
+function hdArm(sx, end, cls, shirt, skin) {
+  const [ex, ey] = end, mx = ex * 0.52, my = ey * 0.52;
+  return `<g transform="translate(${sx} -96)"><g class="${cls || ""}">
+    <path d="M0 0 L${mx} ${my}" stroke="${shirt}" stroke-width="15" stroke-linecap="round"/>
+    <path d="M${mx} ${my} L${ex} ${ey}" stroke="${skin}" stroke-width="11" stroke-linecap="round"/>
+    <circle cx="${ex}" cy="${ey}" r="8" fill="${skin}"/></g></g>`;
+}
+function hdLeg(sx, end, cls, pants, shoe) {
+  const [ex, ey] = end;
+  return `<g transform="translate(${sx} -52)"><g class="${cls || ""}">
+    <path d="M0 0 L${ex} ${ey - 4}" stroke="${pants}" stroke-width="14" stroke-linecap="round"/>
+    <ellipse cx="${ex + 3}" cy="${ey}" rx="11" ry="6" fill="${shoe}"/></g></g>`;
+}
+/** The demo kid. Feet at (x, y); arms/legs take hand/foot offsets from
+    the shoulder/hip so each scene can pose the action being taught. */
+function hdKid(x, y, s, o = {}) {
+  const skin = o.skin || "#ffd9b3", shirt = o.shirt || "#f97316",
+    pants = o.pants || "#2563eb", hair = o.hair || "#5b3a1e", shoe = o.shoe || "#dc2626";
+  const inner = `
+    ${o.cape ? `<path class="cape-flutter" d="M-18 -102 Q-44 -60 -38 -14 Q-18 -26 0 -18 Q18 -26 38 -14 Q44 -60 18 -102 Q0 -92 -18 -102 Z" fill="#dc2626"/>` : ""}
+    ${hdLeg(-9, o.legL || [-14, 52], o.legLCls, pants, shoe)}
+    ${hdLeg(9, o.legR || [14, 52], o.legRCls, pants, shoe)}
+    ${o.skirt ? `<path d="M-20 -66 L20 -66 L34 -22 Q0 -12 -34 -22 Z" fill="${o.skirt}"/>` : ""}
+    <rect x="-21" y="-106" width="42" height="58" rx="15" fill="${shirt}"/>
+    <rect x="-21" y="-72" width="42" height="10" fill="#ffffff" opacity="0.55"/>
+    ${hdArm(-19, o.armL || [-27, 32], o.armLCls, shirt, skin)}
+    ${hdArm(19, o.armR || [27, 32], o.armRCls, shirt, skin)}
+    ${o.bun ? `<circle cx="0" cy="-150" r="10" fill="${hair}"/><circle cx="0" cy="-150" r="4" fill="#ec4899"/>` : ""}
+    <circle cx="0" cy="-128" r="22" fill="${skin}"/>
+    <path d="M-22 -124 Q-21 -152 0 -152 Q21 -152 22 -124 Q13 -139 0 -137 Q-13 -139 -22 -124 Z" fill="${hair}"/>
+    <g class="kid-eyes"><circle cx="-8" cy="-126" r="2.7" fill="#1e293b"/><circle cx="8" cy="-126" r="2.7" fill="#1e293b"/></g>
+    <path d="M-6 -116 Q0 -110 6 -116" fill="none" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="-14" cy="-118" r="4.5" fill="#fda4af" opacity="0.8"/>
+    <circle cx="14" cy="-118" r="4.5" fill="#fda4af" opacity="0.8"/>`;
+  return `<g transform="translate(${x} ${y}) scale(${s})">${o.wrapCls ? `<g class="${o.wrapCls}">${inner}</g>` : inner}</g>`;
+}
+function hdBear(cx, cy, s, colour = "#b45309") {
+  return `<g transform="translate(${cx} ${cy}) scale(${s})">
+    <circle cx="-17" cy="-30" r="10" fill="${colour}"/><circle cx="17" cy="-30" r="10" fill="${colour}"/>
+    <circle cx="-17" cy="-30" r="4.5" fill="#fde68a"/><circle cx="17" cy="-30" r="4.5" fill="#fde68a"/>
+    <ellipse cx="0" cy="14" rx="21" ry="19" fill="${colour}"/>
+    <ellipse cx="0" cy="17" rx="11" ry="10" fill="#fde68a"/>
+    <circle cx="0" cy="-16" r="21" fill="${colour}"/>
+    <ellipse cx="0" cy="-9" rx="10" ry="7.5" fill="#fde68a"/>
+    <circle cx="-7" cy="-20" r="2.6" fill="#1e293b"/><circle cx="7" cy="-20" r="2.6" fill="#1e293b"/>
+    <ellipse cx="0" cy="-12" rx="3.6" ry="2.8" fill="#1e293b"/></g>`;
+}
+function hdHand(cls) {
+  return `<g class="${cls || ""}">
+    <ellipse cx="0" cy="8" rx="17" ry="19" fill="#ffd9b3"/>
+    <rect x="-17" y="-26" width="9" height="28" rx="4.5" fill="#ffd9b3" transform="rotate(-9 -12 -12)"/>
+    <rect x="-6" y="-32" width="9" height="34" rx="4.5" fill="#ffd9b3"/>
+    <rect x="5" y="-28" width="9" height="30" rx="4.5" fill="#ffd9b3" transform="rotate(8 9 -13)"/>
+    <rect x="14" y="-8" width="9" height="24" rx="4.5" fill="#ffd9b3" transform="rotate(38 18 4)"/></g>`;
+}
+
+/* ---- one scene per home activity (viewBox 360x220) ---- */
+const HOME_DEMO_SCENES = {
+  h01() { // 搖船冒險 — rocking boat, parent clapping the rhythm on the dock
+    const waves = [132, 156, 196].map((y, i) =>
+      `<path class="wave-move" style="animation-delay:${-i * 0.9}s" d="M-20 ${y} q22 -13 44 0 t44 0 t44 0 t44 0 t44 0 t44 0 t44 0 t44 0 t44 0" fill="none" stroke="#e0f2fe" stroke-width="6" stroke-linecap="round"/>`).join("");
+    return `<rect width="360" height="220" fill="#bae6fd"/>
+      <circle cx="322" cy="36" r="20" fill="#fde047"/>
+      <g class="wave-move" fill="#ffffff"><ellipse cx="76" cy="40" rx="30" ry="13"/><ellipse cx="100" cy="32" rx="19" ry="10"/></g>
+      <rect y="122" width="360" height="98" fill="#38bdf8"/>${waves}
+      <g><rect x="6" y="148" width="86" height="12" rx="4" fill="#b45309"/>
+      <rect x="16" y="160" width="10" height="34" fill="#92400e"/><rect x="68" y="160" width="10" height="34" fill="#92400e"/></g>
+      ${hdKid(50, 150, 0.8, { shirt: "#0d9488", pants: "#334155", hair: "#1e293b", armL: [17, -34], armR: [-17, -34], armLCls: "clap-l", armRCls: "clap-r" })}
+      <path class="arrow-cue" d="M112 92 h-26 m10 -9 l-11 9 l11 9" fill="none" stroke="#0369a1" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="arrow-cue" style="animation-delay:-1s" d="M256 92 h26 m-10 -9 l11 9 l-11 9" fill="none" stroke="#0369a1" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <g class="boat-rock">
+        <path d="M196 44 V146" stroke="#92400e" stroke-width="6" stroke-linecap="round"/>
+        <path d="M202 50 L244 118 L202 118 Z" fill="#ffffff"/>
+        <path d="M190 62 L158 118 L190 118 Z" fill="#fda4af"/>
+        <path d="M196 44 l26 7 l-26 8 Z" fill="#ef4444"/>
+        ${hdKid(184, 176, 0.9, { shirt: "#f97316", legL: [-26, 8], legR: [26, 8], armL: [-32, 24], armR: [32, 24] })}
+        <path d="M102 148 L278 148 L250 190 L130 190 Z" fill="#b45309"/>
+        <path d="M102 148 L278 148 L270 164 L110 164 Z" fill="#f59e0b"/>
+        <circle cx="158" cy="178" r="7" fill="#fef3c7"/><circle cx="196" cy="178" r="7" fill="#fef3c7"/><circle cx="234" cy="178" r="7" fill="#fef3c7"/>
+      </g>`;
+  },
+  h02() { // 單腳英雄 — one-leg balance by a chair, cape fluttering
+    return `${hdRoom("#fce7f3", "#fbcfe8")}
+      <g><rect x="46" y="76" width="15" height="84" rx="6" fill="#92400e"/>
+      <rect x="46" y="76" width="52" height="13" rx="6" fill="#b45309"/>
+      <rect x="46" y="122" width="58" height="12" rx="5" fill="#b45309"/>
+      <rect x="90" y="134" width="11" height="56" fill="#92400e"/></g>
+      ${hdKid(202, 194, 1.02, { shirt: "#2563eb", pants: "#1e3a8a", cape: true, wrapCls: "balance",
+        armL: [-40, -26], armR: [40, -26], armLCls: "arm-flap-l", armRCls: "arm-flap-r",
+        legL: [-12, 52], legR: [36, -8] })}
+      ${hdStar(140, 52, 0.9)}${hdStar(268, 44, 1.1, "#facc15", "star-pop", 0.5)}${hdStar(292, 104, 0.8, "#facc15", "star-pop", 1)}
+      ${hdCountDots(150, 208)}`;
+  },
+  h03() { // 投球入桶 — throw arc into the bucket
+    return `${hdRoom("#fef3c7", "#fde68a")}
+      <path d="M132 66 Q205 4 286 100" fill="none" stroke="#f59e0b" stroke-width="4" stroke-dasharray="3 11" stroke-linecap="round"/>
+      ${hdKid(82, 194, 0.98, { shirt: "#22c55e", pants: "#0f766e", armL: [-26, 30], armR: [34, -28], armRCls: "arm-throw" })}
+      <g class="ball-throw"><circle r="16" fill="#f97316"/>
+        <path d="M-16 0 H16 M0 -16 V16 M-11 -11 Q0 0 -11 11 M11 -11 Q0 0 11 11" fill="none" stroke="#7c2d12" stroke-width="2.4"/></g>
+      <g class="bucket-bounce">
+        <path d="M252 104 L320 104 L308 180 L264 180 Z" fill="#2563eb"/>
+        <path d="M257 132 L315 132 L311 154 L261 154 Z" fill="#60a5fa"/>
+        <ellipse cx="286" cy="104" rx="34" ry="9" fill="#1d4ed8"/>
+        <ellipse cx="286" cy="103" rx="27" ry="6.5" fill="#172554"/>
+      </g>
+      ${hdStar(286, 62, 1.15)}${hdStar(238, 84, 0.75, "#facc15", "star-pop", 0.4)}
+      ${hdCountDots(52, 208)}`;
+  },
+  h04() { // 杯塔挑戰 — cups stack up one by one on the table
+    const cup = (cx, base, colour, delay) =>
+      `<g${delay === null ? "" : ` class="cup-in" style="animation-delay:${delay}s"`}>
+        <path d="M${cx - 23} ${base - 34} L${cx + 23} ${base - 34} L${cx + 16} ${base} L${cx - 16} ${base} Z" fill="${colour}"/>
+        <ellipse cx="${cx}" cy="${base - 34}" rx="23" ry="6" fill="#ffffff" opacity="0.75"/>
+        <rect x="${cx - 19}" y="${base - 20}" width="38" height="7" fill="#ffffff" opacity="0.55"/></g>`;
+    return `${hdRoom("#e0e7ff", "#c7d2fe")}
+      <g><rect x="58" y="158" width="224" height="14" rx="6" fill="#b45309"/>
+      <rect x="76" y="172" width="12" height="34" fill="#92400e"/><rect x="252" y="172" width="12" height="34" fill="#92400e"/></g>
+      <g class="tower-wobble">
+        ${cup(128, 158, "#ef4444", null)}${cup(180, 158, "#f59e0b", null)}${cup(232, 158, "#22c55e", null)}
+        ${cup(154, 124, "#3b82f6", 1.6)}${cup(206, 124, "#a855f7", 2.2)}
+        ${cup(180, 90, "#ec4899", 2.9)}
+      </g>
+      ${hdKid(306, 196, 0.92, { shirt: "#a855f7", pants: "#6d28d9", bun: true, hair: "#3b0764",
+        armL: [-54, -4], armLCls: "arm-place", armR: [24, 32] })}
+      ${hdStar(180, 34, 1.05)}`;
+  },
+  h05() { // 光影追逐 — torch spot dances on the wall, hand pats it
+    const stars = [[40, 40], [120, 26], [210, 34], [318, 52], [66, 150], [330, 140]]
+      .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3" fill="#fde68a"/>`).join("");
+    return `<rect width="360" height="220" fill="#1e3a8a"/>
+      <rect y="188" width="360" height="32" fill="#172554"/>${stars}
+      <circle cx="330" cy="34" r="15" fill="#fef9c3"/><circle cx="322" cy="29" r="13" fill="#1e3a8a"/>
+      <polygon class="beam-pulse" points="62,172 96,30 300,52 92,186" fill="#fde047"/>
+      <g class="spot-move"><circle r="36" fill="#fde047" opacity="0.35"/>
+        <circle r="21" fill="#fef08a"/>
+        <path d="M0 -13 L3.5 -3.5 L13 0 L3.5 3.5 L0 13 L-3.5 3.5 L-13 0 L-3.5 -3.5 Z" fill="#f59e0b"/></g>
+      <g transform="translate(56 180) rotate(-24)">
+        <rect x="-9" y="-6" width="18" height="34" rx="6" fill="#334155"/>
+        <path d="M-14 -22 L14 -22 L9 -6 L-9 -6 Z" fill="#f59e0b"/>
+        <circle cx="0" cy="16" r="10" fill="#ffd9b3"/></g>
+      ${hdKid(294, 196, 0.96, { shirt: "#facc15", pants: "#b45309", armL: [-40, -36], armLCls: "arm-pat", armR: [25, 32] })}
+      ${hdStar(238, 50, 0.95)}`;
+  },
+  h06() { // 尋寶遊戲 — digging in the rice bin, teddy pops out
+    const rice = [[120, 124], [152, 118], [188, 126], [224, 117], [256, 124], [138, 130], [206, 131], [240, 130]]
+      .map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="7" ry="3.4" fill="#ffffff" stroke="#f59e0b" stroke-width="1.2"/>`).join("");
+    const grains = [[104, 128, 0], [126, 122, 0.35], [146, 130, 0.7]]
+      .map(([x, y, d]) => `<ellipse class="grain-fly" style="animation-delay:${d}s" cx="${x}" cy="${y}" rx="6" ry="3" fill="#fef3c7" stroke="#f59e0b"/>`).join("");
+    return `${hdRoom("#ccfbf1", "#99f6e4")}
+      <g><rect x="264" y="22" width="74" height="64" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="4"/>
+      ${hdBear(301, 56, 0.72)}
+      <circle cx="326" cy="76" r="11" fill="none" stroke="#0d9488" stroke-width="4"/>
+      <path d="M334 84 L344 94" stroke="#0d9488" stroke-width="5" stroke-linecap="round"/></g>
+      ${hdKid(76, 196, 0.96, { shirt: "#0d9488", pants: "#115e59", armL: [38, 40], armR: [34, 44], armLCls: "dig-l", armRCls: "dig-r" })}
+      <ellipse cx="188" cy="128" rx="108" ry="20" fill="#92400e"/>
+      <ellipse cx="188" cy="125" rx="100" ry="17" fill="#fef3c7"/>${rice}
+      <g class="toy-pop">${hdBear(214, 96, 0.95)}</g>
+      <path d="M80 128 L296 128 L278 198 L98 198 Z" fill="#f97316"/>
+      <path d="M80 128 L296 128 L292 148 L84 148 Z" fill="#ea580c"/>
+      <path d="M188 158 l5 10 l11 1.5 l-8 7.5 l2 11 l-10 -5.5 l-10 5.5 l2 -11 l-8 -7.5 l11 -1.5 Z" fill="#fef3c7"/>
+      ${grains}${hdStar(262, 62, 0.85)}`;
+  },
+  h07() { // 衣夾挑戰 — pinch the peg, clip it on the line
+    return `${hdRoom("#ede9fe", "#ddd6fe")}
+      <path d="M14 54 Q180 74 346 54" fill="none" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+      <g class="shirt-sway">
+        <path d="M66 66 L92 54 L118 66 L132 88 L114 96 L114 140 L70 140 L70 96 L52 88 Z" fill="#14b8a6"/>
+        <path d="M84 140 h16 M70 122 h44" stroke="#0f766e" stroke-width="5"/>
+        <rect x="80" y="50" width="9" height="20" rx="4" fill="#f59e0b"/>
+        <rect x="98" y="50" width="9" height="20" rx="4" fill="#3b82f6"/></g>
+      <g class="shirt-sway" style="animation-delay:-1.5s">
+        <path d="M292 62 h30 v34 q14 4 10 16 q-3 11 -18 9 l-22 -3 Z" fill="#fda4af"/>
+        <rect x="300" y="50" width="9" height="20" rx="4" fill="#22c55e"/></g>
+      <g><rect x="226" y="152" width="96" height="46" rx="8" fill="#b45309"/>
+      <rect x="226" y="152" width="96" height="14" rx="7" fill="#92400e"/>
+      <rect x="240" y="134" width="10" height="24" rx="4" fill="#3b82f6"/>
+      <rect x="292" y="134" width="10" height="24" rx="4" fill="#22c55e"/></g>
+      <g class="pin-move">
+        <g class="pin-half-l"><path d="M-2 0 L-15 9 L-11 56 L0 51 Z" fill="#ef4444"/></g>
+        <g class="pin-half-r"><path d="M2 0 L15 9 L11 56 L0 51 Z" fill="#dc2626"/></g>
+        <circle cx="0" cy="19" r="7.5" fill="#e2e8f0" stroke="#64748b" stroke-width="2.5"/></g>
+      <g class="pinch-l"><rect x="-9" y="-20" width="18" height="42" rx="9" fill="#ffd9b3"/>
+        <ellipse cx="0" cy="14" rx="5.5" ry="7" fill="#fda4af"/></g>
+      <g class="pinch-r"><rect x="-9" y="-20" width="18" height="42" rx="9" fill="#ffd9b3"/>
+        <ellipse cx="0" cy="14" rx="5.5" ry="7" fill="#fda4af"/></g>
+      ${hdStar(176, 34, 0.85)}${hdCountDots(52, 196)}`;
+  },
+  h08() { // 撕紙螺旋 — tear slowly along the spiral line
+    let d = "M180 108";
+    for (let i = 1; i <= 90; i++) {
+      const t = i / 90, a = t * Math.PI * 6, r = 6 + 58 * t;
+      d += ` L${(180 + r * Math.cos(a)).toFixed(1)} ${(108 + r * 0.82 * Math.sin(a)).toFixed(1)}`;
+    }
+    return `${hdRoom("#ffedd5", "#fed7aa")}
+      <g transform="rotate(-2 180 110)">
+        <rect x="92" y="24" width="176" height="172" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="3"/>
+        <path d="${d}" fill="none" stroke="#94a3b8" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/>
+        <path class="tear-line" pathLength="420" d="${d}" fill="none" stroke="#f97316" stroke-width="5.5" stroke-linecap="round"/>
+      </g>
+      <path class="strip-sway" d="M252 168 q34 10 26 34 q-6 18 -26 12 q14 -6 8 -18 q-5 -10 -18 -8" fill="none" stroke="#fdba74" stroke-width="11" stroke-linecap="round"/>
+      <g transform="translate(88 128) rotate(24)">${hdHand("")}</g>
+      <g class="tear-hand"><g transform="rotate(-18)">${hdHand("")}</g></g>
+      ${hdStar(296, 52, 0.9)}`;
+  },
+  h09() { // 手指舞蹈 — fingers dance one by one to the music
+    const fingers = [[128, 60, "#ef4444"], [154, 78, "#f59e0b"], [180, 88, "#22c55e"], [206, 76, "#3b82f6"], [232, 56, "#a855f7"]]
+      .map(([x, h, c], i) => `<g class="finger-dance" style="animation-delay:${i * 0.5}s">
+        <rect x="${x - 11}" y="${126 - h}" width="22" height="${h}" rx="11" fill="#ffd9b3"/>
+        <ellipse cx="${x}" cy="${138 - h}" rx="6" ry="8" fill="#fda4af"/>
+        <circle cx="${x}" cy="${126 - h + 4}" r="7" fill="${c}"/></g>`).join("");
+    const notes = [[62, 84, "#a855f7", 0], [296, 70, "#ec4899", 1.2], [86, 150, "#3b82f6", 2.2], [282, 146, "#f59e0b", 0.6]]
+      .map(([x, y, c, dl]) => `<text class="note-float" style="animation-delay:${dl}s" x="${x}" y="${y}" font-size="38" font-weight="700" fill="${c}">♪</text>`).join("");
+    return `${hdRoom("#fef9c3", "#fde68a")}${notes}
+      <rect x="150" y="172" width="60" height="48" fill="#ffd9b3"/>
+      <path d="M140 220 L146 188 h68 l6 32 Z" fill="#0d9488"/>
+      <ellipse cx="180" cy="146" rx="60" ry="50" fill="#ffd9b3"/>
+      <g transform="translate(116 152) rotate(-38)"><rect x="-11" y="-52" width="22" height="56" rx="11" fill="#ffd9b3"/>
+        <circle cx="0" cy="-48" r="7" fill="#ec4899"/></g>
+      ${fingers}
+      <path d="M158 152 q22 14 44 0" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>`;
+  },
+  h10() { // 雙手拍氣球 — balloon bounces between left and right hands
+    return `${hdRoom("#dbeafe", "#bfdbfe")}
+      <path d="M118 84 Q180 8 242 84" fill="none" stroke="#93c5fd" stroke-width="4" stroke-dasharray="3 11" stroke-linecap="round"/>
+      ${hdKid(180, 198, 0.98, { shirt: "#ec4899", pants: "#9d174d", bun: true, hair: "#831843",
+        armL: [-42, -44], armR: [42, -44], armLCls: "pat-l", armRCls: "pat-r" })}
+      <g class="balloon-bounce">
+        <path d="M0 22 q-8 14 2 24" fill="none" stroke="#64748b" stroke-width="2.5"/>
+        <ellipse cx="0" cy="-16" rx="27" ry="32" fill="#ef4444"/>
+        <ellipse cx="-10" cy="-28" rx="8" ry="13" fill="#ffffff" opacity="0.55"/>
+        <path d="M-6 15 h12 l-6 9 Z" fill="#b91c1c"/></g>
+      ${hdStar(74, 52, 0.8)}${hdStar(292, 48, 0.9, "#facc15", "star-pop", 0.6)}
+      ${hdCountDots(150, 210)}`;
+  },
+  h11() { // 小蟹運送 — crab-walk sideways carrying the basket to the flag
+    return `${hdSky("#86efac")}
+      <rect y="186" width="360" height="34" fill="#fde68a"/>
+      <g><path d="M40 196 V128" stroke="#92400e" stroke-width="6" stroke-linecap="round"/>
+      <path d="M40 130 l34 10 l-34 11 Z" fill="#22c55e"/></g>
+      <g><path d="M322 196 V122" stroke="#92400e" stroke-width="6" stroke-linecap="round"/>
+      <rect x="322" y="122" width="34" height="24" fill="#ffffff" stroke="#94a3b8"/>
+      <path d="M322 122 h8.5 v8 h-8.5 Z M339 122 h8.5 v8 h-8.5 Z M330.5 130 h8.5 v8 h-8.5 Z M322 138 h8.5 v8 h-8.5 Z M339 138 h8.5 v8 h-8.5 Z" fill="#1e293b"/></g>
+      <g class="crab-walk">
+        ${hdKid(96, 198, 0.94, { shirt: "#f97316", pants: "#c2410c",
+          armL: [32, 36], armR: [28, 40], legLCls: "step-leg-l", legRCls: "step-leg-r" })}
+        <circle cx="108" cy="124" r="13" fill="#3b82f6"/>
+        <rect x="122" y="112" width="22" height="22" rx="4" fill="#22c55e"/>
+        <path d="M86 134 L154 134 L146 168 L94 168 Z" fill="#b45309"/>
+        <path d="M88 146 h64 M92 158 h56" stroke="#92400e" stroke-width="4"/>
+        <g transform="translate(52 194)">
+          <path d="M-16 4 l-13 7 M16 4 l13 7 M-14 10 l-11 9 M14 10 l11 9" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/>
+          <ellipse cx="0" cy="0" rx="21" ry="14" fill="#ef4444"/>
+          <path d="M-7 -12 v-9 M7 -12 v-9" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="-7" cy="-24" r="5" fill="#ffffff"/><circle cx="7" cy="-24" r="5" fill="#ffffff"/>
+          <circle cx="-7" cy="-24" r="2.4" fill="#1e293b"/><circle cx="7" cy="-24" r="2.4" fill="#1e293b"/>
+          <g class="claw-snap"><circle cx="-26" cy="-10" r="9" fill="#ef4444"/><path d="M-26 -19 l7 -7 l1 11 Z" fill="#fca5a5"/></g>
+          <circle cx="26" cy="-10" r="9" fill="#ef4444"/><path d="M26 -19 l-7 -7 l-1 11 Z" fill="#fca5a5"/>
+        </g>
+      </g>
+      ${hdStar(322, 96, 0.95)}`;
+  },
+  h12() { // 迷宮挑戰 — finger traces the path to the exit star
+    return `<rect width="360" height="220" fill="#fffbeb"/>
+      <rect x="56" y="26" width="248" height="168" rx="12" fill="#ffffff" stroke="#334155" stroke-width="6"/>
+      <g stroke="#334155" stroke-width="7" stroke-linecap="round">
+        <path d="M117 30 V54 M117 92 V118"/>
+        <path d="M187 96 V122 M187 162 V190"/>
+        <path d="M98 112 H140 M187 102 H208 M236 102 H300"/>
+        <path d="M96 162 H130 M56 62 H66 M262 140 H300"/>
+      </g>
+      <circle cx="82" cy="172" r="13" fill="#22c55e"/>
+      <path d="M76 172 l4.5 4.5 L89 168" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="maze-route" pathLength="560" d="M82 172 V72 H152 V142 H222 V62"
+        fill="none" stroke="#f97316" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <g class="maze-dot"><circle r="13" fill="#ffd9b3" stroke="#f97316" stroke-width="4"/>
+        <ellipse cx="0" cy="-4" rx="5" ry="6.5" fill="#fda4af"/></g>
+      ${hdStar(222, 46, 1.05)}
+      <g transform="translate(316 176) rotate(28)">
+        <rect x="-7" y="-46" width="14" height="40" rx="4" fill="#facc15"/>
+        <path d="M-7 -6 L0 10 L7 -6 Z" fill="#fde68a"/><path d="M-2.6 3 L0 10 L2.6 3 Z" fill="#334155"/>
+        <rect x="-7" y="-54" width="14" height="9" rx="3" fill="#fda4af"/></g>`;
+  },
+  h13() { // 圖形拼畫 — pencil completes the missing roof and sun
+    return `<rect width="360" height="220" fill="#fdf2f8"/>
+      <rect x="52" y="18" width="256" height="184" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="3"/>
+      <circle cx="262" cy="52" r="20" fill="none" stroke="#94a3b8" stroke-width="4" stroke-dasharray="5 7"/>
+      <circle class="shape-fill" cx="262" cy="52" r="19" fill="#fde047"/>
+      <g stroke="#f59e0b" stroke-width="4" stroke-linecap="round">
+        <path d="M262 22 v-8 M262 82 v8 M232 52 h-8 M292 52 h8 M241 31 l-6 -6 M283 31 l6 -6"/></g>
+      <rect x="118" y="104" width="124" height="78" fill="#fff7ed" stroke="#334155" stroke-width="5"/>
+      <rect x="166" y="138" width="30" height="44" fill="#b45309"/>
+      <circle cx="190" cy="161" r="3.4" fill="#fde68a"/>
+      <rect x="132" y="120" width="24" height="24" fill="#bae6fd" stroke="#334155" stroke-width="4"/>
+      <path d="M104 106 L180 52" fill="none" stroke="#dc2626" stroke-width="9" stroke-linecap="round"/>
+      <path d="M180 52 L256 106" fill="none" stroke="#94a3b8" stroke-width="5" stroke-dasharray="5 8" stroke-linecap="round"/>
+      <path class="draw-line" pathLength="300" d="M180 52 L256 106" fill="none" stroke="#dc2626" stroke-width="9" stroke-linecap="round"/>
+      <g class="pencil-draw">
+        <g transform="rotate(32)">
+          <rect x="-7" y="-52" width="14" height="42" rx="4" fill="#3b82f6"/>
+          <path d="M-7 -10 L0 6 L7 -10 Z" fill="#fde68a"/><path d="M-2.6 -1 L0 6 L2.6 -1 Z" fill="#334155"/>
+          <rect x="-7" y="-60" width="14" height="9" rx="3" fill="#fda4af"/></g>
+        <circle cx="12" cy="-34" r="9" fill="#ffd9b3"/><circle cx="16" cy="-20" r="8" fill="#ffd9b3"/></g>
+      <g stroke-width="4">
+        <path class="shape-fill" d="M84 196 l13 -22 l13 22 Z" fill="#ef4444" stroke="#b91c1c"/>
+        <circle class="shape-fill" style="animation-delay:0.7s" cx="180" cy="186" r="12" fill="#3b82f6" stroke="#1d4ed8"/>
+        <rect class="shape-fill" style="animation-delay:1.4s" x="252" y="174" width="24" height="24" fill="#22c55e" stroke="#15803d"/>
+      </g>
+      ${hdStar(84, 52, 0.85)}`;
+  },
+  h14() { // 自理小幫手 — zip goes up, button pops, thumbs up
+    const teeth = Array.from({ length: 11 }, (_, i) =>
+      `<path d="M198 ${84 + i * 9} h14" stroke="#cbd5e1" stroke-width="3.4"/>`).join("");
+    return `${hdRoom("#fce7f3", "#fbcfe8")}
+      ${hdKid(70, 196, 0.92, { shirt: "#22c55e", pants: "#166534", bun: true, hair: "#422006",
+        armL: [-25, 32], armR: [30, -38], armRCls: "thumb-up" })}
+      <path d="M205 30 q0 -14 13 -14" fill="none" stroke="#64748b" stroke-width="5" stroke-linecap="round"/>
+      <path d="M152 66 L118 92 L134 148 L152 138 Z" fill="#0d9488"/>
+      <path d="M258 66 L292 92 L276 148 L258 138 Z" fill="#0d9488"/>
+      <rect x="150" y="52" width="110" height="134" rx="18" fill="#14b8a6"/>
+      <path d="M182 52 L205 82 L228 52 L216 52 L205 66 L194 52 Z" fill="#fef3c7"/>
+      <path d="M205 82 V182" stroke="#64748b" stroke-width="4"/>${teeth}
+      <path class="zip-closed" pathLength="92" d="M205 182 V90" fill="none" stroke="#f59e0b" stroke-width="6" stroke-linecap="round"/>
+      <g transform="translate(205 178)"><g class="zip-pull">
+        <rect x="-8" y="-12" width="16" height="20" rx="6" fill="#facc15" stroke="#d97706" stroke-width="2.5"/>
+        <circle cx="0" cy="14" r="7" fill="none" stroke="#d97706" stroke-width="4"/></g></g>
+      <rect x="222" y="126" width="30" height="28" rx="6" fill="#0f766e"/>
+      <g class="button-pop"><circle cx="237" cy="140" r="10" fill="#facc15" stroke="#d97706" stroke-width="2.5"/>
+        <circle cx="233.5" cy="136.5" r="1.8" fill="#92400e"/><circle cx="240.5" cy="136.5" r="1.8" fill="#92400e"/>
+        <circle cx="233.5" cy="143.5" r="1.8" fill="#92400e"/><circle cx="240.5" cy="143.5" r="1.8" fill="#92400e"/></g>
+      <path d="M158 158 q10 8 20 0" fill="none" stroke="#0f766e" stroke-width="5" stroke-linecap="round"/>
+      ${hdStar(302, 52, 1)}${hdStar(128, 44, 0.75, "#facc15", "star-pop", 0.5)}`;
+  },
+};
+
+function homeDemoSVG(a, preview) {
+  const scene = HOME_DEMO_SCENES[a.id];
+  if (!scene) return "";
+  return `<svg viewBox="0 0 360 220" ${preview ? 'preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"' : `role="img" aria-label="動畫示範：${esc(a.name)}點玩"`}>${scene()}</svg>`;
+}
+function homeDemoBody(a) {
+  const caps = HOME_DEMO_CAPS[a.id] || [];
+  return `<div class="home-demo-stage">${homeDemoSVG(a, false)}</div>
+    <div class="demo-cap" aria-hidden="true">${caps.map((t) => `<span>${esc(t)}</span>`).join("")}</div>
+    <div class="demo-steps" aria-label="${esc(a.name)}步驟">
+      ${caps.map((t, i) => `<span><b>${i + 1}</b>${esc(t)}</span>`).join("")}
+    </div>`;
+}
+function homeDemoHTML(a) {
+  if (!HOME_DEMO_SCENES[a.id]) return "";
+  return `<section class="home-demo" aria-label="${esc(a.name)}動畫示範">
+    <div class="home-demo-head"><strong>🎬 睇吓點玩</strong>
+      <button class="btn secondary" type="button" data-demo-replay="${a.id}">↻ 再睇一次</button></div>
+    <div data-demo-body>${homeDemoBody(a)}</div>
+  </section>`;
+}
+function homeDemoPreview(a) {
+  if (!a || a.type !== "home" || !HOME_DEMO_SCENES[a.id]) return "";
+  return `<div class="demo-preview" aria-hidden="true">${homeDemoSVG(a, true)}</div>`;
+}
+/** 「再睇一次」 restarts the loop by re-rendering the scene + captions. */
+function bindHomeDemo(root) {
+  const scope = root && root.querySelectorAll ? root : document;
+  scope.querySelectorAll("[data-demo-replay]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const act = ACT(btn.dataset.demoReplay);
+      const wrap = btn.closest(".home-demo");
+      const body = wrap && wrap.querySelector("[data-demo-body]");
+      if (act && body) body.innerHTML = homeDemoBody(act);
+      if (typeof audio !== "undefined" && audio.click) audio.click();
+    });
+  });
+}
+
 /* ===== js/games/physical.js ===== */
 // OT Play — home activities (physical): instruction card only.
 // Never launches a digital game. The family does the activity together
@@ -5340,7 +6079,7 @@ function physical(c, a) {
       "建議次數：3 / 5 / 8 / 10 / 12 次 (Level 1–5)。",
       `今次建議做 ${reps} 次（Level ${c.lv}），目標用時 ${fmtMins(c.durationSec)}，可重複做 ${sets} 組。`,
     ]) +
-    `<div class="center"><div class="big-emoji huge">${esc(a.icon)}</div></div>` +
+    homeDemoHTML(a) +
     `<div class="steps" id="steps">` +
     steps.map((s, i) =>
       `<button type="button" class="step-card${i === 0 ? " current" : ""}" data-step="${i}">` +
@@ -5349,6 +6088,7 @@ function physical(c, a) {
     `</div>` +
     `<div class="status center">建議次數：3 / 5 / 8 / 10 / 12 次 (Level 1–5) — 今次 Level ${c.lv}，建議 ${reps} 次，目標 ${fmtMins(c.durationSec)}（約 ${sets} 組）</div>` +
     `<div class="center"><button class="btn big" type="button" id="done" disabled>逐個步驟完成後就可以按 ✅</button></div>`);
+  bindHomeDemo(c.area);
   let doneCount = 0;
   c.qa(".step-card").forEach((card) => {
     card.addEventListener("click", () => {
@@ -6820,7 +7560,7 @@ function renderChild(content, app) {
       const a = ACT(id);
       const d = !!st.done[id];
       h += `<div class="card${d ? " done" : ""}">
-        <div class="card-icon">${esc(a.icon)}</div>
+        ${a.type === "home" ? homeDemoPreview(a) : `<div class="card-icon">${esc(a.icon)}</div>`}
         <h3>${esc(a.name)} ${d ? "✅" : ""}</h3>
         <div class="muted">${esc(goalLabel(a.goal))}</div>
         <span class="pill">${a.type === "home" ? "家居活動" : "屏幕遊戲"} · Level ${esc(String(st.levels[id] || "1").replace(/\D/g, "") || "1")} · ${durationLabel(parseDuration(st.durations?.[id]))} · ${esc(a.ages.join(" / "))}</span>
@@ -6880,7 +7620,7 @@ function renderExplore(content, app) {
         const tooYoung = st && !a.ages.includes(st.level);
         const lv = st ? parseLevel(st.levels[a.id]) : 1;
         return `<div class="card">
-          <div class="card-icon">${esc(a.icon)}</div>
+          ${a.type === "home" ? homeDemoPreview(a) : `<div class="card-icon">${esc(a.icon)}</div>`}
           <h3>${esc(a.name)}</h3>
           <div class="muted">${esc(goalLabel(a.goal))}</div>
           <span class="pill">${a.type === "home" ? "家居活動" : "屏幕遊戲"} · ${esc(a.ages.join(" / "))}</span>
@@ -8219,7 +8959,14 @@ function launch(activityId, lvOverride, opts = {}) {
   renderGameShell(a, lv, durationSec);
   if (opts.skipStart) { startGame(a, staff); return; }
   // Start screen: show the assigned level and time, allow changing both.
+  // Home activities first show their looping animated demo (with a
+  // 「再睇一次」 replay), so families see how to play before starting;
+  // it sits above the start controls and never blocks them.
   const panel = content.querySelector(".panel");
+  if (a.type === "home") {
+    panel.insertAdjacentHTML("beforeend", homeDemoHTML(a));
+    bindHomeDemo(panel);
+  }
   panel.insertAdjacentHTML("beforeend", `<div id="startBox">
     <div class="note">
       <b>開始之前</b>
@@ -8272,6 +9019,10 @@ function startGame(a, staff) {
   clearSessionTimer();
   const box = document.getElementById("startBox");
   if (box) box.remove();
+  // The start-screen demo hands over to the in-activity demo (home
+  // activities render their own inside the game area).
+  const startDemo = content.querySelector(".panel > .home-demo");
+  if (startDemo) startDemo.remove();
   const pill = document.getElementById("timeLeftPill");
   if (pill) {
     const left = session.startedAt
@@ -8401,6 +9152,6 @@ render();
 </script>
 <style>@media (max-width:640px){.table{min-width:0!important;font-size:.9rem}.scroll-x{overflow-x:auto}}</style>
 <script src="config.js?v=1"></script>
-<script src="sync.js?v=5"></script>
+<script src="sync.js?v=6"></script>
 </body>
 </html>

@@ -172,7 +172,7 @@
     if (!CONFIGURED) {
       p.innerHTML = '<div class="card"><h2>🩺 治療師雲端管理</h2>'
         + '<p class="warn">🧪 而家係示範模式：未接 Supabase 雲端資料庫，呢個管理功能未可用。新增小朋友、指派活動同發訓練碼都唔會生效，亦唔會儲存任何資料。</p>'
-        + '<p>接好雲端（填 config.js）並以治療師電郵登入之後，呢度可以：新增小朋友（只用暱稱）、指派 45 個活動、產生／撤銷家長訓練碼、睇紀錄摘要。</p>'
+        + '<p>接好雲端（填 config.js）並以治療師電郵登入之後，呢度可以：新增小朋友（只用暱稱）、指派 40 個活動（26 款遊戲 + 14 款家居活動）、產生／撤銷家長訓練碼、睇紀錄摘要。</p>'
         + '<div class="row"><button class="grey" id="ot-panel-close">關閉</button></div></div>';
       $("ot-panel-close").onclick = closePanel; return;
     }

@@ -2762,7 +2762,73 @@ h1,h2,h3{color:var(--org-heading)}
 .diff-deco{position:absolute;transform:translate(-50%,-50%);line-height:1;pointer-events:none}
 .diff-main{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);line-height:1;pointer-events:none;
   font-size:min(104px,24vw);filter:drop-shadow(0 5px 5px rgba(0,0,0,.18))}
-@media (prefers-reduced-motion:reduce){.big-x,.count-overlay.pop,.catch-burst,.celebrate-overlay .stars-pop{animation:none}}
+/* 找不同：找對／找錯顯示及特效（兩邊圖同一位置同步顯示） */
+.diff-pair-wrap{position:relative}
+.diff-found-ring{position:absolute;width:min(78px,20vw);aspect-ratio:1;border-radius:50%;z-index:4;pointer-events:none;
+  border:5px solid #16a34a;background:rgba(34,197,94,.15);
+  box-shadow:0 0 0 3px rgba(255,255,255,.9),0 0 18px rgba(34,197,94,.65);
+  transform:translate(-50%,-50%);animation:diff-ring-pop .55s cubic-bezier(.2,1.6,.4,1)}
+@keyframes diff-ring-pop{0%{transform:translate(-50%,-50%) scale(.25);opacity:0}
+  60%{transform:translate(-50%,-50%) scale(1.18);opacity:1}
+  100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
+.diff-ripple{position:absolute;width:min(78px,20vw);aspect-ratio:1;border-radius:50%;z-index:3;pointer-events:none;
+  border:4px solid rgba(34,197,94,.85);transform:translate(-50%,-50%);
+  animation:diff-ripple .75s ease-out forwards}
+@keyframes diff-ripple{0%{transform:translate(-50%,-50%) scale(.55);opacity:.95}
+  100%{transform:translate(-50%,-50%) scale(1.9);opacity:0}}
+.mark{position:absolute;z-index:5;pointer-events:none;width:38px;height:38px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;background:#16a34a;color:#fff;
+  font-size:1.45rem;font-weight:900;line-height:1;border:3px solid #fff;
+  box-shadow:0 4px 12px rgba(22,101,52,.45);text-shadow:none;
+  transform:translate(calc(-50% + var(--mx,27px)),calc(-50% + var(--my,-27px)));
+  animation:diff-badge-pop .6s cubic-bezier(.2,1.8,.4,1)}
+@keyframes diff-badge-pop{0%{transform:translate(calc(-50% + var(--mx,27px)),calc(-50% + var(--my,-27px))) scale(0) rotate(-40deg);opacity:0}
+  60%{transform:translate(calc(-50% + var(--mx,27px)),calc(-50% + var(--my,-27px))) scale(1.35) rotate(8deg);opacity:1}
+  100%{transform:translate(calc(-50% + var(--mx,27px)),calc(-50% + var(--my,-27px))) scale(1) rotate(0);opacity:1}}
+.diff-star{position:absolute;z-index:6;pointer-events:none;font-size:1.4rem;line-height:1;
+  transform:translate(-50%,-50%);animation:diff-star-fly .9s ease-out both}
+@keyframes diff-star-fly{0%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(0)}
+  25%{opacity:1}
+  100%{opacity:0;transform:translate(calc(-50% + var(--dx,0px)),calc(-50% + var(--dy,-56px))) scale(1.3) rotate(80deg)}}
+.diff-wrong-ring{position:absolute;width:min(68px,18vw);aspect-ratio:1;border-radius:50%;z-index:4;pointer-events:none;
+  border:5px solid #dc2626;background:rgba(220,38,38,.13);
+  box-shadow:0 0 0 3px rgba(255,255,255,.9);transform:translate(-50%,-50%);
+  animation:diff-wrong-ring .95s ease-out forwards}
+@keyframes diff-wrong-ring{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}
+  25%{transform:translate(-50%,-50%) scale(1.12);opacity:1}
+  45%{transform:translate(-50%,-50%) scale(1);opacity:1}
+  100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
+.diff-wrong-x{position:absolute;z-index:6;pointer-events:none;font-size:3.4rem;line-height:1;font-weight:900;color:#dc2626;
+  text-shadow:0 0 0 #fff,0 3px 0 #fff,0 -3px 0 #fff,3px 0 0 #fff,-3px 0 0 #fff,0 8px 18px rgba(0,0,0,.3);
+  transform:translate(-50%,-50%);animation:diff-x-pop .95s ease-out forwards}
+@keyframes diff-x-pop{0%{transform:translate(-50%,-50%) scale(.2) rotate(-22deg);opacity:0}
+  30%{transform:translate(-50%,-50%) scale(1.3) rotate(6deg);opacity:1}
+  50%{transform:translate(-50%,-50%) scale(1) rotate(0);opacity:1}
+  80%{transform:translate(-50%,-50%) scale(1) rotate(0);opacity:1}
+  100%{transform:translate(-50%,-50%) scale(.85) rotate(0);opacity:0}}
+.diff-wrong-dot{position:absolute;z-index:3;pointer-events:none;font-size:1.15rem;line-height:1;font-weight:900;
+  color:rgba(220,38,38,.6);text-shadow:0 0 4px #fff;transform:translate(-50%,-50%)}
+.diff-scene.diff-shake{animation:diff-shake .42s ease-in-out}
+@keyframes diff-shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}
+  45%{transform:translateX(7px)}70%{transform:translateX(-5px)}90%{transform:translateX(4px)}}
+.status.diff-fb{border:3px solid var(--org-line);background:var(--org-soft);border-radius:999px;
+  padding:9px 16px;text-align:center;transition:background .2s,border-color .2s,color .2s}
+.status.diff-fb-ok{border-color:#16a34a;background:#dcfce7;color:#14532d;animation:diff-fb-pop .45s cubic-bezier(.2,1.6,.4,1)}
+.status.diff-fb-bad{border-color:#dc2626;background:#fee2e2;color:#7f1d1d;animation:diff-shake .42s ease-in-out}
+.status.diff-fb-hint{border-color:#eab308;background:#fef9c3;color:#713f12;animation:diff-fb-pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes diff-fb-pop{0%{transform:scale(.92)}55%{transform:scale(1.05)}100%{transform:scale(1)}}
+.diff-count{display:inline-block}
+.diff-count.pop{animation:diff-fb-pop .45s cubic-bezier(.2,1.6,.4,1)}
+.diff-stars{font-size:1.35rem;letter-spacing:4px;vertical-align:middle}
+.diff-stars .off{color:#cbd5e1}
+.diff-celebrate{position:absolute;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.diff-celebrate-badge{background:rgba(255,255,255,.96);border:4px solid #16a34a;border-radius:999px;
+  padding:10px 28px;text-align:center;font-size:clamp(1.35rem,5.5vw,2.1rem);font-weight:900;color:#14532d;
+  box-shadow:0 12px 32px rgba(22,101,52,.35);animation:count-pop .6s cubic-bezier(.2,1.6,.4,1)}
+@media (prefers-reduced-motion:reduce){.big-x,.count-overlay.pop,.catch-burst,.celebrate-overlay .stars-pop,
+  .diff-found-ring,.mark,.diff-wrong-x,.diff-wrong-ring,.diff-scene.diff-shake,
+  .status.diff-fb-ok,.status.diff-fb-bad,.status.diff-fb-hint,.diff-count.pop,.diff-celebrate-badge{animation:none}
+  .diff-star,.diff-ripple{display:none}}
 
 
 /* 筆順練習頁：寫錯次序／方向即時彈出嘅全屏新頁面 */
@@ -4945,7 +5011,7 @@ function tracking(c) {
 /* 2 眼球快速跳動：森林兔兔。必須由左至右、上至下：
    只有「最左邊未搵到嘅兔兔」（閱讀次序下一隻）先可以被選；
    撳其他兔兔唔會被選，會有扣血音效同提示。
-    所有格子統一橙色外框、裏面白色（opt-orange）。 */
+   所有格子統一橙色外框、裏面白色（opt-orange）。 */
 function saccadic(c) {
   const rows = c.v(3, 3, 4, 4, 5), cols = c.v(5, 6, 7, 8, 8);
   const T = "🐰";
@@ -7364,6 +7430,90 @@ function difference(c) {
     });
     return h + "</div>";
   }
+  /* 找對／找錯顯示及特效：兩邊圖同一位置同步出現，方便對照。 */
+  function starsHtml() {
+    let h = "";
+    for (let i = 0; i < NEED; i++) h += i < found ? "⭐" : '<span class="off">☆</span>';
+    return h;
+  }
+  function setFb(text, kind) {
+    c.fb("fb", text);
+    const el = c.q("#fb");
+    if (!el) return;
+    el.classList.remove("diff-fb-ok", "diff-fb-bad", "diff-fb-hint");
+    void el.offsetWidth; /* restart the pop/shake animation */
+    if (kind) el.classList.add("diff-fb-" + kind);
+  }
+  function fxSpan(sc, cls, x, y, text) {
+    const s = document.createElement("span");
+    s.className = cls;
+    s.setAttribute("aria-hidden", "true");
+    s.style.left = x + "%";
+    s.style.top = y + "%";
+    if (text) s.textContent = text;
+    sc.appendChild(s);
+    return s;
+  }
+  function burstStars(sc, x, y, n) {
+    for (let i = 0; i < n; i++) {
+      const ang = (i / n) * Math.PI * 2 + Math.random() * 0.5;
+      const dist = 46 + Math.random() * 22;
+      const s = fxSpan(sc, "diff-star", x, y, pick(["⭐", "🌟", "✨"]));
+      s.style.setProperty("--dx", Math.round(Math.cos(ang) * dist) + "px");
+      s.style.setProperty("--dy", Math.round(Math.sin(ang) * dist - 14) + "px");
+      s.style.animationDelay = (i * 35) + "ms";
+      setTimeout(() => s.remove(), 1150);
+    }
+  }
+  function showCorrect(d) {
+    c.area.querySelectorAll(".diff-scene").forEach((sc) => {
+      sc.querySelectorAll(".hint-ring").forEach((ring) => ring.remove());
+      fxSpan(sc, "diff-ripple", d[0], d[1]);
+      fxSpan(sc, "diff-found-ring", d[0], d[1]);
+      const m = fxSpan(sc, "mark", d[0], d[1], "✓");
+      m.style.setProperty("--mx", (d[0] > 70 ? -27 : 27) + "px");
+      m.style.setProperty("--my", (d[1] < 32 ? 27 : -27) + "px");
+      burstStars(sc, d[0], d[1], 8);
+    });
+  }
+  function showWrong(px, py, tapped) {
+    const x = Math.min(94, Math.max(6, px)), y = Math.min(92, Math.max(8, py));
+    c.area.querySelectorAll(".diff-scene").forEach((sc) => {
+      const ring = fxSpan(sc, "diff-wrong-ring", x, y);
+      const bigX = fxSpan(sc, "diff-wrong-x", x, y, "✕");
+      setTimeout(() => { ring.remove(); bigX.remove(); }, 980);
+      /* 留低細紅交叉，記住呢度試過、兩邊一樣，唔使再撳。 */
+      const dup = [...sc.querySelectorAll(".diff-wrong-dot")].some((dot) =>
+        Math.hypot(parseFloat(dot.dataset.x) - x, parseFloat(dot.dataset.y) - y) < 7);
+      if (!dup) {
+        const dot = fxSpan(sc, "diff-wrong-dot", x, y, "✕");
+        dot.dataset.x = x; dot.dataset.y = y;
+      }
+    });
+    tapped.classList.remove("diff-shake");
+    void tapped.offsetWidth;
+    tapped.classList.add("diff-shake");
+    setTimeout(() => tapped.classList.remove("diff-shake"), 460);
+  }
+  function celebratePair(text) {
+    const wrap = c.area.querySelector(".diff-pair-wrap");
+    if (!wrap) return;
+    wrap.querySelectorAll(".diff-celebrate").forEach((e) => e.remove());
+    const ov = document.createElement("div");
+    ov.className = "diff-celebrate";
+    ov.setAttribute("aria-hidden", "true");
+    ov.innerHTML = `<div class="diff-celebrate-badge">🎉 ${text}<br>⭐🌟⭐</div>`;
+    wrap.appendChild(ov);
+    for (let i = 0; i < 16; i++) {
+      const s = fxSpan(wrap, "diff-star", 4 + Math.random() * 92, 6 + Math.random() * 40,
+        pick(["⭐", "🌟", "✨", "🎊"]));
+      s.style.setProperty("--dx", Math.round(between(-46, 46)) + "px");
+      s.style.setProperty("--dy", Math.round(between(70, 130)) + "px");
+      s.style.animationDelay = (i * 45) + "ms";
+      setTimeout(() => s.remove(), 1750);
+    }
+    setTimeout(() => ov.remove(), 1500);
+  }
   function start() {
     const o = scenes[lv];
     found = 0; locked = false; marks = o.active.map(() => false); wrong = 0; hintUsed = false;
@@ -7372,14 +7522,15 @@ function difference(c) {
       rulesPanel("找不同（眼球跳動訓練）", [
         "眼睛喺左、右兩張圖之間來回跳動比較，由左至右慢慢睇。",
         "直接點按不同的位置附近（撳任何一邊都得）。",
-        `找到全部 ${NEED} 處不同才會完成本題。答錯唔緊要，會有提示。`,
-        "每 level 有 5 題唔同主題圖。",
+        "搵啱會有綠色圈、✓ 同星星✨；撳錯會有紅色交叉✕，唔緊要再試。",
+        `找到全部 ${NEED} 處不同才會完成本題。每 level 有 5 題唔同主題圖。`,
       ]) +
-      `<div class="row narrow wide"><b id="cnt">第 ${lv + 1} 題 - 找到：0 / ${NEED}</b></div>` +
-      `<div class="two pair-compare wide"><div class="card a"><b>圖片 A</b>${scene(o, swap)}</div>` +
-      `<div class="card b"><b>圖片 B</b>${scene(o, !swap)}</div></div>` +
+      `<div class="row narrow wide"><b id="cnt" class="diff-count">第 ${lv + 1} 題 - 找到：0 / ${NEED}</b>` +
+      `<span id="diffStars" class="diff-stars" aria-hidden="true">${starsHtml()}</span></div>` +
+      `<div class="diff-pair-wrap"><div class="two pair-compare wide"><div class="card a"><b>圖片 A</b>${scene(o, swap)}</div>` +
+      `<div class="card b"><b>圖片 B</b>${scene(o, !swap)}</div></div></div>` +
       `<div class="hint-row"><button class="btn hint-btn" type="button" id="hintBtn">💡 提示：圈起一個不同</button></div>` +
-      `<div id="fb" class="status">仔細比較兩邊，再點按不同的位置。</div>`);
+      `<div id="fb" class="status diff-fb" aria-live="polite">仔細比較兩邊，再點按不同的位置。</div>`);
     c.area.querySelectorAll(".diff-scene").forEach((sc) => sc.addEventListener("pointerdown", (e) => tap(e, sc)));
     c.q("#hintBtn").addEventListener("click", doHint);
   }
@@ -7399,51 +7550,56 @@ function difference(c) {
       ring.style.top = d[1] + "%";
       sc.appendChild(ring);
     });
-    c.fb("fb", "💡 圈起咗嘅位置就係一處不同，比較下兩邊有咩唔同，再點佢啦。");
+    setFb("💡 圈起咗嘅位置就係一處不同，比較下兩邊有咩唔同，再點佢啦。", "hint");
   }
   function tap(e, sc) {
     if (locked) return;
     const o = scenes[lv], r = sc.getBoundingClientRect();
     const TOL = [56, 50, 44, 38, 34][c.adapt.cur - 1];
     const px = ((e.clientX - r.left) / r.width) * 100, py = ((e.clientY - r.top) / r.height) * 100;
-    let hitI = -1, bestDist = TOL;
+    let hitI = -1, bestDist = TOL, againI = -1, againDist = TOL;
     o.active.forEach((ai, i) => {
-      if (marks[i]) return;
       const d = o.s.items[ai];
       const dist = Math.hypot(((d[0] - px) / 100) * r.width, ((d[1] - py) / 100) * r.height);
-      if (dist < bestDist) { bestDist = dist; hitI = i; }
+      if (marks[i]) { if (dist < againDist) { againDist = dist; againI = i; } }
+      else if (dist < bestDist) { bestDist = dist; hitI = i; }
     });
     if (hitI >= 0) {
+      /* 找對：兩邊圖同時綠圈＋✓徽章＋星星爆發＋成功音效。 */
       marks[hitI] = true;
       found++;
       audio.success();
-      const d = o.s.items[o.active[hitI]];
-      c.area.querySelectorAll(".diff-scene").forEach((s2) => {
-        s2.querySelectorAll(".hint-ring").forEach((ring) => ring.remove());
-        const m = document.createElement("span");
-        m.className = "mark";
-        m.textContent = "✓";
-        m.style.left = d[0] + "%";
-        m.style.top = d[1] + "%";
-        s2.appendChild(m);
-      });
+      showCorrect(o.s.items[o.active[hitI]]);
       c.fb("cnt", `第 ${lv + 1} 題 - 找到：${found} / ${NEED}`);
+      const cnt = c.q("#cnt"), stars = c.q("#diffStars");
+      if (stars) stars.innerHTML = starsHtml();
+      if (cnt) { cnt.classList.remove("pop"); void cnt.offsetWidth; cnt.classList.add("pop"); }
       if (found === NEED) {
         locked = true;
         const change = c.adapt.result(wrong === 0 && !hintUsed);
+        celebratePair(lv < SC - 1 ? "本題搵晒啦！" : "全部搵晒啦！");
+        c.later(() => audio.coin(), 380);
         if (lv < SC - 1) {
-          c.fb("fb", "🎉 本題完成！準備下一題。" + (adaptMsg(change) ? " " + adaptMsg(change) : ""));
-          c.later(() => { lv++; start(); }, 1400);
+          setFb("🎉 本題完成！準備下一題。" + (adaptMsg(change) ? " " + adaptMsg(change) : ""), "ok");
+          c.later(() => { lv++; start(); }, 1650);
         } else {
-          c.fb("fb", "🎉 全部完成！");
-          c.later(() => c.finish(`完成${L.theme}找不同 ${SC} 題，每題 ${NEED} 處（${c.adapt.summary()}）`), 600);
+          setFb("🎉 全部完成！好叻呀！", "ok");
+          c.later(() => c.finish(`完成${L.theme}找不同 ${SC} 題，每題 ${NEED} 處（${c.adapt.summary()}）`), 1650);
         }
-      } else c.fb("fb", "✅ 找到了！繼續找其他不同。");
+      } else setFb(`✅ 搵到啦！⭐ 已找到 ${found} / ${NEED}，仲差 ${NEED - found} 處，繼續搵。`, "ok");
+    } else if (againI >= 0) {
+      /* 再撳已搵到嘅綠圈位置：唔當錯，星星提一提就得。 */
+      audio.hint();
+      const d = o.s.items[o.active[againI]];
+      c.area.querySelectorAll(".diff-scene").forEach((s2) => burstStars(s2, d[0], d[1], 6));
+      setFb("✅ 呢處已經搵到啦，繼續搵其他不同！", "ok");
     } else {
+      /* 找錯：撳錯位置兩邊彈紅色交叉＋紅圈，撳嗰邊圖搖一搖，留低細交叉做記號。 */
       wrong++;
       audio.fail();
-      if (wrong === 1) c.fb("fb", pickEncourage() + " 嗰度兩邊一樣，再比較其他位置。");
-      else { c.fb("fb", "唔緊要，小幫手圈起一個不同俾你。🌈"); c.later(doHint, 350); }
+      showWrong(px, py, sc);
+      if (wrong === 1) setFb("❌ " + pickEncourage() + " 紅色交叉嗰度兩邊一樣，再比較其他位置。", "bad");
+      else { setFb("❌ 唔緊要，小幫手圈起一個不同俾你。🌈", "bad"); c.later(doHint, 700); }
     }
   }
   start();
@@ -10450,7 +10606,7 @@ function renderTherapist(content, app) {
         <li><b>真七巧板</b>：7 塊比例正確嘅板件可自由拖放，點選後用大按鈕每次旋轉 45 度，平行四邊形可翻面；接近正確位置同角度會寬容吸附。Level 1 用 3 塊加完整輪廓線，逐級加板、減提示，Level 5 用全套拼經典大正方形。另有自由拼砌模式、重設同提示一塊板位置。</li>
         <li><b>提示系統</b>：答錯唔再有刺耳失敗聲或扣分／扣生命懲罰；第一次錯俾溫和鼓勵，第二次錯自動俾視覺提示（旋轉動畫、刪走錯選項、圈起目標、七巧板顯示一塊正確位置），💡 提示按鈕亦可主動按。</li>
         <li><b>自動調難度</b>：你揀嘅 Level 做起點；連續首答啱 3 題就升一級加挑戰，連續 2 題需要提示／答錯就降一級或加支援，目標維持約七至八成成功率。小朋友畫面只會見到「新挑戰」同「小幫手提示」，唔會覺得被降級；完成紀錄會寫明起點／調節後 Level、首答率同提示次數。已套用到中文字鏡像王、迷宮、線條小火車、七巧板、動物配對、找對才按、分類小達人、數數小偵探同找不同。</li>
-        <li><b>本次遊戲更新（現共 26 款）</b>：成功有慶祝音效、失敗有扣血音效；森林兔兔必須由左至右逐隻揀；接住星星改為長按移動、鬆手跌入木桶；手指圓圈挑戰要同時按住圓圈；找不同按眼球跳動訓練 25 關主題（森林／海洋／交通／生活市集／奇幻星際）；記憶王 2×2、賽車高手出界即重開；動物配對、燈光記憶、分類小達人、中文字鏡像王統一橙框白底。</li>
+        <li><b>本次遊戲更新（現共 26 款）</b>：成功有慶祝音效、失敗有扣血音效；森林兔兔必須由左至右逐隻揀；接住星星改為長按移動、鬆手跌入木桶；手指圓圈挑戰要同時按住圓圈；找不同按眼球跳動訓練 25 關主題（森林／海洋／交通／生活市集／奇幻星際），找對兩邊圖有綠圈、✓ 同星星特效，找錯有紅色交叉、紅圈同搖晃特效並留低細交叉記號，搵晒一題有慶祝星星；記憶王 2×2、賽車高手出界即重開；動物配對、燈光記憶、分類小達人、中文字鏡像王統一橙框白底。</li>
         <li><b>修好會卡死／永遠完成唔到嘅 bug</b>：「找對才按」Level 4–5 以前會無限迴圈令畫面卡死；「找不同」Level 4–5 要搵嘅不同多過圖入面實際有嘅；手指遊戲高難度圓圈數目已重新調校；「動物配對」Level 5 說明寫 25 隻但實際得 18 隻。全部已修正並重新試玩。</li>
         <li><b>難度重新調校</b>：多款遊戲高難度以前太苛刻（例如迷宮 Level 5 得 1 點生命、通道得約 16px 闊；記憶王要記嘅步數已放寬；節拍一輪要玩足 5 分鐘），已放寬並令每級難度遞進更平均。中文／英文描寫而家每輪寫 3 個字，唔使寫一個就休息。</li>
         <li><b>手機版面</b>：森林兔兔、動物捉迷藏、左右手拍拍高難度以前會超出手機畫面闊度；圖形拼圖同找不同而家喺手機都左右並排，唔使上下捲嚟對照。</li>
@@ -12099,6 +12255,6 @@ render();
 </script>
 <style>@media (max-width:640px){.table{min-width:0!important;font-size:.9rem}.scroll-x{overflow-x:auto}}</style>
 <script src="config.js?v=1"></script>
-<script src="sync.js?v=24"></script>
+<script src="sync.js?v=25"></script>
 </body>
 </html>

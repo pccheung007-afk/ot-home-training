@@ -4944,7 +4944,8 @@ function tracking(c) {
 
 /* 2 眼球快速跳動：森林兔兔。必須由左至右、上至下：
    只有「最左邊未搵到嘅兔兔」（閱讀次序下一隻）先可以被選；
-   撳其他兔兔唔會被選，會有扣血音效同提示。 */
+   撳其他兔兔唔會被選，會有扣血音效同提示。
+    所有格子統一橙色外框、裏面白色（opt-orange）。 */
 function saccadic(c) {
   const rows = c.v(3, 3, 4, 4, 5), cols = c.v(5, 6, 7, 8, 8);
   const T = "🐰";
@@ -4973,7 +4974,7 @@ function saccadic(c) {
     `<div class="status">已找到：<span id="cnt">0</span> / ${total}</div>`);
   const g = c.q("#g");
   data.forEach((row, r) => row.forEach((icon, col) => {
-    const b = btn(icon, "cell small");
+    const b = btn(icon, "cell small opt-orange");
     if (cols >= 7) { b.style.fontSize = "1.15rem"; b.style.minHeight = "50px"; }
     b.addEventListener("click", () => {
       if (b.dataset.done) return;
@@ -12098,6 +12099,6 @@ render();
 </script>
 <style>@media (max-width:640px){.table{min-width:0!important;font-size:.9rem}.scroll-x{overflow-x:auto}}</style>
 <script src="config.js?v=1"></script>
-<script src="sync.js?v=23"></script>
+<script src="sync.js?v=24"></script>
 </body>
 </html>
